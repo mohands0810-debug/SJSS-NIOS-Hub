@@ -74,6 +74,42 @@ function esc(str) {
     .replace(/'/g, '&#39;');
 }
 
+function safeUrl(raw) {
+  try {
+    const parsed = new URL(String(raw || '').trim());
+    if (parsed.protocol === 'https:' || parsed.protocol === 'http:') {
+      return parsed.href;
+    }
+  } catch (_) {}
+  return '';
+}
+
+function printHtmlInPage(html) {
+  const sheet = document.getElementById('printSheet');
+  if (!sheet) {
+    window.print();
+    return;
+  }
+  sheet.innerHTML = html;
+  document.body.classList.add('printing-sheet');
+
+  const cleanup = () => {
+    document.body.classList.remove('printing-sheet');
+    sheet.innerHTML = '';
+    window.removeEventListener('afterprint', cleanup);
+  };
+  window.addEventListener('afterprint', cleanup);
+
+  // Small frame delay ensures layout paints before print dialog opens
+  requestAnimationFrame(() => {
+    setTimeout(() => {
+      window.print();
+      // Fallback cleanup for browsers that do not fire afterprint reliably
+      setTimeout(cleanup, 1200);
+    }, 60);
+  });
+}
+
 function getSubject(id) {
   return NIOS_SUBJECTS.find(s => s.id === id) || {
     id, code: 'NIOS', name: id, icon: 'fa-book', category: 'General'
@@ -589,8 +625,8 @@ function renderVideos() {
                       <i class="fa-solid fa-play mr-1 text-[10px]"></i>Play Clip
                     </button>
                   ` : ''}
-                  ${v.externalUrl ? `
-                    <a href="${esc(v.externalUrl)}" target="_blank" rel="noopener noreferrer" class="btn-secondary flex-1 px-3 py-1.5 rounded-lg text-xs font-semibold text-center">
+                  ${safeUrl(v.externalUrl) ? `
+                    <a href="${esc(safeUrl(v.externalUrl))}" target="_blank" rel="noopener noreferrer" class="btn-secondary flex-1 px-3 py-1.5 rounded-lg text-xs font-semibold text-center">
                       <i class="fa-solid fa-arrow-up-right-from-square mr-1 text-[10px]"></i>Watch Online
                     </a>
                   ` : ''}
@@ -873,7 +909,7 @@ function renderActiveMockTest(container) {
             <div class="surface-secondary rounded-xl p-4 flex flex-col gap-3">
               <div class="font-bold text-sm">Q${idx + 1}. ${esc(q.q)}</div>
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                ${q.options.map(opt => {
+                ${q.options.map((opt, optIdx) => {
                   let cls = 'btn-secondary';
                   if (!act.submitted && picked === opt) cls = 'btn-primary';
                   if (act.submitted) {
@@ -881,7 +917,7 @@ function renderActiveMockTest(container) {
                     else if (picked === opt && opt !== q.answer) cls = 'btn-secondary ring-2 ring-zinc-500 opacity-75';
                   }
                   return `
-                    <button ${act.submitted ? 'disabled' : `onclick="selectExamAnswer(${idx}, '${esc(opt)}')"`}
+                    <button ${act.submitted ? 'disabled' : `onclick="selectExamAnswer(${idx}, ${optIdx})"`}
                       class="${cls} px-3.5 py-2.5 rounded-lg text-xs font-semibold text-left transition cursor-pointer">
                       ${esc(opt)}
                     </button>
@@ -1191,7 +1227,15 @@ function exposeGlobalHandlers() {
     if (type === 'subject') uiState.noteSubject = val;
     if (type === 'search') uiState.noteSearch = val;
     if (type === 'bookmark') uiState.noteBookmarksOnly = !uiState.noteBookmarksOnly;
+    const isSearch = type === 'search';
     renderNotes();
+    if (isSearch) {
+      const inp = document.querySelector('#viewNotes input[type="text"]');
+      if (inp) {
+        inp.focus();
+        inp.setSelectionRange(inp.value.length, inp.value.length);
+      }
+    }
   };
   window.toggleBookmark = (id) => {
     store.toggleBookmarkNote(id);
@@ -1206,16 +1250,13 @@ function exposeGlobalHandlers() {
   window.printSingleNote = (id) => {
     const n = store.data.notes.find(x => x.id === id);
     if (!n) return;
-    const win = window.open('', '_blank');
-    win.document.write(`
-      <html><head><title>${esc(n.title)}</title>
-      <style>body{font-family:sans-serif;max-width:720px;margin:32px auto;line-height:1.6}h1{margin-bottom:4px}.meta{color:#555;font-size:13px;margin-bottom:18px}ul{padding-left:20px}li{margin-bottom:8px}.ex{background:#f4f4f5;padding:12px;border-left:4px solid #18181b;margin-top:16px}</style></head>
-      <body><h1>${esc(n.title)}</h1><div class="meta">${esc(getSubject(n.subjectId).name)} • ${esc(n.unit || '')} • ${esc(SCHOOL_INFO.name)}</div>
-      <p>${esc(n.summary)}</p><ul>${(n.points || []).map(p => `<li>${esc(p)}</li>`).join('')}</ul>
-      ${n.example ? `<div class="ex"><strong>Example:</strong> ${esc(n.example)}</div>` : ''}
-      <script>window.onload=()=>window.print()</script></body></html>
+    printHtmlInPage(`
+      <h1>${esc(n.title)}</h1>
+      <div class="print-meta">${esc(getSubject(n.subjectId).name)} • ${esc(n.unit || '')} • ${esc(SCHOOL_INFO.name)} • Vidya Marga</div>
+      <p style="font-size:13px;margin:0 0 10px;">${esc(n.summary)}</p>
+      <ul>${(n.points || []).map(p => `<li>${esc(p)}</li>`).join('')}</ul>
+      ${n.example ? `<div class="print-example"><strong>Example:</strong> ${esc(n.example)}</div>` : ''}
     `);
-    win.document.close();
   };
 
   // Videos
@@ -1233,6 +1274,11 @@ function exposeGlobalHandlers() {
   window.setStudentSearch = (val) => {
     uiState.studentSearch = val;
     renderStudents();
+    const inp = document.querySelector('#viewStudents input[type="text"]');
+    if (inp) {
+      inp.focus();
+      inp.setSelectionRange(inp.value.length, inp.value.length);
+    }
   };
   window.setStudentView = (view) => {
     uiState.studentView = view;
@@ -1368,9 +1414,11 @@ function exposeGlobalHandlers() {
     }, 1000);
     renderExams();
   };
-  window.selectExamAnswer = (qIdx, opt) => {
+  window.selectExamAnswer = (qIdx, optIdx) => {
     if (!uiState.activeExam || uiState.activeExam.submitted) return;
-    uiState.activeExam.answers[qIdx] = opt;
+    const q = uiState.activeExam.exam.questions[qIdx];
+    if (!q || optIdx < 0 || optIdx >= q.options.length) return;
+    uiState.activeExam.answers[qIdx] = q.options[optIdx];
     bridge.playTap(1);
     renderExams();
   };
@@ -1401,17 +1449,17 @@ function exposeGlobalHandlers() {
   window.printExamPaper = (examId) => {
     const ex = store.data.exams.find(e => e.id === examId);
     if (!ex) return;
-    const win = window.open('', '_blank');
-    win.document.write(`
-      <html><head><title>${esc(ex.title)}</title>
-      <style>body{font-family:sans-serif;max-width:740px;margin:32px auto;line-height:1.55}h1{font-size:20px;margin-bottom:4px}.meta{font-size:12px;color:#444;border-bottom:2px solid #000;padding-bottom:10px;margin-bottom:18px}.q{margin-bottom:16px}.opts{padding-left:18px;margin-top:4px}.key{margin-top:28px;border-top:1px dashed #666;padding-top:12px;font-size:12px}</style></head>
-      <body><h1>${esc(SCHOOL_INFO.name)} — ${esc(ex.title)}</h1>
-      <div class="meta">Student Name: ______________________ &nbsp; | &nbsp; Duration: ${ex.durationMinutes} min &nbsp; | &nbsp; Total Marks: ${ex.totalMarks}</div>
-      ${ex.questions.map((q, i) => `<div class="q"><strong>Q${i + 1}. ${esc(q.q)}</strong><div class="opts">${q.options.map((o, j) => `(${String.fromCharCode(65 + j)}) ${esc(o)}`).join(' &nbsp;&nbsp; ')}</div></div>`).join('')}
-      <div class="key"><strong>Teacher Answer Key:</strong> ${ex.questions.map((q, i) => `Q${i + 1}: ${esc(q.answer)}`).join(' | ')}</div>
-      <script>window.onload=()=>window.print()</script></body></html>
+    printHtmlInPage(`
+      <h1>${esc(SCHOOL_INFO.name)} — ${esc(ex.title)}</h1>
+      <div class="print-meta">Student Name: ______________________ &nbsp;|&nbsp; Duration: ${esc(ex.durationMinutes)} min &nbsp;|&nbsp; Total Marks: ${esc(ex.totalMarks)}</div>
+      ${ex.questions.map((q, i) => `
+        <div class="print-q">
+          <strong>Q${i + 1}. ${esc(q.q)}</strong>
+          <div class="print-opts">${q.options.map((o, j) => `(${String.fromCharCode(65 + j)}) ${esc(o)}`).join(' &nbsp;&nbsp; ')}</div>
+        </div>
+      `).join('')}
+      <div class="print-key"><strong>Teacher Answer Key:</strong> ${ex.questions.map((q, i) => `Q${i + 1}: ${esc(q.answer)}`).join(' | ')}</div>
     `);
-    win.document.close();
   };
 
   // Teacher Dashboard
@@ -1472,13 +1520,18 @@ function exposeGlobalHandlers() {
   window.handleAddVideo = (e) => {
     e.preventDefault();
     const fd = new FormData(e.target);
+    const validUrl = safeUrl(fd.get('externalUrl'));
+    if (!validUrl) {
+      showToast('Please enter a valid https:// or http:// video URL.');
+      return;
+    }
     store.addVideo({
       subjectId: fd.get('subjectId'),
       title: fd.get('title').trim(),
       duration: fd.get('duration').trim() || '05:00',
       level: getSubject(fd.get('subjectId')).code,
       description: fd.get('description').trim(),
-      externalUrl: fd.get('externalUrl').trim(),
+      externalUrl: validUrl,
       type: 'external'
     });
     showToast('Video resource added!');

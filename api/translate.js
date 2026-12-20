@@ -1,8 +1,15 @@
 export default async function handler(req, res) {
-  const { q, tl = 'kn' } = req.query;
-  if (!q) {
+  if (req.method !== 'GET' && req.method !== 'HEAD') {
+    return res.status(405).json({ error: 'Method not allowed' });
+  }
+
+  const { q, tl = 'kn' } = req.query || {};
+  if (!q || typeof q !== 'string') {
     return res.status(400).json({ error: 'Missing query text' });
   }
+
+  res.setHeader('X-Content-Type-Options', 'nosniff');
+  res.setHeader('Referrer-Policy', 'no-referrer');
 
   const cleanText = String(q).substring(0, 480).trim();
   const targetLang = ['kn', 'hi', 'en'].includes(String(tl)) ? String(tl) : 'kn';

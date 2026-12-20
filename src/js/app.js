@@ -893,12 +893,21 @@ function setupEventListeners() {
   }
 }
 
+function escapeHtml(str) {
+  return String(str ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
 function launchCustomActivity() {
-  const promptVal = document.getElementById('customPromptInput').value.trim() || 'How many items are displayed?';
-  const tokenVal = document.getElementById('customTokenSelect').value || '⭐';
-  const qtyVal = parseInt(document.getElementById('customQuantitySelect').value) || 4;
-  const optionsRaw = document.getElementById('customOptionsInput').value.trim() || '2, 4, 6';
-  const correctVal = document.getElementById('customCorrectInput').value.trim() || String(qtyVal);
+  const promptVal = document.getElementById('customPromptInput').value.trim().slice(0, 220) || 'How many items are displayed?';
+  const tokenVal = escapeHtml(document.getElementById('customTokenSelect').value || '⭐');
+  const qtyVal = Math.min(12, Math.max(1, parseInt(document.getElementById('customQuantitySelect').value, 10) || 4));
+  const optionsRaw = document.getElementById('customOptionsInput').value.trim().slice(0, 160) || '2, 4, 6';
+  const correctVal = document.getElementById('customCorrectInput').value.trim().slice(0, 60) || String(qtyVal);
 
   const optionsArr = optionsRaw.split(',').map(s => s.trim()).filter(Boolean);
   if (!optionsArr.includes(correctVal)) {
@@ -1077,13 +1086,20 @@ function renderInteractiveTask(topicObj) {
     </div>
   `).join('');
 
-  // 4. Render Multiple Choice Options
-  elements.taskOptions.innerHTML = q.options.map(opt => `
-    <button onclick="handleAnswerChoice('${opt}')" class="btn-secondary py-3 px-4 rounded-xl text-base sm:text-lg font-bold tracking-tight transition transform hover:-translate-y-0.5 active:scale-98">
-      ${opt}
+  // 4. Render Multiple Choice Options (index-based to prevent quote/XSS issues)
+  elements.taskOptions.innerHTML = q.options.map((opt, optIdx) => `
+    <button onclick="handleAnswerChoiceByIndex(${optIdx})" class="btn-secondary py-3 px-4 rounded-xl text-base sm:text-lg font-bold tracking-tight transition transform hover:-translate-y-0.5 active:scale-98">
+      ${escapeHtml(opt)}
     </button>
   `).join('');
 }
+
+window.handleAnswerChoiceByIndex = function(optIdx) {
+  const topicObj = getCurrentTopic();
+  const q = getCurrentQuestion(topicObj);
+  if (!q || !q.options || optIdx < 0 || optIdx >= q.options.length) return;
+  window.handleAnswerChoice(q.options[optIdx]);
+};
 
 window.handleTokenTap = function(el) {
   const badge = el.querySelector('.tap-badge');

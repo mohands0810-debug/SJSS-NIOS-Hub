@@ -1,13 +1,22 @@
 export default async function handler(req, res) {
-  const { q, tl = 'kn' } = req.query;
-  if (!q) {
+  if (req.method !== 'GET' && req.method !== 'HEAD') {
+    return res.status(405).send('Method not allowed');
+  }
+
+  const { q, tl = 'kn' } = req.query || {};
+  if (!q || typeof q !== 'string') {
     return res.status(400).send('Missing query text');
   }
 
+  const allowedLangs = ['kn', 'hi', 'en'];
+  const lang = allowedLangs.includes(String(tl)) ? String(tl) : 'kn';
+  const cleanText = String(q).slice(0, 200).trim();
+  if (!cleanText) {
+    return res.status(400).send('Empty query text');
+  }
+
   try {
-    const text = encodeURIComponent(String(q).substring(0, 200));
-    const lang = encodeURIComponent(String(tl));
-    const url = `https://translate.google.com/translate_tts?ie=UTF-8&tl=${lang}&client=tw-ob&q=${text}`;
+    const url = `https://translate.google.com/translate_tts?ie=UTF-8&tl=${encodeURIComponent(lang)}&client=tw-ob&q=${encodeURIComponent(cleanText)}`;
 
     const upstream = await fetch(url, {
       headers: {
@@ -23,11 +32,11 @@ export default async function handler(req, res) {
     const buffer = Buffer.from(arrayBuf);
 
     res.setHeader('Content-Type', 'audio/mpeg');
+    res.setHeader('X-Content-Type-Options', 'nosniff');
+    res.setHeader('Referrer-Policy', 'no-referrer');
     res.setHeader('Cache-Control', 'public, max-age=604800, s-maxage=604800');
-    res.setHeader('Access-Control-Allow-Origin', '*');
-    return res.send(buffer);
+    return res.status(200).send(buffer);
   } catch (err) {
-    return res.status(500).send(err.message || 'Error processing TTS');
+    return res.status(500).send('Error processing TTS');
   }
 }
-
