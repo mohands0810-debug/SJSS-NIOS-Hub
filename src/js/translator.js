@@ -159,11 +159,29 @@ const UI_DICT = {
 };
 
 const originalTextMap = new WeakMap();
+const originalAttrMap = new WeakMap();
 const cache = new Map();
 let currentLang = localStorage.getItem(LANG_KEY) || 'en';
 let observer = null;
 let observeTimer = null;
 let activeJobId = 0;
+
+function showTrStatus(msg) {
+  let el = document.getElementById('vmTrBadge');
+  if (!msg) {
+    if (el) el.classList.add('hidden');
+    return;
+  }
+  if (!el) {
+    el = document.createElement('div');
+    el.id = 'vmTrBadge';
+    el.setAttribute('data-no-translate', 'true');
+    el.className = 'fixed bottom-4 left-4 z-[120] btn-primary px-3 py-1.5 rounded-lg text-[11px] font-semibold shadow-lg pointer-events-none';
+    document.body.appendChild(el);
+  }
+  el.innerText = msg;
+  el.classList.remove('hidden');
+}
 
 try {
   const saved = JSON.parse(localStorage.getItem(CACHE_KEY) || '{}');
@@ -182,13 +200,23 @@ export function getUiLanguage() {
   return currentLang;
 }
 
+function isHiddenByAncestor(el) {
+  if (!el) return true;
+  if (el.closest('.hidden, [aria-hidden="true"], #printSheet')) return true;
+  return false;
+}
+
 function shouldSkipNode(node) {
   if (!node || !node.parentElement) return true;
-  const tag = node.parentElement.tagName;
+  const parent = node.parentElement;
+  const tag = parent.tagName;
   if (['SCRIPT', 'STYLE', 'NOSCRIPT', 'SELECT', 'OPTION', 'TEXTAREA', 'INPUT', 'CODE', 'PRE'].includes(tag)) {
     return true;
   }
-  if (node.parentElement.closest('[data-no-translate], #selVoice, #selUiLang, #landingSplash')) {
+  if (parent.closest('[data-no-translate], #selVoice, #selUiLang, #landingSplash')) {
+    return true;
+  }
+  if (isHiddenByAncestor(parent)) {
     return true;
   }
   const raw = originalTextMap.get(node) ?? node.nodeValue;
@@ -197,6 +225,19 @@ function shouldSkipNode(node) {
   // Skip pure numbers, punctuation, symbols, time ranges
   if (!/[A-Za-z]/.test(trimmed)) return true;
   return false;
+}
+
+function collectPlaceholderElements(root) {
+  const els = [];
+  root.querySelectorAll('input[placeholder], textarea[placeholder]').forEach(el => {
+    if (isHiddenByAncestor(el) || el.closest('[data-no-translate]')) return;
+    if (!originalAttrMap.has(el)) {
+      originalAttrMap.set(el, el.getAttribute('placeholder'));
+    }
+    const orig = originalAttrMap.get(el);
+    if (orig && /[A-Za-z]/.test(orig)) els.push(el);
+  });
+  return els;
 }
 
 function collectTextNodes(root) {
@@ -280,29 +321,41 @@ export async function translatePage(targetLang, { force = false } = {}) {
   if (observer) observer.disconnect();
 
   try {
-    const nodes = collectTextNodes(document.body);
-
-    // Restoring back to English
+    // When switching back to English, restore ALL nodes (including hidden views!)
     if (currentLang === 'en') {
-      for (const node of nodes) {
-        if (originalTextMap.has(node)) {
-          node.nodeValue = originalTextMap.get(node);
+      showTrStatus('');
+      const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+      let n;
+      while ((n = walker.nextNode())) {
+        if (originalTextMap.has(n)) {
+          n.nodeValue = originalTextMap.get(n);
         }
       }
+      document.querySelectorAll('input[placeholder], textarea[placeholder]').forEach(el => {
+        if (originalAttrMap.has(el)) el.setAttribute('placeholder', originalAttrMap.get(el));
+      });
       return;
     }
 
-    // Record original English text for every node first
+    const nodes = collectTextNodes(document.body);
+    const placeholderEls = collectPlaceholderElements(document.body);
+
+    // Record original English text for every visible node first
     for (const node of nodes) {
       if (!originalTextMap.has(node)) {
         originalTextMap.set(node, node.nodeValue);
       }
     }
 
-    // Pass 1: Instant 0ms dictionary + cache translation
+    // Pass 1: Instant 0ms dictionary + cache translation on visible nodes & placeholders
     applyDictionaryImmediately(nodes, currentLang);
+    for (const el of placeholderEls) {
+      const orig = originalAttrMap.get(el).trim();
+      const hit = UI_DICT[currentLang]?.[orig] || cache.get(`${currentLang}::${orig}`);
+      if (hit) el.setAttribute('placeholder', hit);
+    }
 
-    // Pass 2: Translate remaining uncached visible strings in small parallel batches
+    // Pass 2: Gather ALL uncached visible strings on THIS page (no hidden-view starvation!)
     const toFetch = [];
     const seen = new Set();
     for (const node of nodes) {
@@ -316,19 +369,39 @@ export async function translatePage(targetLang, { force = false } = {}) {
         toFetch.push(trimmed);
       }
     }
+    for (const el of placeholderEls) {
+      const orig = originalAttrMap.get(el).trim();
+      if (orig && !UI_DICT[currentLang]?.[orig] && (force || !cache.has(`${currentLang}::${orig}`)) && !seen.has(orig)) {
+        seen.add(orig);
+        toFetch.push(orig);
+      }
+    }
 
-    // Prioritize visible content & cap batch size per pass so page stays super responsive
-    const queue = toFetch.slice(0, 60);
-    const concurrency = 4;
+    if (toFetch.length === 0) {
+      showTrStatus('');
+      return;
+    }
+
+    const langObj = UI_LANGUAGES.find(l => l.code === currentLang);
+    showTrStatus(`Translating → ${langObj ? langObj.label : currentLang}...`);
+
+    const queue = toFetch.slice(0, 250);
+    const concurrency = 6;
     for (let i = 0; i < queue.length; i += concurrency) {
       if (jobId !== activeJobId) return;
       const chunk = queue.slice(i, i + concurrency);
       await Promise.all(chunk.map(txt => fetchTranslation(txt, currentLang)));
       if (jobId !== activeJobId) return;
       applyDictionaryImmediately(nodes, currentLang);
+      for (const el of placeholderEls) {
+        const orig = originalAttrMap.get(el).trim();
+        const hit = UI_DICT[currentLang]?.[orig] || cache.get(`${currentLang}::${orig}`);
+        if (hit) el.setAttribute('placeholder', hit);
+      }
     }
 
-    if (queue.length > 0) saveCache();
+    saveCache();
+    showTrStatus('');
   } finally {
     startObserver();
   }

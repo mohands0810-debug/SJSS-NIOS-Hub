@@ -1,7 +1,7 @@
 import { CURRICULA, DISABILITY_PROFILES, GRADES, SUBJECTS } from '../data/curriculumData.js';
 import { sounds } from './soundEngine.js';
 import { initModules, renderModule } from './modules.js';
-import { initTranslator, translatePage } from './translator.js';
+import { initTranslator, translatePage, getUiLanguage } from './translator.js';
 
 // Application State
 const state = {
@@ -137,6 +137,9 @@ function switchModule(moduleName) {
   });
 
   renderModule(moduleName);
+  if (getUiLanguage() !== 'en') {
+    translatePage(getUiLanguage());
+  }
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
