@@ -12,7 +12,7 @@ export default async function handler(req, res) {
   res.setHeader('Referrer-Policy', 'no-referrer');
 
   const cleanText = String(q).substring(0, 480).trim();
-  const targetLang = ['kn', 'hi', 'en'].includes(String(tl)) ? String(tl) : 'kn';
+  const targetLang = ['kn', 'hi', 'ta', 'te', 'ml', 'en'].includes(String(tl)) ? String(tl) : 'kn';
 
   if (targetLang === 'en') {
     return res.status(200).json({ translated: cleanText, tl: 'en', provider: 'passthrough' });

@@ -1,0 +1,366 @@
+/**
+ * Vidya Marga — Whole-Page Multilingual Translator
+ * Instant built-in UI dictionary (Kannada & Hindi) + live cached translation
+ * for Kannada (kn), Hindi (hi), Tamil (ta), Telugu (te), and Malayalam (ml).
+ * Preserves original English text via WeakMap for lossless switching back.
+ */
+
+export const UI_LANGUAGES = [
+  { code: 'en', label: 'EN', fullName: 'English' },
+  { code: 'kn', label: 'ಕನ್ನಡ', fullName: 'ಕನ್ನಡ (Kannada)' },
+  { code: 'hi', label: 'हिन्दी', fullName: 'हिन्दी (Hindi)' },
+  { code: 'ta', label: 'தமிழ்', fullName: 'தமிழ் (Tamil)' },
+  { code: 'te', label: 'తెలుగు', fullName: 'తెలుగు (Telugu)' },
+  { code: 'ml', label: 'മലയാളം', fullName: 'മലയാളം (Malayalam)' }
+];
+
+const CACHE_KEY = 'vidya_marga_ui_tr_v1';
+const LANG_KEY = 'vidya_marga_ui_lang';
+
+const UI_DICT = {
+  kn: {
+    'Home': 'ಮುಖಪುಟ',
+    'Portions': 'ಪಠ್ಯಕ್ರಮ',
+    'Schedule': 'ವೇಳಾಪಟ್ಟಿ',
+    'Notes': 'ಟಿಪ್ಪಣಿಗಳು',
+    'Videos': 'ವೀಡಿಯೊಗಳು',
+    'Quizzes': 'ರಸಪ್ರಶ್ನೆ',
+    'Students': 'ವಿದ್ಯಾರ್ಥಿಗಳು',
+    'Exam Prep': 'ಪರೀಕ್ಷೆ',
+    'Teacher': 'ಶಿಕ್ಷಕರು',
+    'Read Aloud': 'ಓದು',
+    'Dyslexia': 'ಡಿಸ್ಲೆಕ್ಸಿಯಾ',
+    'Dark': 'ಕಪ್ಪು',
+    'Light': 'ಬೆಳಕು',
+    'Projector': 'ಪ್ರೊಜೆಕ್ಟರ್',
+    'Academic Portions': 'ಶೈಕ್ಷಣಿಕ ಪಠ್ಯಕ್ರಮ',
+    'Class Schedules': 'ತರಗತಿ ವೇಳಾಪಟ್ಟಿ',
+    'Topic-wise Notes': 'ವಿಷಯವಾರು ಟಿಪ್ಪಣಿಗಳು',
+    'Educational Videos': 'ಶೈಕ್ಷಣಿಕ ವೀಡಿಯೊಗಳು',
+    'Interactive Quizzes': 'ಸಂವಾದಾತ್ಮಕ ರಸಪ್ರಶ್ನೆ',
+    'Student Details': 'ವಿದ್ಯಾರ್ಥಿ ವಿವರಗಳು',
+    'Examination Prep': 'ಪರೀಕ್ಷಾ ಸಿದ್ಧತೆ',
+    'Teacher Dashboard': 'ಶಿಕ್ಷಕರ ಡ್ಯಾಶ್‌ಬೋರ್ಡ್',
+    'Platform Modules': 'ವೇದಿಕೆ ವಿಭಾಗಗಳು',
+    'NIOS Subjects Offered': 'ಎನ್‌ಐಒಎಸ್ ವಿಷಯಗಳು',
+    'School Notices': 'ಶಾಲಾ ಸೂಚನೆಗಳು',
+    'Explore Syllabus': 'ಪಠ್ಯಕ್ರಮ ನೋಡಿ',
+    'Start Interactive Quiz': 'ರಸಪ್ರಶ್ನೆ ಆರಂಭಿಸಿ',
+    'Print': 'ಮುದ್ರಿಸು',
+    'Print Paper': 'ಪ್ರಶ್ನೆಪತ್ರಿಕೆ ಮುದ್ರಿಸು',
+    'Print Worksheet': 'ವರ್ಕ್‌ಶೀಟ್ ಮುದ್ರಿಸು',
+    'Saved': 'ಉಳಿಸಿದವು',
+    'Reset': 'ಮರುಹೊಂದಿಸಿ',
+    'Cancel': 'ರದ್ದುಮಾಡು',
+    'Close': 'ಮುಚ್ಚಿ',
+    'Edit': 'ತಿದ್ದುಪಡಿ',
+    'Delete': 'ಅಳಿಸು',
+    'Prev': 'ಹಿಂದಿನದು',
+    'Next': 'ಮುಂದಿನದು',
+    'Add Student': 'ವಿದ್ಯಾರ್ಥಿ ಸೇರಿಸಿ',
+    'Add First Student': 'ಮೊದಲ ವಿದ್ಯಾರ್ಥಿ ಸೇರಿಸಿ',
+    'Save Student': 'ವಿದ್ಯಾರ್ಥಿ ಉಳಿಸಿ',
+    'View Profile': 'ಪ್ರೊಫೈಲ್ ನೋಡಿ',
+    'Start Mock Test': 'ಅಣಕು ಪರೀಕ್ಷೆ ಆರಂಭಿಸಿ',
+    'Submit & Grade Test': 'ಸಲ್ಲಿಸಿ ಮತ್ತು ಅಂಕ ನೋಡಿ',
+    'Retake Test': 'ಮತ್ತೆ ಬರೆಯಿರಿ',
+    'Finish Review': 'ಮುಕ್ತಾಯ',
+    'Play Clip': 'ಕ್ಲಿಪ್ ಪ್ಲೇ ಮಾಡಿ',
+    'Watch Online': 'ಆನ್‌ಲೈನ್ ನೋಡಿ',
+    'Status': 'ಸ್ಥಿತಿ',
+    'Pending': 'ಬಾಕಿ',
+    'In Progress': 'ನಡೆಯುತ್ತಿದೆ',
+    'Completed': 'ಪೂರ್ಣಗೊಂಡಿದೆ',
+    'All Status': 'ಎಲ್ಲಾ ಸ್ಥಿತಿ',
+    'Total Students': 'ಒಟ್ಟು ವಿದ್ಯಾರ್ಥಿಗಳು',
+    'Avg Attendance': 'ಸರಾಸರಿ ಹಾಜರಾತಿ',
+    'Avg Quiz Score': 'ಸರಾಸರಿ ಅಂಕ',
+    'Syllabus Done': 'ಪೂರ್ಣ ಪಠ್ಯಕ್ರಮ',
+    'Study Notes': 'ಅಧ್ಯಯನ ಟಿಪ್ಪಣಿಗಳು',
+    'Mock Tests': 'ಅಣಕು ಪರೀಕ್ಷೆಗಳು',
+    'NIOS Inclusive Digital Learning Hub': 'ಎನ್‌ಐಒಎಸ್ ಒಳಗೊಳ್ಳುವ ಡಿಜಿಟಲ್ ಕಲಿಕಾ ವೇದಿಕೆ',
+    'Academic Portions & Syllabus': 'ಶೈಕ್ಷಣಿಕ ಪಠ್ಯಕ್ರಮ ಮತ್ತು ಅಧ್ಯಾಯಗಳು',
+    'Class Schedules & Timetable': 'ತರಗತಿ ವೇಳಾಪಟ್ಟಿ ಮತ್ತು ಸಮಯ',
+    'Topic-wise Study Notes': 'ವಿಷಯವಾರು ಅಧ್ಯಯನ ಟಿಪ್ಪಣಿಗಳು',
+    'Educational Videos & Visual Clips': 'ಶೈಕ್ಷಣಿಕ ವೀಡಿಯೊಗಳು ಮತ್ತು ದೃಶ್ಯ ಕ್ಲಿಪ್‌ಗಳು',
+    'Student Details & Academic Records': 'ವಿದ್ಯಾರ್ಥಿ ವಿವರಗಳು ಮತ್ತು ಶೈಕ್ಷಣಿಕ ದಾಖಲೆಗಳು',
+    'Examination Preparation & Mock Tests': 'ಪರೀಕ್ಷಾ ಸಿದ್ಧತೆ ಮತ್ತು ಅಣಕು ಪರೀಕ್ಷೆಗಳು',
+    'Teacher Management Dashboard': 'ಶಿಕ್ಷಕರ ನಿರ್ವಹಣಾ ಡ್ಯಾಶ್‌ಬೋರ್ಡ್'
+  },
+  hi: {
+    'Home': 'होम',
+    'Portions': 'पाठ्यक्रम',
+    'Schedule': 'समय-सारणी',
+    'Notes': 'नोट्स',
+    'Videos': 'वीडियो',
+    'Quizzes': 'क्विज़',
+    'Students': 'छात्र',
+    'Exam Prep': 'परीक्षा तैयारी',
+    'Teacher': 'शिक्षक',
+    'Read Aloud': 'सुनें',
+    'Dyslexia': 'डिस्लेक्सिया',
+    'Dark': 'डार्क',
+    'Light': 'लाइट',
+    'Projector': 'प्रोजेक्टर',
+    'Academic Portions': 'शैक्षणिक पाठ्यक्रम',
+    'Class Schedules': 'कक्षा समय-सारणी',
+    'Topic-wise Notes': 'विषयवार नोट्स',
+    'Educational Videos': 'शैक्षणिक वीडियो',
+    'Interactive Quizzes': 'इंटरैक्टिव क्विज़',
+    'Student Details': 'छात्र विवरण',
+    'Examination Prep': 'परीक्षा तैयारी',
+    'Teacher Dashboard': 'शिक्षक डैशबोर्ड',
+    'Platform Modules': 'प्लेटफ़ॉर्म मॉड्यूल',
+    'NIOS Subjects Offered': 'एनआईओएस विषय',
+    'School Notices': 'स्कूल सूचनाएँ',
+    'Explore Syllabus': 'पाठ्यक्रम देखें',
+    'Start Interactive Quiz': 'क्विज़ शुरू करें',
+    'Print': 'प्रिंट',
+    'Print Paper': 'पेपर प्रिंट करें',
+    'Print Worksheet': 'वर्कशीट प्रिंट करें',
+    'Saved': 'सहेजे गए',
+    'Reset': 'रीसेट',
+    'Cancel': 'रद्द करें',
+    'Close': 'बंद करें',
+    'Edit': 'संपादित करें',
+    'Delete': 'हटाएँ',
+    'Prev': 'पिछला',
+    'Next': 'अगला',
+    'Add Student': 'छात्र जोड़ें',
+    'Add First Student': 'पहला छात्र जोड़ें',
+    'Save Student': 'छात्र सहेजें',
+    'View Profile': 'प्रोफ़ाइल देखें',
+    'Start Mock Test': 'मॉक टेस्ट शुरू करें',
+    'Submit & Grade Test': 'सबमिट करें',
+    'Retake Test': 'फिर से दें',
+    'Finish Review': 'समाप्त',
+    'Play Clip': 'क्लिप चलाएँ',
+    'Watch Online': 'ऑनलाइन देखें',
+    'Status': 'स्थिति',
+    'Pending': 'लंबित',
+    'In Progress': 'जारी',
+    'Completed': 'पूर्ण',
+    'All Status': 'सभी स्थिति',
+    'Total Students': 'कुल छात्र',
+    'Avg Attendance': 'औसत उपस्थिति',
+    'Avg Quiz Score': 'औसत स्कोर',
+    'Syllabus Done': 'पूर्ण पाठ्यक्रम',
+    'Study Notes': 'अध्ययन नोट्स',
+    'Mock Tests': 'मॉक टेस्ट',
+    'NIOS Inclusive Digital Learning Hub': 'एनआईओएस समावेशी डिजिटल लर्निंग हब',
+    'Academic Portions & Syllabus': 'शैक्षणिक पाठ्यक्रम और अध्याय',
+    'Class Schedules & Timetable': 'कक्षा समय-सारणी',
+    'Topic-wise Study Notes': 'विषयवार अध्ययन नोट्स',
+    'Educational Videos & Visual Clips': 'शैक्षणिक वीडियो और विज़ुअल क्लिप',
+    'Student Details & Academic Records': 'छात्र विवरण और शैक्षणिक रिकॉर्ड',
+    'Examination Preparation & Mock Tests': 'परीक्षा तैयारी और मॉक टेस्ट',
+    'Teacher Management Dashboard': 'शिक्षक प्रबंधन डैशबोर्ड'
+  }
+};
+
+const originalTextMap = new WeakMap();
+const cache = new Map();
+let currentLang = localStorage.getItem(LANG_KEY) || 'en';
+let observer = null;
+let observeTimer = null;
+let activeJobId = 0;
+
+try {
+  const saved = JSON.parse(localStorage.getItem(CACHE_KEY) || '{}');
+  Object.entries(saved).forEach(([k, v]) => cache.set(k, v));
+} catch (_) {}
+
+function saveCache() {
+  try {
+    const obj = {};
+    Array.from(cache.entries()).slice(-350).forEach(([k, v]) => { obj[k] = v; });
+    localStorage.setItem(CACHE_KEY, JSON.stringify(obj));
+  } catch (_) {}
+}
+
+export function getUiLanguage() {
+  return currentLang;
+}
+
+function shouldSkipNode(node) {
+  if (!node || !node.parentElement) return true;
+  const tag = node.parentElement.tagName;
+  if (['SCRIPT', 'STYLE', 'NOSCRIPT', 'SELECT', 'OPTION', 'TEXTAREA', 'INPUT', 'CODE', 'PRE'].includes(tag)) {
+    return true;
+  }
+  if (node.parentElement.closest('[data-no-translate], #selVoice, #selUiLang, #landingSplash')) {
+    return true;
+  }
+  const raw = originalTextMap.get(node) ?? node.nodeValue;
+  const trimmed = (raw || '').trim();
+  if (!trimmed || trimmed.length < 2) return true;
+  // Skip pure numbers, punctuation, symbols, time ranges
+  if (!/[A-Za-z]/.test(trimmed)) return true;
+  return false;
+}
+
+function collectTextNodes(root) {
+  const nodes = [];
+  const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+  let node;
+  while ((node = walker.nextNode())) {
+    if (!shouldSkipNode(node)) {
+      nodes.push(node);
+    }
+  }
+  return nodes;
+}
+
+async function fetchTranslation(text, targetLang) {
+  const key = `${targetLang}::${text}`;
+  if (cache.has(key)) return cache.get(key);
+
+  // Instant local dictionary check
+  const dictHit = UI_DICT[targetLang]?.[text];
+  if (dictHit) {
+    cache.set(key, dictHit);
+    return dictHit;
+  }
+
+  // 1. Server-side cached /api/translate
+  try {
+    const res = await fetch(`/api/translate?tl=${encodeURIComponent(targetLang)}&q=${encodeURIComponent(text.slice(0, 460))}`);
+    if (res.ok) {
+      const data = await res.json();
+      const out = (data && data.translated) ? data.translated.trim() : '';
+      if (out && out.toLowerCase() !== text.toLowerCase()) {
+        cache.set(key, out);
+        return out;
+      }
+    }
+  } catch (_) {}
+
+  // 2. Direct browser fallback to MyMemory
+  try {
+    const r = await fetch(`https://api.mymemory.translated.net/get?q=${encodeURIComponent(text.slice(0, 460))}&langpair=en|${encodeURIComponent(targetLang)}`);
+    if (r.ok) {
+      const d = await r.json();
+      const out = d?.responseData?.translatedText?.trim() || '';
+      if (out && out.toLowerCase() !== text.toLowerCase()) {
+        cache.set(key, out);
+        return out;
+      }
+    }
+  } catch (_) {}
+
+  return text;
+}
+
+function applyDictionaryImmediately(nodes, targetLang) {
+  const dict = UI_DICT[targetLang];
+  if (!dict) return;
+  for (const node of nodes) {
+    const orig = originalTextMap.get(node) ?? node.nodeValue;
+    if (!originalTextMap.has(node)) originalTextMap.set(node, orig);
+    const trimmed = orig.trim();
+    const hit = dict[trimmed] || cache.get(`${targetLang}::${trimmed}`);
+    if (hit) {
+      const lead = orig.match(/^\s*/)[0];
+      const trail = orig.match(/\s*$/)[0];
+      node.nodeValue = `${lead}${hit}${trail}`;
+    }
+  }
+}
+
+export async function translatePage(targetLang, { force = false } = {}) {
+  const jobId = ++activeJobId;
+  currentLang = targetLang || 'en';
+  localStorage.setItem(LANG_KEY, currentLang);
+  document.documentElement.lang = currentLang;
+
+  const sel = document.getElementById('selUiLang');
+  if (sel && sel.value !== currentLang) sel.value = currentLang;
+
+  // Pause observer while mutating text nodes
+  if (observer) observer.disconnect();
+
+  try {
+    const nodes = collectTextNodes(document.body);
+
+    // Restoring back to English
+    if (currentLang === 'en') {
+      for (const node of nodes) {
+        if (originalTextMap.has(node)) {
+          node.nodeValue = originalTextMap.get(node);
+        }
+      }
+      return;
+    }
+
+    // Record original English text for every node first
+    for (const node of nodes) {
+      if (!originalTextMap.has(node)) {
+        originalTextMap.set(node, node.nodeValue);
+      }
+    }
+
+    // Pass 1: Instant 0ms dictionary + cache translation
+    applyDictionaryImmediately(nodes, currentLang);
+
+    // Pass 2: Translate remaining uncached visible strings in small parallel batches
+    const toFetch = [];
+    const seen = new Set();
+    for (const node of nodes) {
+      const orig = originalTextMap.get(node) || '';
+      const trimmed = orig.trim();
+      if (!trimmed) continue;
+      if (UI_DICT[currentLang]?.[trimmed]) continue;
+      if (!force && cache.has(`${currentLang}::${trimmed}`)) continue;
+      if (!seen.has(trimmed)) {
+        seen.add(trimmed);
+        toFetch.push(trimmed);
+      }
+    }
+
+    // Prioritize visible content & cap batch size per pass so page stays super responsive
+    const queue = toFetch.slice(0, 60);
+    const concurrency = 4;
+    for (let i = 0; i < queue.length; i += concurrency) {
+      if (jobId !== activeJobId) return;
+      const chunk = queue.slice(i, i + concurrency);
+      await Promise.all(chunk.map(txt => fetchTranslation(txt, currentLang)));
+      if (jobId !== activeJobId) return;
+      applyDictionaryImmediately(nodes, currentLang);
+    }
+
+    if (queue.length > 0) saveCache();
+  } finally {
+    startObserver();
+  }
+}
+
+function startObserver() {
+  if (!observer) {
+    observer = new MutationObserver(() => {
+      if (currentLang === 'en') return;
+      clearTimeout(observeTimer);
+      observeTimer = setTimeout(() => {
+        translatePage(currentLang);
+      }, 180);
+    });
+  }
+  observer.observe(document.body, { childList: true, subtree: true });
+}
+
+export function initTranslator() {
+  const sel = document.getElementById('selUiLang');
+  if (sel) {
+    sel.innerHTML = UI_LANGUAGES.map(l =>
+      `<option value="${l.code}">${l.fullName}</option>`
+    ).join('');
+    sel.value = currentLang;
+    sel.onchange = (e) => {
+      translatePage(e.target.value);
+    };
+  }
+
+  if (currentLang !== 'en') {
+    setTimeout(() => translatePage(currentLang), 250);
+  }
+  startObserver();
+}

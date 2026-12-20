@@ -1,4 +1,4 @@
-const CACHE_NAME = 'vidya-marga-v5';
+const CACHE_NAME = 'vidya-marga-v6';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
@@ -7,6 +7,7 @@ const ASSETS_TO_CACHE = [
   './src/js/app.js',
   './src/js/modules.js',
   './src/js/store.js',
+  './src/js/translator.js',
   './src/js/soundEngine.js',
   './src/data/curriculumData.js',
   './src/data/niosData.js',

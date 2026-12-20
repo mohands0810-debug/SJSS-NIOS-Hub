@@ -1,6 +1,7 @@
 import { CURRICULA, DISABILITY_PROFILES, GRADES, SUBJECTS } from '../data/curriculumData.js';
 import { sounds } from './soundEngine.js';
 import { initModules, renderModule } from './modules.js';
+import { initTranslator, translatePage } from './translator.js';
 
 // Application State
 const state = {
@@ -98,6 +99,7 @@ function initialize() {
     playTap: (n = 1) => { if (state.soundEffectsEnabled) sounds.playTap(n); }
   });
   switchModule('home');
+  initTranslator();
   dismissLandingSplash();
 }
 
@@ -429,8 +431,10 @@ function initializeSpeechVoices() {
         localStorage.setItem('vidya_marga_selected_voice_id', opt.id);
 
         if (opt.id === 'kannada') {
+          translatePage('kn');
           speakText("ಕನ್ನಡ ಧ್ವನಿ ಆಯ್ಕೆಯಾಗಿದೆ");
         } else if (opt.id === 'hindi') {
+          translatePage('hi');
           speakText("हिंदी आवाज़ चुनी गई है");
         } else {
           speakText("Voice selected.");
