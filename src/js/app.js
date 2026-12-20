@@ -532,22 +532,69 @@ function speakViaUtterance(text, voice, lang, rate, onComplete) {
   }, 35);
 }
 
+const TTS_CACHE_KEY = 'vidya_marga_tts_cache_v1';
 const translationCache = new Map();
+try {
+  const saved = JSON.parse(localStorage.getItem(TTS_CACHE_KEY) || '{}');
+  Object.entries(saved).forEach(([k, v]) => translationCache.set(k, v));
+} catch (_) {}
+
+function persistTranslationCache() {
+  try {
+    const obj = {};
+    // Keep last 120 entries so localStorage stays lightweight
+    const entries = Array.from(translationCache.entries()).slice(-120);
+    entries.forEach(([k, v]) => { obj[k] = v; });
+    localStorage.setItem(TTS_CACHE_KEY, JSON.stringify(obj));
+  } catch (_) {}
+}
+
 let activeSpeechRequestId = 0;
 
+function cleanTextForTranslation(text) {
+  return String(text || '')
+    .replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/gu, ' ')
+    .replace(/[•|→↗↘]/g, ', ')
+    .replace(/\s+/g, ' ')
+    .trim()
+    .substring(0, 480);
+}
+
 async function translateForSpeech(text, targetLang) {
-  const key = `${targetLang}::${text}`;
+  const clean = cleanTextForTranslation(text);
+  if (!clean) return text;
+  const key = `${targetLang}::${clean}`;
   if (translationCache.has(key)) return translationCache.get(key);
+
+  // 1. Try serverless /api/translate (cached across users on Vercel CDN)
   try {
-    const res = await fetch(`/api/translate?tl=${encodeURIComponent(targetLang)}&q=${encodeURIComponent(text.substring(0, 480))}`);
-    if (!res.ok) return text;
-    const data = await res.json();
-    const out = (data && data.translated) ? data.translated : text;
-    translationCache.set(key, out);
-    return out;
-  } catch (e) {
-    return text;
-  }
+    const res = await fetch(`/api/translate?tl=${encodeURIComponent(targetLang)}&q=${encodeURIComponent(clean)}`);
+    if (res.ok) {
+      const data = await res.json();
+      const out = (data && data.translated) ? data.translated.trim() : '';
+      if (out && out.toLowerCase() !== clean.toLowerCase()) {
+        translationCache.set(key, out);
+        persistTranslationCache();
+        return out;
+      }
+    }
+  } catch (_) {}
+
+  // 2. Direct browser fallback to MyMemory (uses visitor IP, avoids shared server 429)
+  try {
+    const mmRes = await fetch(`https://api.mymemory.translated.net/get?q=${encodeURIComponent(clean)}&langpair=en|${encodeURIComponent(targetLang)}`);
+    if (mmRes.ok) {
+      const mmData = await mmRes.json();
+      const out = mmData?.responseData?.translatedText?.trim() || '';
+      if (out && out.toLowerCase() !== clean.toLowerCase()) {
+        translationCache.set(key, out);
+        persistTranslationCache();
+        return out;
+      }
+    }
+  } catch (_) {}
+
+  return clean;
 }
 
 function speakText(text, onComplete) {
