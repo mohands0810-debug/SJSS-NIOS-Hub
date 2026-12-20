@@ -1,4 +1,4 @@
-const CACHE_NAME = 'vidya-marga-v7';
+const CACHE_NAME = 'vidya-marga-v8';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',

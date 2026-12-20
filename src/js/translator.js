@@ -49,6 +49,23 @@ const UI_DICT = {
     'Print': 'ಮುದ್ರಿಸು',
     'Print Paper': 'ಪ್ರಶ್ನೆಪತ್ರಿಕೆ ಮುದ್ರಿಸು',
     'Print Worksheet': 'ವರ್ಕ್‌ಶೀಟ್ ಮುದ್ರಿಸು',
+    'Interactive': 'ಸಂವಾದಾತ್ಮಕ',
+    'Task': 'ಕಾರ್ಯ',
+    'Classroom': 'ತರಗತಿ',
+    'Game': 'ಆಟ',
+    'Concept': 'ಪರಿಕಲ್ಪನೆ',
+    'Clip': 'ಕ್ಲಿಪ್',
+    'The Pathway to Knowledge • NIOS Hub': 'ಜ್ಞಾನದ ಹಾದಿ • ಎನ್‌ಐಒಎಸ್ ಕೇಂದ್ರ',
+    'Vidya Marga': 'ವಿದ್ಯಾ ಮಾರ್ಗ',
+    'NIOS (Open Schooling)': 'ಎನ್‌ಐಒಎಸ್ (ಮುಕ್ತ ಶಿಕ್ಷಣ)',
+    'English (NIOS 202)': 'ಇಂಗ್ಲಿಷ್ (NIOS 202)',
+    'Mathematics (NIOS 211)': 'ಗಣಿತ (NIOS 211)',
+    'Kannada (NIOS 208)': 'ಕನ್ನಡ (NIOS 208)',
+    'Carnatic Music (NIOS 243)': 'ಕರ್ನಾಟಕ ಸಂಗೀತ (NIOS 243)',
+    'Data Entry Operations (NIOS 229)': 'ಡೇಟಾ ಎಂಟ್ರಿ ಕಾರ್ಯಾಚರಣೆಗಳು (NIOS 229)',
+    'Vocational Training (NIOS 632)': 'ವೃತ್ತಿಪರ ತರಬೇತಿ (NIOS 632)',
+    'All Subjects': 'ಎಲ್ಲಾ ವಿಷಯಗಳು',
+    'All Status': 'ಎಲ್ಲಾ ಸ್ಥಿತಿ',
     'Saved': 'ಉಳಿಸಿದವು',
     'Reset': 'ಮರುಹೊಂದಿಸಿ',
     'Cancel': 'ರದ್ದುಮಾಡು',
@@ -118,6 +135,23 @@ const UI_DICT = {
     'Print': 'प्रिंट',
     'Print Paper': 'पेपर प्रिंट करें',
     'Print Worksheet': 'वर्कशीट प्रिंट करें',
+    'Interactive': 'इंटरैक्टिव',
+    'Task': 'कार्य',
+    'Classroom': 'कक्षा',
+    'Game': 'खेल',
+    'Concept': 'अवधारणा',
+    'Clip': 'क्लिप',
+    'The Pathway to Knowledge • NIOS Hub': 'ज्ञान का मार्ग • एनआईओएस हब',
+    'Vidya Marga': 'विद्या मार्ग',
+    'NIOS (Open Schooling)': 'एनआईओएस (मुक्त विद्यालय)',
+    'English (NIOS 202)': 'अंग्रेज़ी (NIOS 202)',
+    'Mathematics (NIOS 211)': 'गणित (NIOS 211)',
+    'Kannada (NIOS 208)': 'कन्नड़ (NIOS 208)',
+    'Carnatic Music (NIOS 243)': 'कर्नाटक संगीत (NIOS 243)',
+    'Data Entry Operations (NIOS 229)': 'डेटा एंट्री ऑपरेशन (NIOS 229)',
+    'Vocational Training (NIOS 632)': 'व्यावसायिक प्रशिक्षण (NIOS 632)',
+    'All Subjects': 'सभी विषय',
+    'All Status': 'सभी स्थिति',
     'Saved': 'सहेजे गए',
     'Reset': 'रीसेट',
     'Cancel': 'रद्द करें',
@@ -160,6 +194,7 @@ const UI_DICT = {
 
 const originalTextMap = new WeakMap();
 const originalAttrMap = new WeakMap();
+const originalOptMap = new WeakMap();
 const cache = new Map();
 let currentLang = localStorage.getItem(LANG_KEY) || 'en';
 let observer = null;
@@ -252,9 +287,29 @@ function collectTextNodes(root) {
   return nodes;
 }
 
+function collectSelectOptions(root) {
+  const opts = [];
+  root.querySelectorAll('select').forEach(sel => {
+    if (sel.id === 'selVoice' || sel.id === 'selUiLang' || sel.closest('[data-no-translate]')) return;
+    if (isHiddenByAncestor(sel)) return;
+    sel.querySelectorAll('option').forEach(opt => {
+      if (!originalOptMap.has(opt)) {
+        originalOptMap.set(opt, opt.textContent);
+      }
+      const orig = originalOptMap.get(opt);
+      if (orig && /[A-Za-z]/.test(orig)) opts.push(opt);
+    });
+  });
+  return opts;
+}
+
+function cleanTranslatedText(str) {
+  return String(str || '').replace(/<\/?g[^>]*>/gi, '').replace(/\s+/g, ' ').trim();
+}
+
 async function fetchTranslation(text, targetLang) {
   const key = `${targetLang}::${text}`;
-  if (cache.has(key)) return cache.get(key);
+  if (cache.has(key)) return cleanTranslatedText(cache.get(key));
 
   // Instant local dictionary check
   const dictHit = UI_DICT[targetLang]?.[text];
@@ -268,7 +323,7 @@ async function fetchTranslation(text, targetLang) {
     const res = await fetch(`/api/translate?tl=${encodeURIComponent(targetLang)}&q=${encodeURIComponent(text.slice(0, 460))}`);
     if (res.ok) {
       const data = await res.json();
-      const out = (data && data.translated) ? data.translated.trim() : '';
+      const out = (data && data.translated) ? cleanTranslatedText(data.translated) : '';
       if (out && out.toLowerCase() !== text.toLowerCase()) {
         cache.set(key, out);
         return out;
@@ -281,7 +336,7 @@ async function fetchTranslation(text, targetLang) {
     const r = await fetch(`https://api.mymemory.translated.net/get?q=${encodeURIComponent(text.slice(0, 460))}&langpair=en|${encodeURIComponent(targetLang)}`);
     if (r.ok) {
       const d = await r.json();
-      const out = d?.responseData?.translatedText?.trim() || '';
+      const out = cleanTranslatedText(d?.responseData?.translatedText || '');
       if (out && out.toLowerCase() !== text.toLowerCase()) {
         cache.set(key, out);
         return out;
@@ -303,7 +358,7 @@ function applyDictionaryImmediately(nodes, targetLang) {
     if (hit) {
       const lead = orig.match(/^\s*/)[0];
       const trail = orig.match(/\s*$/)[0];
-      node.nodeValue = `${lead}${hit}${trail}`;
+      node.nodeValue = `${lead}${cleanTranslatedText(hit)}${trail}`;
     }
   }
 }
@@ -334,11 +389,15 @@ export async function translatePage(targetLang, { force = false } = {}) {
       document.querySelectorAll('input[placeholder], textarea[placeholder]').forEach(el => {
         if (originalAttrMap.has(el)) el.setAttribute('placeholder', originalAttrMap.get(el));
       });
+      document.querySelectorAll('select option').forEach(opt => {
+        if (originalOptMap.has(opt)) opt.textContent = originalOptMap.get(opt);
+      });
       return;
     }
 
     const nodes = collectTextNodes(document.body);
     const placeholderEls = collectPlaceholderElements(document.body);
+    const selectOpts = collectSelectOptions(document.body);
 
     // Record original English text for every visible node first
     for (const node of nodes) {
@@ -347,12 +406,17 @@ export async function translatePage(targetLang, { force = false } = {}) {
       }
     }
 
-    // Pass 1: Instant 0ms dictionary + cache translation on visible nodes & placeholders
+    // Pass 1: Instant 0ms dictionary + cache translation on visible nodes, placeholders & dropdown options
     applyDictionaryImmediately(nodes, currentLang);
     for (const el of placeholderEls) {
       const orig = originalAttrMap.get(el).trim();
       const hit = UI_DICT[currentLang]?.[orig] || cache.get(`${currentLang}::${orig}`);
-      if (hit) el.setAttribute('placeholder', hit);
+      if (hit) el.setAttribute('placeholder', cleanTranslatedText(hit));
+    }
+    for (const opt of selectOpts) {
+      const orig = originalOptMap.get(opt).trim();
+      const hit = UI_DICT[currentLang]?.[orig] || cache.get(`${currentLang}::${orig}`);
+      if (hit) opt.textContent = cleanTranslatedText(hit);
     }
 
     // Pass 2: Gather ALL uncached visible strings on THIS page (no hidden-view starvation!)
@@ -371,6 +435,13 @@ export async function translatePage(targetLang, { force = false } = {}) {
     }
     for (const el of placeholderEls) {
       const orig = originalAttrMap.get(el).trim();
+      if (orig && !UI_DICT[currentLang]?.[orig] && (force || !cache.has(`${currentLang}::${orig}`)) && !seen.has(orig)) {
+        seen.add(orig);
+        toFetch.push(orig);
+      }
+    }
+    for (const opt of selectOpts) {
+      const orig = originalOptMap.get(opt).trim();
       if (orig && !UI_DICT[currentLang]?.[orig] && (force || !cache.has(`${currentLang}::${orig}`)) && !seen.has(orig)) {
         seen.add(orig);
         toFetch.push(orig);
@@ -396,7 +467,12 @@ export async function translatePage(targetLang, { force = false } = {}) {
       for (const el of placeholderEls) {
         const orig = originalAttrMap.get(el).trim();
         const hit = UI_DICT[currentLang]?.[orig] || cache.get(`${currentLang}::${orig}`);
-        if (hit) el.setAttribute('placeholder', hit);
+        if (hit) el.setAttribute('placeholder', cleanTranslatedText(hit));
+      }
+      for (const opt of selectOpts) {
+        const orig = originalOptMap.get(opt).trim();
+        const hit = UI_DICT[currentLang]?.[orig] || cache.get(`${currentLang}::${orig}`);
+        if (hit) opt.textContent = cleanTranslatedText(hit);
       }
     }
 

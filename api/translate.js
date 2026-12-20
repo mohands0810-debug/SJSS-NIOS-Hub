@@ -26,7 +26,8 @@ export default async function handler(req, res) {
     });
     if (mmRes.ok) {
       const mmData = await mmRes.json();
-      const translated = mmData?.responseData?.translatedText?.trim();
+      const rawTranslated = mmData?.responseData?.translatedText?.trim();
+      const translated = rawTranslated ? rawTranslated.replace(/<\/?g[^>]*>/gi, '').replace(/\s+/g, ' ').trim() : '';
       if (translated && translated.toLowerCase() !== cleanText.toLowerCase()) {
         res.setHeader('Content-Type', 'application/json; charset=utf-8');
         res.setHeader('Cache-Control', 'public, max-age=604800, s-maxage=604800');
