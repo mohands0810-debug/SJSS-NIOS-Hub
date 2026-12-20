@@ -350,3 +350,93 @@ body.dark-theme .landing-splash-overlay {
     display: none !important;
   }
 }
+
+/* ========================================================
+   Module Navigation Bar & Form Controls
+   ======================================================== */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+body.light-theme .module-nav-btn {
+  color: #64748b;
+  background-color: transparent;
+  border: 1px solid transparent;
+}
+body.light-theme .module-nav-btn:hover {
+  color: #0f172a;
+  background-color: #f1f5f9;
+}
+body.light-theme .module-nav-btn.module-nav-active {
+  color: #ffffff;
+  background-color: #0f172a;
+  border-color: #0f172a;
+}
+
+body.dark-theme .module-nav-btn {
+  color: #94a3b8;
+  background-color: transparent;
+  border: 1px solid transparent;
+}
+body.dark-theme .module-nav-btn:hover {
+  color: #f8fafc;
+  background-color: #18181c;
+}
+body.dark-theme .module-nav-btn.module-nav-active {
+  color: #09090b;
+  background-color: #f8fafc;
+  border-color: #f8fafc;
+}
+
+/* Consistent themed inputs & textareas */
+body.light-theme .app-input {
+  background-color: #ffffff;
+  color: #0f172a;
+  border: 1px solid #cbd5e1;
+}
+body.light-theme .app-input:focus {
+  border-color: #0f172a;
+  outline: none;
+}
+
+body.dark-theme .app-input {
+  background-color: #18181c;
+  color: #f8fafc;
+  border: 1px solid #3f3f46;
+}
+body.dark-theme .app-input:focus {
+  border-color: #f8fafc;
+  outline: none;
+}
+
+/* Subtle fade-in for module view switches */
+.module-view:not(.hidden) {
+  animation: moduleFadeIn 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+@keyframes moduleFadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Hide module nav in projector fullscreen mode */
+body.projector-fullscreen #moduleNavBar {
+  display: none !important;
+}
+
+/* Print helpers for timetables, notes & exam papers */
+@media print {
+  #moduleNavBar,
+  .no-print {
+    display: none !important;
+  }
+  .print-only {
+    display: block !important;
+  }
+}
+.print-only {
+  display: none;
+}

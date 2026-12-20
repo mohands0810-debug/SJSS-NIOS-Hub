@@ -3,9 +3,7 @@
  */
 
 export const CURRICULA = [
-  { id: 'CBSE', name: 'CBSE (NCERT)', subtitle: 'Central Board of Secondary Education' },
-  { id: 'ICSE', name: 'ICSE', subtitle: 'Indian Certificate of Secondary Education' },
-  { id: 'State_Board', name: 'Karnataka State Board', subtitle: 'DSERT Curricular Framework' }
+  { id: 'NIOS', name: 'NIOS (Open Schooling)', subtitle: 'National Institute of Open Schooling Framework' }
 ];
 
 export const DISABILITY_PROFILES = [
@@ -52,7 +50,7 @@ export const GRADES = [
 export const SUBJECTS = [
   {
     id: 'Math',
-    name: 'Mathematics',
+    name: 'Mathematics (NIOS 211)',
     icon: 'fa-calculator',
     topics: [
       {
@@ -389,157 +387,8 @@ export const SUBJECTS = [
     ]
   },
   {
-    id: 'EVS',
-    name: 'Environmental Studies (EVS)',
-    icon: 'fa-leaf',
-    topics: [
-      {
-        id: 'evs_plants',
-        title: 'Parts of a Plant',
-        description: 'Structure and functions of roots, stem, leaves, and flowers.',
-        taskPrompt: 'Which part of the plant anchors it underground and absorbs water?',
-        promptHi: 'पौधे का कौन सा भाग मिट्टी के नीचे बढ़ता है और पानी सोखता है?',
-        promptKn: 'ಸಸ್ಯದ ಯಾವ ಭಾಗವು ನೆಲದ ಕೆಳಗೆ ಬೆಳೆದು ನೀರನ್ನು ಹೀರಿಕೊಳ್ಳುತ್ತದೆ?',
-        taskItems: ['Roots (Underground)', 'Leaves (Green)', 'Flower (Bloom)'],
-        options: ['Roots', 'Leaves', 'Flower'],
-        correctAnswer: 'Roots',
-        successMessage: 'Correct! Roots grow below the soil to absorb water and nutrients.',
-        questions: [
-          {
-            taskPrompt: 'Which part of the plant anchors it underground and absorbs water?',
-            promptHi: 'पौधे का कौन सा भाग मिट्टी के नीचे बढ़ता है और पानी सोखता है?',
-            promptKn: 'ಸಸ್ಯದ ಯಾವ ಭಾಗವು ನೆಲದ ಕೆಳಗೆ ಬೆಳೆದು ನೀರನ್ನು ಹೀರಿಕೊಳ್ಳುತ್ತದೆ?',
-            taskItems: ['Roots (Underground)', 'Leaves (Green)', 'Flower (Bloom)'],
-            options: ['Roots', 'Leaves', 'Flower'],
-            correctAnswer: 'Roots',
-            successMessage: 'Correct! Roots grow below the soil to absorb water and nutrients.'
-          },
-          {
-            taskPrompt: 'Which green part of the plant catches sunlight to prepare food?',
-            promptHi: 'पौधे की कौन सी हरी पत्तियां धूप से भोजन बनाती हैं?',
-            promptKn: 'ಸಸ್ಯದ ಯಾವ ಹಸಿರು ಭಾಗವು ಸೂರ್ಯನ ಬೆಳಕಿನಿಂದ ಆಹಾರ ತಯಾರಿಸುತ್ತದೆ?',
-            taskItems: ['Leaves', 'Roots', 'Stem'],
-            options: ['Leaves', 'Roots', 'Stem'],
-            correctAnswer: 'Leaves',
-            successMessage: 'Spot on! Leaves are the food factories of plants.'
-          },
-          {
-            taskPrompt: 'Which colorful part of the plant blooms and produces seeds?',
-            promptHi: 'पौधे का कौन सा सुंदर भाग खिलता है और बीज बनाता है?',
-            promptKn: 'ಸಸ್ಯದ ಯಾವ ಸುಂದರ ಬಣ್ಣದ ಭಾಗವು ಅರಳಿ ಬೀಜಗಳನ್ನು ಉತ್ಪಾದಿಸುತ್ತದೆ?',
-            taskItems: ['Flower', 'Roots', 'Branches'],
-            options: ['Flower', 'Roots', 'Branches'],
-            correctAnswer: 'Flower',
-            successMessage: 'Beautiful! Flowers attract butterflies and make seeds.'
-          }
-        ],
-        gameChallenge: {
-          title: 'Plant Parts Relay',
-          instruction: 'Row A identifies what absorbs sunlight; Row B identifies what absorbs water from soil.',
-          left: 'Roots (Water & Soil)',
-          right: 'Leaves (Sunlight & Air)'
-        },
-        videoTitle: 'The Life of a Plant: From Seed to Bloom',
-        videoSubtitle: 'An illustrated guide to plant anatomy',
-        clipSteps: [
-          {
-            duration: 4,
-            caption: 'Step 1: Deep underground, the Roots drink water and anchor the plant.',
-            visualHtml: '<div class="text-center"><div class="text-6xl">🌱</div><div class="text-xs font-bold text-zinc-500 mt-1">1. Roots (Underground)</div></div>'
-          },
-          {
-            duration: 4,
-            caption: 'Step 2: The Stem grows upwards to hold the plant strong.',
-            visualHtml: '<div class="text-center"><div class="text-6xl">🌿</div><div class="text-xs font-bold text-zinc-500 mt-1">2. Stem & Branches</div></div>'
-          },
-          {
-            duration: 4,
-            caption: 'Step 3: Green Leaves absorb sunlight to prepare food for the plant.',
-            visualHtml: '<div class="text-center"><div class="text-6xl">🍃</div><div class="text-xs font-bold text-zinc-500 mt-1">3. Leaves (Sunlight)</div></div>'
-          },
-          {
-            duration: 4,
-            caption: 'Step 4: Finally, bright Flowers bloom to produce seeds and fruits!',
-            visualHtml: '<div class="text-center"><div class="text-6xl">🌸</div><div class="text-xs font-bold text-zinc-500 mt-1">4. Flower & Seeds</div></div>'
-          }
-        ]
-      },
-      {
-        id: 'evs_animals',
-        title: 'Domestic & Wild Animals',
-        description: 'Classifying animals by their habitat, sound, and relation to humans.',
-        taskPrompt: 'Which of these is a domestic animal that lives on farms?',
-        promptHi: 'इनमें से कौन सा पालतू जानवर है जो खेतों या घरों में रहता है?',
-        promptKn: 'ಇವುಗಳಲ್ಲಿ ತೋಟ ಅಥವಾ ಮನೆಗಳಲ್ಲಿ ವಾಸಿಸುವ ಸಾಕುಪ್ರಾಣಿ ಯಾವುದು?',
-        taskItems: ['Cow (Farm)', 'Lion (Jungle)', 'Elephant (Forest)'],
-        options: ['Cow', 'Lion', 'Elephant'],
-        correctAnswer: 'Cow',
-        successMessage: 'Correct! Cows are domestic farm animals.',
-        questions: [
-          {
-            taskPrompt: 'Which of these is a domestic animal that lives on farms?',
-            promptHi: 'इनमें से कौन सा पालतू जानवर है जो खेतों या घरों में रहता है?',
-            promptKn: 'ಇವುಗಳಲ್ಲಿ ತೋಟ ಅಥವಾ ಮನೆಗಳಲ್ಲಿ ವಾಸಿಸುವ ಸಾಕುಪ್ರಾಣಿ ಯಾವುದು?',
-            taskItems: ['Cow (Farm)', 'Lion (Jungle)', 'Elephant (Forest)'],
-            options: ['Cow', 'Lion', 'Elephant'],
-            correctAnswer: 'Cow',
-            successMessage: 'Correct! Cows are domestic farm animals.'
-          },
-          {
-            taskPrompt: 'Which powerful wild animal is known as the King of the Jungle?',
-            promptHi: 'किस शक्तिशाली जंगली जानवर को जंगल का राजा कहा जाता है?',
-            promptKn: 'ಯಾವ ಬಲಿಷ್ಠ ಕಾಡು ಪ್ರಾಣಿಯನ್ನು ಕಾಡಿನ ರಾಜ ಎಂದು ಕರೆಯಲಾಗುತ್ತದೆ?',
-            taskItems: ['Lion (Jungle)', 'Dog (Home)', 'Sheep (Farm)'],
-            options: ['Lion', 'Dog', 'Sheep'],
-            correctAnswer: 'Lion',
-            successMessage: 'Roar! The lion is the majestic King of the Jungle.'
-          },
-          {
-            taskPrompt: 'Which friendly domestic animal barks and guards our houses?',
-            promptHi: 'कौन सा पालतू जानवर भौंकता है और हमारे घर की रखवाली करता है?',
-            promptKn: 'ಯಾವ ಸ್ನೇಹಪರ ಸಾಕುಪ್ರಾಣಿಯು ಬೊಗಳಿ ನಮ್ಮ ಮನೆಯನ್ನು ಕಾಯುತ್ತದೆ?',
-            taskItems: ['Dog', 'Tiger', 'Wolf'],
-            options: ['Dog', 'Tiger', 'Wolf'],
-            correctAnswer: 'Dog',
-            successMessage: 'Good job! Dogs are loyal domestic companions.'
-          }
-        ],
-        gameChallenge: {
-          title: 'Animal Habitat Categorization',
-          instruction: 'Students identify whether the projected animal lives with humans or in the wild.',
-          left: 'Domestic (Farm & Home)',
-          right: 'Wild (Forest & Jungle)'
-        },
-        videoTitle: 'Animal Habitats and Living Patterns',
-        videoSubtitle: 'Understanding wildlife and farm companions',
-        clipSteps: [
-          {
-            duration: 4,
-            caption: 'Step 1: Domestic animals live peacefully with humans on farms and at home.',
-            visualHtml: '<div class="text-center"><div class="text-6xl">🐄</div><div class="text-xs font-bold text-zinc-500 mt-1">Domestic: Cow (Provides milk)</div></div>'
-          },
-          {
-            duration: 4,
-            caption: 'Step 2: Other domestic friends include sheep, horses, and dogs.',
-            visualHtml: '<div class="flex items-center gap-6 text-5xl"><span>🐑</span><span>🐕</span><span>🐎</span></div>'
-          },
-          {
-            duration: 4,
-            caption: 'Step 3: Wild animals live independently in natural forests and jungles.',
-            visualHtml: '<div class="flex items-center gap-6 text-5xl"><span>🦁</span><span>🐘</span><span>🐅</span></div>'
-          },
-          {
-            duration: 4,
-            caption: 'Summary: We care for farm animals, while respecting wildlife in nature.',
-            visualHtml: '<div class="surface-card px-6 py-4 rounded-xl text-lg font-bold">Farm Friends & Wildlife Habitats</div>'
-          }
-        ]
-      }
-    ]
-  },
-  {
     id: 'English',
-    name: 'English Language',
+    name: 'English (NIOS 202)',
     icon: 'fa-spell-check',
     topics: [
       {
@@ -683,12 +532,125 @@ export const SUBJECTS = [
             visualHtml: '<div class="surface-card px-6 py-3 rounded-xl text-xl font-bold">Jump • Clap • Run • Smile</div>'
           }
         ]
+      },
+      {
+        id: 'eng_nios_comp',
+        title: 'NIOS 202: Reading Comprehension',
+        description: 'Finding main ideas, Who/Where/When clues, and everyday vocabulary.',
+        taskPrompt: 'Read: "Meera waters the tulsi plant every morning." WHO waters the plant?',
+        promptHi: 'पढ़ें: "मीरा हर सुबह तुलसी के पौधे को पानी देती है।" पौधे को पानी कौन देता है?',
+        promptKn: 'ಓದಿ: "ಮೀರಾ ಪ್ರತಿದಿನ ಬೆಳಿಗ್ಗೆ ತುಳಸಿ ಗಿಡಕ್ಕೆ ನೀರು ಹಾಕುತ್ತಾಳೆ." ಗಿಡಕ್ಕೆ ನೀರು ಹಾಕುವವರು ಯಾರು?',
+        taskItems: ['Meera', 'Tulsi Plant', 'Morning'],
+        options: ['Meera', 'Tulsi Plant', 'Morning'],
+        correctAnswer: 'Meera',
+        successMessage: 'Correct! Meera is the person doing the action.',
+        questions: [
+          {
+            taskPrompt: 'Read: "Meera waters the tulsi plant every morning." WHO waters the plant?',
+            promptHi: 'पढ़ें: "मीरा हर सुबह तुलसी के पौधे को पानी देती है।" पौधे को पानी कौन देता है?',
+            promptKn: 'ಓದಿ: "ಮೀರಾ ಪ್ರತಿದಿನ ಬೆಳಿಗ್ಗೆ ತುಳಸಿ ಗಿಡಕ್ಕೆ ನೀರು ಹಾಕುತ್ತಾಳೆ." ಗಿಡಕ್ಕೆ ನೀರು ಹಾಕುವವರು ಯಾರು?',
+            taskItems: ['Meera', 'Tulsi Plant', 'Morning'],
+            options: ['Meera', 'Tulsi Plant', 'Morning'],
+            correctAnswer: 'Meera',
+            successMessage: 'Correct! Meera is the person doing the action.'
+          },
+          {
+            taskPrompt: 'Which question word helps us find the PLACE in a story?',
+            promptHi: 'कहानी में स्थान जानने के लिए किस प्रश्न शब्द का उपयोग होता है?',
+            promptKn: 'ಕಥೆಯಲ್ಲಿ ಸ್ಥಳವನ್ನು ತಿಳಿಯಲು ಯಾವ ಪ್ರಶ್ನ ಪದವನ್ನು ಬಳಸುತ್ತೇವೆ?',
+            taskItems: ['Where', 'Who', 'When'],
+            options: ['Where', 'Who', 'When'],
+            correctAnswer: 'Where',
+            successMessage: 'Well done! "Where" asks about a place; "Who" asks about a person.'
+          },
+          {
+            taskPrompt: 'Which greeting is best for a formal leave letter to the Principal?',
+            promptHi: 'प्रधानाचार्य को छुट्टी के पत्र के लिए सबसे अच्छा अभिवादन कौन सा है?',
+            promptKn: 'ಪ್ರಾಂಶುಪಾಲರಿಗೆ ರಜಾ ಪತ್ರ ಬರೆಯುವಾಗ ಯಾವ ಗೌರವ ಪದ ಬಳಸುತ್ತೇವೆ?',
+            taskItems: ['Respected Sir / Madam', 'Hey Buddy', 'See ya'],
+            options: ['Respected Sir / Madam', 'Hey Buddy', 'See ya'],
+            correctAnswer: 'Respected Sir / Madam',
+            successMessage: 'Polite and formal! Always start school letters with "Respected Sir / Madam".'
+          }
+        ],
+        gameChallenge: {
+          title: 'Who, Where, When Game',
+          instruction: 'Teacher reads a short sentence. Teams call out Who did it and When it happened.',
+          left: 'WHO (Person)',
+          right: 'WHERE (Place)'
+        },
+        videoTitle: 'Finding the Main Idea in Passages',
+        videoSubtitle: 'Simple 3-step reading comprehension strategy',
+        clipSteps: [
+          {
+            duration: 4,
+            caption: 'Step 1: Read the passage slowly twice and spot people, places, and times.',
+            visualHtml: '<div class="surface-card px-6 py-4 rounded-xl text-lg font-bold">Who? • Where? • When? • Why?</div>'
+          },
+          {
+            duration: 4,
+            caption: 'Step 2: Check the first and last sentences to quickly discover the main idea.',
+            visualHtml: '<div class="surface-card px-6 py-4 rounded-xl text-lg font-semibold">"Meera waters the tulsi plant every morning." → Main idea: Caring for plants daily!</div>'
+          }
+        ]
+      },
+      {
+        id: 'eng_nios_grammar',
+        title: 'NIOS 202: Grammar & Tenses',
+        description: 'Identifying nouns, verbs, and forming past/present sentences.',
+        taskPrompt: 'Choose the correct past tense: "Yesterday, Ananya ____ the keyboard."',
+        promptHi: 'सही भूतकाल चुनें: "कल अनन्या ने कीबोर्ड ____।"',
+        promptKn: 'ಸರಿಯಾದ ಭೂತಕಾಲದ ಪದ ಆರಿಸಿ: "ನಿನ್ನೆ ಅನನ್ಯ ಕೀಬೋರ್ಡ್ ____."',
+        taskItems: ['played', 'plays', 'playing'],
+        options: ['played', 'plays', 'playing'],
+        correctAnswer: 'played',
+        successMessage: 'Awesome! "Played" is the past tense for yesterday.',
+        questions: [
+          {
+            taskPrompt: 'Choose the correct past tense: "Yesterday, Ananya ____ the keyboard."',
+            promptHi: 'सही भूतकाल चुनें: "कल अनन्या ने कीबोर्ड ____।"',
+            promptKn: 'ಸರಿಯಾದ ಭೂತಕಾಲದ ಪದ ಆರಿಸಿ: "ನಿನ್ನೆ ಅನನ್ಯ ಕೀಬೋರ್ಡ್ ____."',
+            taskItems: ['played', 'plays', 'playing'],
+            options: ['played', 'plays', 'playing'],
+            correctAnswer: 'played',
+            successMessage: 'Awesome! "Played" is the past tense for yesterday.'
+          },
+          {
+            taskPrompt: 'Which word is a NOUN (naming word)?',
+            promptHi: 'इनमें से कौन सा शब्द संज्ञा (नाम वाला शब्द) है?',
+            promptKn: 'ಈ ಕೆಳಗಿನವುಗಳಲ್ಲಿ ಯಾವುದು ನಾಮಪದ?',
+            taskItems: ['School', 'Quickly', 'Run'],
+            options: ['School', 'Quickly', 'Run'],
+            correctAnswer: 'School',
+            successMessage: 'Correct! "School" is a naming word for a place.'
+          }
+        ],
+        gameChallenge: {
+          title: 'Noun vs Verb Challenge',
+          instruction: 'Teacher says a word. Teams raise one hand for Noun or act it out for Verb.',
+          left: 'Noun (Naming Word)',
+          right: 'Verb (Action Word)'
+        },
+        videoTitle: 'Nouns, Verbs & Simple Tenses',
+        videoSubtitle: 'Quick visual review for NIOS English',
+        clipSteps: [
+          {
+            duration: 4,
+            caption: 'Nouns name people, places, or things: Teacher, School, Mango.',
+            visualHtml: '<div class="flex gap-3 justify-center text-sm font-bold"><span class="surface-card px-4 py-2 rounded-lg">Teacher</span><span class="surface-card px-4 py-2 rounded-lg">School</span><span class="surface-card px-4 py-2 rounded-lg">Mango</span></div>'
+          },
+          {
+            duration: 4,
+            caption: 'Verbs show action! Add -ed for many past tense verbs: play → played.',
+            visualHtml: '<div class="surface-card px-6 py-4 rounded-xl text-2xl font-black">play → played ✅</div>'
+          }
+        ]
       }
     ]
   },
   {
     id: 'Kannada',
-    name: 'Kannada (ಕನ್ನಡ)',
+    name: 'Kannada (NIOS 208)',
     icon: 'fa-language',
     topics: [
       {
@@ -967,6 +929,394 @@ export const SUBJECTS = [
             duration: 4,
             caption: 'ಸಾರಾಂಶ: ಮನೆ, ಮರ, ಹೂವು — ನಿಸರ್ಗ ಮತ್ತು ನಮ್ಮ ಬದುಕು.',
             visualHtml: '<div class="surface-card px-6 py-4 rounded-xl text-xl font-bold">🏠 ಮನೆ • 🌳 ಮರ • 🌸 ಹೂವು</div>'
+          }
+        ]
+      }
+    ]
+  },
+  {
+    id: 'CarnaticMusic',
+    name: 'Carnatic Music (NIOS 243)',
+    icon: 'fa-music',
+    topics: [
+      {
+        id: 'car_swaras',
+        title: 'Sapta Swaras (Sa Ri Ga Ma Pa Da Ni)',
+        description: 'Foundational seven musical notes and pitch order in Carnatic music.',
+        taskPrompt: 'How many fundamental Sapta Swaras are there in Carnatic Music?',
+        promptHi: 'कर्नाटक संगीत में कितने मूल सप्त स्वर होते हैं?',
+        promptKn: 'ಕರ್ನಾಟಕ ಸಂಗೀತದಲ್ಲಿ ಎಷ್ಟು ಮೂಲ ಸಪ್ತ ಸ್ವರಗಳಿವೆ?',
+        taskItems: ['Sa', 'Ri', 'Ga', 'Ma', 'Pa', 'Da', 'Ni'],
+        options: ['5', '7', '9'],
+        correctAnswer: '7',
+        successMessage: 'Well done! There are 7 Sapta Swaras: Sa, Ri, Ga, Ma, Pa, Da, Ni.',
+        questions: [
+          {
+            taskPrompt: 'How many fundamental Sapta Swaras are there in Carnatic Music?',
+            promptHi: 'कर्नाटक संगीत में कितने मूल सप्त स्वर होते हैं?',
+            promptKn: 'ಕರ್ನಾಟಕ ಸಂಗೀತದಲ್ಲಿ ಎಷ್ಟು ಮೂಲ ಸಪ್ತ ಸ್ವರಗಳಿವೆ?',
+            taskItems: ['Sa', 'Ri', 'Ga', 'Ma', 'Pa', 'Da', 'Ni'],
+            options: ['5', '7', '9'],
+            correctAnswer: '7',
+            successMessage: 'Well done! There are 7 Sapta Swaras: Sa, Ri, Ga, Ma, Pa, Da, Ni.'
+          },
+          {
+            taskPrompt: 'Which two notes are constant (Achalaswaras) and never change pitch?',
+            promptHi: 'कौन से दो स्वर अचल स्वर हैं जो कभी नहीं बदलते?',
+            promptKn: 'ಯಾವ ಎರಡು ಸ್ವರಗಳು ಅಚಲ ಸ್ವರಗಳಾಗಿವೆ?',
+            taskItems: ['Sa (Shadjam)', 'Pa (Panchamam)', 'Ri (Rishabham)'],
+            options: ['Sa and Pa', 'Ri and Ga', 'Ma and Da'],
+            correctAnswer: 'Sa and Pa',
+            successMessage: 'Correct! Sa (Shadjam) and Pa (Panchamam) are always constant.'
+          },
+          {
+            taskPrompt: 'What is the ascending order of notes (Sa to upper Sa) called?',
+            promptHi: 'स्वरों के चढ़ते क्रम को क्या कहते हैं?',
+            promptKn: 'ಸ್ವರಗಳ ಏರಿಕೆ ಕ್ರಮವನ್ನು ಏನೆಂದು ಕರೆಯುತ್ತಾರೆ?',
+            taskItems: ['Arohanam ↗', 'Avarohanam ↘', 'Tala ♩'],
+            options: ['Arohanam', 'Avarohanam', 'Shruti'],
+            correctAnswer: 'Arohanam',
+            successMessage: 'Excellent! Arohanam is ascending order; Avarohanam is descending.'
+          }
+        ],
+        gameChallenge: {
+          title: 'Swara Pitch Relay',
+          instruction: 'Teacher sings a note. Team A sings the next ascending swara; Team B claps the steady Shruti beat.',
+          left: 'Sa → Ri → Ga → Ma',
+          right: 'Pa → Da → Ni → Ṡa'
+        },
+        videoTitle: 'Sapta Swaras & Mayamalavagowla Demo',
+        videoSubtitle: 'Visual step-by-step introduction to the 7 Carnatic notes',
+        clipSteps: [
+          {
+            duration: 4,
+            caption: 'Step 1: Sa (Shadjam) is the base note. Listen carefully to your Shruti box first.',
+            visualHtml: '<div class="text-center"><div class="text-6xl font-black mb-2">Sa</div><div class="text-sm text-zinc-500">Shadjam — Foundation Note 🎵</div></div>'
+          },
+          {
+            duration: 4,
+            caption: 'Step 2: Sing the rising Arohanam: Sa, Ri, Ga, Ma, Pa, Da, Ni, upper Sa!',
+            visualHtml: '<div class="flex flex-wrap justify-center gap-2 text-lg font-bold"><span class="surface-card px-3 py-2 rounded-lg">Sa</span><span class="surface-card px-3 py-2 rounded-lg">Ri</span><span class="surface-card px-3 py-2 rounded-lg">Ga</span><span class="surface-card px-3 py-2 rounded-lg">Ma</span><span class="surface-card px-3 py-2 rounded-lg">Pa</span><span class="surface-card px-3 py-2 rounded-lg">Da</span><span class="surface-card px-3 py-2 rounded-lg">Ni</span><span class="surface-card px-3 py-2 rounded-lg">Ṡa</span></div>'
+          },
+          {
+            duration: 4,
+            caption: 'Step 3: Now descend smoothly in Avarohanam: Ṡa, Ni, Da, Pa, Ma, Ga, Ri, Sa!',
+            visualHtml: '<div class="surface-card px-6 py-4 rounded-xl text-xl font-black">Ṡa • Ni • Da • Pa • Ma • Ga • Ri • Sa</div>'
+          }
+        ]
+      },
+      {
+        id: 'car_talas',
+        title: 'Talas & Rhythm (Adi & Rupaka)',
+        description: 'Keeping uniform musical beats with traditional hand gestures.',
+        taskPrompt: 'How many beats (aksharas) are in one cycle of Adi Tala?',
+        promptHi: 'आदि ताल के एक चक्र में कितनी मात्राएँ होती हैं?',
+        promptKn: 'ಆದಿ ತಾಳದ ಒಂದು ಆವರ್ತನದಲ್ಲಿ ಎಷ್ಟು ಅಕ್ಷರಗಳಿವೆ?',
+        taskItems: ['Clap (1)', '2-3-4 (Fingers)', 'Clap-Wave (5-6)', 'Clap-Wave (7-8)'],
+        options: ['3 beats', '6 beats', '8 beats'],
+        correctAnswer: '8 beats',
+        successMessage: 'Great rhythm! Adi Tala has 8 beats (4 + 2 + 2).',
+        questions: [
+          {
+            taskPrompt: 'How many beats (aksharas) are in one cycle of Adi Tala?',
+            promptHi: 'आदि ताल के एक चक्र में कितनी मात्राएँ होती हैं?',
+            promptKn: 'ಆದಿ ತಾಳದ ಒಂದು ಆವರ್ತನದಲ್ಲಿ ಎಷ್ಟು ಅಕ್ಷರಗಳಿವೆ?',
+            taskItems: ['Clap (1)', '2-3-4 (Fingers)', 'Clap-Wave (5-6)', 'Clap-Wave (7-8)'],
+            options: ['3 beats', '6 beats', '8 beats'],
+            correctAnswer: '8 beats',
+            successMessage: 'Great rhythm! Adi Tala has 8 beats (4 + 2 + 2).'
+          },
+          {
+            taskPrompt: 'How many beats are in one simple cycle of Rupaka Tala?',
+            promptHi: 'रूपक ताल के एक चक्र में कितनी मात्राएँ होती हैं?',
+            promptKn: 'ರೂಪಕ ತಾಳದಲ್ಲಿ ಎಷ್ಟು ಅಕ್ಷರಗಳಿವೆ?',
+            taskItems: ['Clap (1)', 'Clap (2)', 'Wave (3)'],
+            options: ['3 beats', '5 beats', '8 beats'],
+            correctAnswer: '3 beats',
+            successMessage: 'Spot on! Rupaka Tala has 3 beats: Clap, Clap, Wave.'
+          },
+          {
+            taskPrompt: 'Which Melakarta raga is used to teach beginner Sarali Varisai?',
+            promptHi: 'शुरुआती सरली वरिसै किस राग में सिखाई जाती है?',
+            promptKn: 'ಆರಂಭಿಕ ಸರಳಿ ವರಿಸೆಗಳನ್ನು ಯಾವ ರಾಗದಲ್ಲಿ ಕಲಿಸಲಾಗುತ್ತದೆ?',
+            taskItems: ['Mayamalavagowla', 'Mohanam', 'Kalyani'],
+            options: ['Mayamalavagowla', 'Mohanam', 'Kalyani'],
+            correctAnswer: 'Mayamalavagowla',
+            successMessage: 'Correct! Mayamalavagowla is the traditional beginner raga.'
+          }
+        ],
+        gameChallenge: {
+          title: 'Clap & Wave Rhythm Circle',
+          instruction: 'Count aloud 1 to 8 steadily in unison while clapping on beats 1, 5, and 7.',
+          left: 'Adi Tala (8 Beats)',
+          right: 'Rupaka Tala (3 Beats)'
+        },
+        videoTitle: 'Adi Tala 8-Beat Cycle Demo',
+        videoSubtitle: 'Visual hand-gesture sequence for keeping steady rhythm',
+        clipSteps: [
+          {
+            duration: 4,
+            caption: 'Laghu (Beats 1 to 4): Clap on 1, then count pinky (2), ring (3), middle (4).',
+            visualHtml: '<div class="flex gap-3 text-lg font-bold"><span class="surface-card px-4 py-3 rounded-xl">👏 1</span><span class="surface-card px-4 py-3 rounded-xl">2</span><span class="surface-card px-4 py-3 rounded-xl">3</span><span class="surface-card px-4 py-3 rounded-xl">4</span></div>'
+          },
+          {
+            duration: 4,
+            caption: 'Drutam 1 & 2 (Beats 5 to 8): Clap (5), Wave (6), Clap (7), Wave (8).',
+            visualHtml: '<div class="flex gap-3 text-lg font-bold"><span class="surface-card px-4 py-3 rounded-xl">👏 5</span><span class="surface-card px-4 py-3 rounded-xl">✋ 6</span><span class="surface-card px-4 py-3 rounded-xl">👏 7</span><span class="surface-card px-4 py-3 rounded-xl">✋ 8</span></div>'
+          }
+        ]
+      }
+    ]
+  },
+  {
+    id: 'DataEntry',
+    name: 'Data Entry Operations (NIOS 229)',
+    icon: 'fa-keyboard',
+    topics: [
+      {
+        id: 'deo_basics',
+        title: 'Computer Basics & Hardware',
+        description: 'Input devices, CPU processing, output devices, and safe internet habits.',
+        taskPrompt: 'Which of the following is an OUTPUT device that shows results on screen?',
+        promptHi: 'निम्न में से कौन सा आउटपुट डिवाइस स्क्रीन पर परिणाम दिखाता है?',
+        promptKn: 'ಈ ಕೆಳಗಿನವುಗಳಲ್ಲಿ ಯಾವುದು ಔಟ್‌ಪುಟ್ ಸಾಧನವಾಗಿದೆ?',
+        taskItems: ['⌨️ Keyboard', '🖱️ Mouse', '🖥️ Monitor'],
+        options: ['Keyboard', 'Mouse', 'Monitor'],
+        correctAnswer: 'Monitor',
+        successMessage: 'Correct! A Monitor displays visual output from the computer.',
+        questions: [
+          {
+            taskPrompt: 'Which of the following is an OUTPUT device that shows results on screen?',
+            promptHi: 'निम्न में से कौन सा आउटपुट डिवाइस स्क्रीन पर परिणाम दिखाता है?',
+            promptKn: 'ಈ ಕೆಳಗಿನವುಗಳಲ್ಲಿ ಯಾವುದು ಔಟ್‌ಪುಟ್ ಸಾಧನವಾಗಿದೆ?',
+            taskItems: ['⌨️ Keyboard', '🖱️ Mouse', '🖥️ Monitor'],
+            options: ['Keyboard', 'Mouse', 'Monitor'],
+            correctAnswer: 'Monitor',
+            successMessage: 'Correct! A Monitor displays visual output from the computer.'
+          },
+          {
+            taskPrompt: 'Which part is called the "brain" of the computer?',
+            promptHi: 'कंप्यूटर का मस्तिष्क किसे कहा जाता है?',
+            promptKn: 'ಕಂಪ್ಯೂಟರ್‌ನ ಮೆದುಳು ಎಂದು ಯಾವುದನ್ನು ಕರೆಯುತ್ತಾರೆ?',
+            taskItems: ['CPU', 'Printer', 'Speaker'],
+            options: ['CPU', 'Printer', 'Speaker'],
+            correctAnswer: 'CPU',
+            successMessage: 'Well done! The CPU processes instructions and calculations.'
+          },
+          {
+            taskPrompt: 'Which safe habit protects your online account?',
+            promptHi: 'कौन सी सुरक्षित आदत आपके खाते की सुरक्षा करती है?',
+            promptKn: 'ಯಾವ ಸುರಕ್ಷಿತ ಅಭ್ಯಾಸವು ನಿಮ್ಮ ಖಾತೆಯನ್ನು ರಕ್ಷಿಸುತ್ತದೆ?',
+            taskItems: ['Strong Password', 'Share OTP', 'Write on Wall'],
+            options: ['Strong Password', 'Share OTP', 'Write on Wall'],
+            correctAnswer: 'Strong Password',
+            successMessage: 'Awesome! Never share your password or OTP with anyone.'
+          }
+        ],
+        gameChallenge: {
+          title: 'Input vs Output Rally',
+          instruction: 'Teacher names a computer part. Team A raises hands for Input; Team B for Output.',
+          left: 'Input (Keyboard / Mouse)',
+          right: 'Output (Monitor / Printer)'
+        },
+        videoTitle: 'How Computers Process Data',
+        videoSubtitle: 'Input → Processing → Output → Storage visual guide',
+        clipSteps: [
+          {
+            duration: 4,
+            caption: 'Step 1: You type text or click using Input Devices like Keyboard and Mouse.',
+            visualHtml: '<div class="text-5xl flex gap-6 justify-center"><span>⌨️</span><span>🖱️</span></div>'
+          },
+          {
+            duration: 4,
+            caption: 'Step 2: The CPU processes your instructions inside the computer.',
+            visualHtml: '<div class="surface-card px-8 py-5 rounded-2xl text-2xl font-black">CPU Processing ⚙️</div>'
+          },
+          {
+            duration: 4,
+            caption: 'Step 3: Results appear on the Monitor (Output) and can be saved to Storage.',
+            visualHtml: '<div class="text-5xl flex gap-6 justify-center items-center"><span>🖥️</span><span>→</span><span>💾</span></div>'
+          }
+        ]
+      },
+      {
+        id: 'deo_office',
+        title: 'Word Shortcuts & Excel Formulas',
+        description: 'Productivity shortcuts and basic spreadsheet calculations.',
+        taskPrompt: 'Every formula in a spreadsheet (Excel) must start with which symbol?',
+        promptHi: 'एक्सेल में हर फॉर्मूला किस चिह्न से शुरू होता है?',
+        promptKn: 'ಎಕ್ಸೆಲ್‌ನಲ್ಲಿ ಪ್ರತಿಯೊಂದು ಸೂತ್ರವು ಯಾವ ಚಿಹ್ನೆಯಿಂದ ಪ್ರಾರಂಭವಾಗಬೇಕು?',
+        taskItems: ['=', '#', '$'],
+        options: ['=', '#', '$'],
+        correctAnswer: '=',
+        successMessage: 'Correct! Every Excel formula begins with the equals (=) sign.',
+        questions: [
+          {
+            taskPrompt: 'Every formula in a spreadsheet (Excel) must start with which symbol?',
+            promptHi: 'एक्सेल में हर फॉर्मूला किस चिह्न से शुरू होता है?',
+            promptKn: 'ಎಕ್ಸೆಲ್‌ನಲ್ಲಿ ಪ್ರತಿಯೊಂದು ಸೂತ್ರವು ಯಾವ ಚಿಹ್ನೆಯಿಂದ ಪ್ರಾರಂಭವಾಗಬೇಕು?',
+            taskItems: ['=', '#', '$'],
+            options: ['=', '#', '$'],
+            correctAnswer: '=',
+            successMessage: 'Correct! Every Excel formula begins with the equals (=) sign.'
+          },
+          {
+            taskPrompt: 'Which keyboard shortcut saves your document quickly?',
+            promptHi: 'दस्तावेज़ को जल्दी सेव करने का शॉर्टकट क्या है?',
+            promptKn: 'ನಿಮ್ಮ ದಾಖಲೆಯನ್ನು ಉಳಿಸಲು (Save) ಯಾವ ಶಾರ್ಟ್‌ಕಟ್ ಬಳಸುತ್ತೇವೆ?',
+            taskItems: ['Ctrl + S', 'Ctrl + P', 'Ctrl + Z'],
+            options: ['Ctrl + S', 'Ctrl + P', 'Ctrl + Z'],
+            correctAnswer: 'Ctrl + S',
+            successMessage: 'Spot on! Press Ctrl + S regularly to save your work.'
+          },
+          {
+            taskPrompt: 'Which formula adds all numbers from cell B2 to B6?',
+            promptHi: 'सेल B2 से B6 तक संख्याएँ जोड़ने का फॉर्मूला क्या है?',
+            promptKn: 'B2 ನಿಂದ B6 ವರೆಗೆ ಸಂಖ್ಯೆಗಳನ್ನು ಕೂಡಲು ಯಾವ ಸೂತ್ರ ಬಳಸುತ್ತೇವೆ?',
+            taskItems: ['=SUM(B2:B6)', '=MAX(B2:B6)', '=MIN(B2:B6)'],
+            options: ['=SUM(B2:B6)', '=MAX(B2:B6)', '=MIN(B2:B6)'],
+            correctAnswer: '=SUM(B2:B6)',
+            successMessage: 'Great job! =SUM(B2:B6) totals the whole range.'
+          }
+        ],
+        gameChallenge: {
+          title: 'Shortcut Speed Check',
+          instruction: 'Teacher calls an action (Save, Copy, Paste, Undo). Teams shout the Ctrl shortcut!',
+          left: 'Ctrl + S (Save)',
+          right: 'Ctrl + Z (Undo)'
+        },
+        videoTitle: 'Essential Shortcuts & =SUM()',
+        videoSubtitle: 'Quick visual review for Data Entry practical exams',
+        clipSteps: [
+          {
+            duration: 4,
+            caption: 'Use Ctrl + S to save, Ctrl + C to copy, and Ctrl + V to paste text.',
+            visualHtml: '<div class="flex flex-wrap gap-3 justify-center text-sm font-bold"><span class="surface-card px-4 py-2 rounded-lg">Ctrl + S = Save</span><span class="surface-card px-4 py-2 rounded-lg">Ctrl + C = Copy</span><span class="surface-card px-4 py-2 rounded-lg">Ctrl + V = Paste</span></div>'
+          },
+          {
+            duration: 4,
+            caption: 'In Excel, type =SUM(B2:B6) and press Enter to add numbers automatically!',
+            visualHtml: '<div class="surface-card px-8 py-5 rounded-2xl text-2xl font-mono font-black">=SUM(B2:B6) ✅</div>'
+          }
+        ]
+      }
+    ]
+  },
+  {
+    id: 'Vocational',
+    name: 'Vocational Training (NIOS 632)',
+    icon: 'fa-briefcase',
+    topics: [
+      {
+        id: 'voc_skills',
+        title: 'Tailoring & Kitchen Gardening',
+        description: 'Practical livelihood skills, tool safety, and basic plant care.',
+        taskPrompt: 'How should you safely pass a pair of scissors to a classmate?',
+        promptHi: 'कैंची को सुरक्षित रूप से कैसे पकड़ाना चाहिए?',
+        promptKn: 'ಕತ್ತರಿಯನ್ನು ಸಹಪಾಠಿಗೆ ಸುರಕ್ಷಿತವಾಗಿ ಹೇಗೆ ನೀಡಬೇಕು?',
+        taskItems: ['Closed, Handle First', 'Open Blades First', 'Throw Gently'],
+        options: ['Closed, Handle First', 'Open Blades First', 'Throw Gently'],
+        correctAnswer: 'Closed, Handle First',
+        successMessage: 'Safe and smart! Always pass closed scissors handle-first.',
+        questions: [
+          {
+            taskPrompt: 'How should you safely pass a pair of scissors to a classmate?',
+            promptHi: 'कैंची को सुरक्षित रूप से कैसे पकड़ाना चाहिए?',
+            promptKn: 'ಕತ್ತರಿಯನ್ನು ಸಹಪಾಠಿಗೆ ಸುರಕ್ಷಿತವಾಗಿ ಹೇಗೆ ನೀಡಬೇಕು?',
+            taskItems: ['Closed, Handle First', 'Open Blades First', 'Throw Gently'],
+            options: ['Closed, Handle First', 'Open Blades First', 'Throw Gently'],
+            correctAnswer: 'Closed, Handle First',
+            successMessage: 'Safe and smart! Always pass closed scissors handle-first.'
+          },
+          {
+            taskPrompt: 'When is the best time to water kitchen garden plants?',
+            promptHi: 'बगीचे के पौधों को पानी देने का सबसे अच्छा समय कब है?',
+            promptKn: 'ಗಿಡಗಳಿಗೆ ನೀರು ಹಾಕಲು ಉತ್ತಮ ಸಮಯ ಯಾವುದು?',
+            taskItems: ['Morning or Evening', 'Midday Harsh Sun', 'Once a Month'],
+            options: ['Morning or Evening', 'Midday Harsh Sun', 'Once a Month'],
+            correctAnswer: 'Morning or Evening',
+            successMessage: 'Correct! Morning or evening watering helps roots absorb water cleanly.'
+          },
+          {
+            taskPrompt: 'What should you do with sewing needles immediately after stitching?',
+            promptHi: 'सिलाई के बाद सुई को कहाँ रखना चाहिए?',
+            promptKn: 'ಹೊಲಿಗೆ ಮುಗಿದ ತಕ್ಷಣ ಸೂಜಿಯನ್ನು ಎಲ್ಲಿ ಇಡಬೇಕು?',
+            taskItems: ['Pincushion', 'On the Chair', 'On the Floor'],
+            options: ['Pincushion', 'On the Chair', 'On the Floor'],
+            correctAnswer: 'Pincushion',
+            successMessage: 'Great habit! Always store needles safely in a pincushion.'
+          }
+        ],
+        gameChallenge: {
+          title: 'Safe vs Unsafe Workshop Check',
+          instruction: 'Teacher reads a habit. Class raises thumbs up for Safe or points to the rule card to fix it.',
+          left: 'Safe Tool Handling',
+          right: 'Clean Workspace'
+        },
+        videoTitle: 'Workshop Safety & Plant Care',
+        videoSubtitle: 'Visual checklist for tailoring and kitchen gardening',
+        clipSteps: [
+          {
+            duration: 4,
+            caption: 'Measure twice before cutting, keep needles in a pincushion, and pass scissors handle-first.',
+            visualHtml: '<div class="text-5xl flex gap-6 justify-center"><span>📏</span><span>✂️</span><span>🧵</span></div>'
+          },
+          {
+            duration: 4,
+            caption: 'For kitchen gardens: use compost soil, sunny spots, and water every morning or evening.',
+            visualHtml: '<div class="text-5xl flex gap-6 justify-center"><span>🌱</span><span>☀️</span><span>💧</span></div>'
+          }
+        ]
+      },
+      {
+        id: 'voc_hygiene',
+        title: 'Bakery Hygiene & Office Etiquette',
+        description: 'Clean food handling rules and polite workplace habits.',
+        taskPrompt: 'What is the very FIRST step before touching food or baking ingredients?',
+        promptHi: 'खाना या बेकिंग सामग्री छूने से पहले सबसे पहला कदम क्या है?',
+        promptKn: 'ಆಹಾರ ಅಥವಾ ಬೇಕರಿ ಪದಾರ್ಥಗಳನ್ನು ಮುಟ್ಟುವ ಮೊದಲು ಮೊದಲ ಹಂತ ಯಾವುದು?',
+        taskItems: ['Wash Hands (20 sec)', 'Touch Hair', 'Start Immediately'],
+        options: ['Wash Hands (20 sec)', 'Touch Hair', 'Start Immediately'],
+        correctAnswer: 'Wash Hands (20 sec)',
+        successMessage: 'Excellent! Washing hands with soap keeps food clean and safe.',
+        questions: [
+          {
+            taskPrompt: 'What is the very FIRST step before touching food or baking ingredients?',
+            promptHi: 'खाना या बेकिंग सामग्री छूने से पहले सबसे पहला कदम क्या है?',
+            promptKn: 'ಆಹಾರ ಅಥವಾ ಬೇಕರಿ ಪದಾರ್ಥಗಳನ್ನು ಮುಟ್ಟುವ ಮೊದಲು ಮೊದಲ ಹಂತ ಯಾವುದು?',
+            taskItems: ['Wash Hands (20 sec)', 'Touch Hair', 'Start Immediately'],
+            options: ['Wash Hands (20 sec)', 'Touch Hair', 'Start Immediately'],
+            correctAnswer: 'Wash Hands (20 sec)',
+            successMessage: 'Excellent! Washing hands with soap keeps food clean and safe.'
+          },
+          {
+            taskPrompt: 'Which habit shows good office assistance etiquette?',
+            promptHi: 'अच्छे कार्यालय शिष्टाचार का कौन सा गुण है?',
+            promptKn: 'ಉತ್ತಮ ಕಚೇರಿ ಶಿಸ್ತನ್ನು ತೋರಿಸುವ ಅಭ್ಯಾಸ ಯಾವುದು?',
+            taskItems: ['Punctuality & Neat Filing', 'Being Late', 'Ignoring Callers'],
+            options: ['Punctuality & Neat Filing', 'Being Late', 'Ignoring Callers'],
+            correctAnswer: 'Punctuality & Neat Filing',
+            successMessage: 'Well done! Being on time and organizing files neatly helps the whole team.'
+          }
+        ],
+        gameChallenge: {
+          title: 'Hygiene & Etiquette Team Check',
+          instruction: 'Students name one kitchen safety rule and one polite greeting for answering calls.',
+          left: 'Clean Apron & Hands',
+          right: 'Polite Greeting'
+        },
+        videoTitle: 'Kitchen Safety & Office Manners',
+        videoSubtitle: 'Simple daily routines for vocational readiness',
+        clipSteps: [
+          {
+            duration: 4,
+            caption: 'Wash hands for 20 seconds, wear a clean apron, and use dry oven mitts for hot trays.',
+            visualHtml: '<div class="text-5xl flex gap-6 justify-center"><span>🧼</span><span>🧤</span><span>🍞</span></div>'
+          },
+          {
+            duration: 4,
+            caption: 'In an office: greet politely, arrive on time, and keep every file clearly labeled.',
+            visualHtml: '<div class="text-5xl flex gap-6 justify-center"><span>⏰</span><span>📁</span><span>🤝</span></div>'
           }
         ]
       }

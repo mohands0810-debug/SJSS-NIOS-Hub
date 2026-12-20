@@ -1,0 +1,215 @@
+/**
+ * EduBridge Persistent Data Store (localStorage-backed)
+ * Supports all 8 school platform modules with export/import/reset.
+ */
+import {
+  DEFAULT_PORTIONS,
+  DEFAULT_SCHEDULE,
+  DEFAULT_NOTES,
+  DEFAULT_VIDEOS,
+  DEFAULT_STUDENTS,
+  DEFAULT_EXAMS,
+  DEFAULT_ANNOUNCEMENTS
+} from '../data/niosData.js';
+
+const STORAGE_KEY = 'edubridge_sjss_nios_v1';
+
+function clone(obj) {
+  return JSON.parse(JSON.stringify(obj));
+}
+
+function getDefaults() {
+  return {
+    portions: clone(DEFAULT_PORTIONS),
+    schedule: clone(DEFAULT_SCHEDULE),
+    notes: clone(DEFAULT_NOTES),
+    videos: clone(DEFAULT_VIDEOS),
+    students: clone(DEFAULT_STUDENTS),
+    exams: clone(DEFAULT_EXAMS),
+    announcements: clone(DEFAULT_ANNOUNCEMENTS),
+    examHistory: [] // { id, examId, examTitle, subjectId, studentName, score, total, date }
+  };
+}
+
+class EduStore {
+  constructor() {
+    this.data = this.load();
+  }
+
+  load() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return getDefaults();
+      const parsed = JSON.parse(raw);
+      const defs = getDefaults();
+      return {
+        portions: Array.isArray(parsed.portions) ? parsed.portions : defs.portions,
+        schedule: Array.isArray(parsed.schedule) ? parsed.schedule : defs.schedule,
+        notes: Array.isArray(parsed.notes) ? parsed.notes : defs.notes,
+        videos: Array.isArray(parsed.videos) ? parsed.videos : defs.videos,
+        students: Array.isArray(parsed.students) ? parsed.students : defs.students,
+        exams: Array.isArray(parsed.exams) ? parsed.exams : defs.exams,
+        announcements: Array.isArray(parsed.announcements) ? parsed.announcements : defs.announcements,
+        examHistory: Array.isArray(parsed.examHistory) ? parsed.examHistory : []
+      };
+    } catch (e) {
+      return getDefaults();
+    }
+  }
+
+  save() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(this.data));
+    } catch (e) {
+      console.warn('Could not save to localStorage:', e);
+    }
+  }
+
+  resetAll() {
+    this.data = getDefaults();
+    this.save();
+  }
+
+  exportJSON() {
+    return JSON.stringify(this.data, null, 2);
+  }
+
+  importJSON(jsonText) {
+    const parsed = JSON.parse(jsonText);
+    const defs = getDefaults();
+    this.data = {
+      portions: Array.isArray(parsed.portions) ? parsed.portions : defs.portions,
+      schedule: Array.isArray(parsed.schedule) ? parsed.schedule : defs.schedule,
+      notes: Array.isArray(parsed.notes) ? parsed.notes : defs.notes,
+      videos: Array.isArray(parsed.videos) ? parsed.videos : defs.videos,
+      students: Array.isArray(parsed.students) ? parsed.students : defs.students,
+      exams: Array.isArray(parsed.exams) ? parsed.exams : defs.exams,
+      announcements: Array.isArray(parsed.announcements) ? parsed.announcements : defs.announcements,
+      examHistory: Array.isArray(parsed.examHistory) ? parsed.examHistory : []
+    };
+    this.save();
+  }
+
+  genId(prefix) {
+    return `${prefix}_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`;
+  }
+
+  // Portions
+  cyclePortionStatus(id) {
+    const item = this.data.portions.find(p => p.id === id);
+    if (!item) return null;
+    const order = ['pending', 'in_progress', 'completed'];
+    const idx = order.indexOf(item.status);
+    item.status = order[(idx + 1) % order.length];
+    this.save();
+    return item;
+  }
+
+  addPortion(payload) {
+    const item = { id: this.genId('por'), status: 'pending', ...payload };
+    this.data.portions.push(item);
+    this.save();
+    return item;
+  }
+
+  deletePortion(id) {
+    this.data.portions = this.data.portions.filter(p => p.id !== id);
+    this.save();
+  }
+
+  // Schedule
+  addSchedule(payload) {
+    const item = { id: this.genId('sch'), ...payload };
+    this.data.schedule.push(item);
+    this.save();
+    return item;
+  }
+
+  deleteSchedule(id) {
+    this.data.schedule = this.data.schedule.filter(s => s.id !== id);
+    this.save();
+  }
+
+  // Notes
+  toggleBookmarkNote(id) {
+    const note = this.data.notes.find(n => n.id === id);
+    if (!note) return null;
+    note.bookmarked = !note.bookmarked;
+    this.save();
+    return note;
+  }
+
+  addNote(payload) {
+    const note = { id: this.genId('note'), bookmarked: false, ...payload };
+    this.data.notes.unshift(note);
+    this.save();
+    return note;
+  }
+
+  deleteNote(id) {
+    this.data.notes = this.data.notes.filter(n => n.id !== id);
+    this.save();
+  }
+
+  // Videos
+  addVideo(payload) {
+    const vid = { id: this.genId('vid'), ...payload };
+    this.data.videos.unshift(vid);
+    this.save();
+    return vid;
+  }
+
+  deleteVideo(id) {
+    this.data.videos = this.data.videos.filter(v => v.id !== id);
+    this.save();
+  }
+
+  // Students
+  addStudent(payload) {
+    const stu = { id: this.genId('stu'), ...payload };
+    this.data.students.push(stu);
+    this.save();
+    return stu;
+  }
+
+  updateStudent(id, payload) {
+    const idx = this.data.students.findIndex(s => s.id === id);
+    if (idx === -1) return null;
+    this.data.students[idx] = { ...this.data.students[idx], ...payload };
+    this.save();
+    return this.data.students[idx];
+  }
+
+  deleteStudent(id) {
+    this.data.students = this.data.students.filter(s => s.id !== id);
+    this.save();
+  }
+
+  // Announcements
+  addAnnouncement(payload) {
+    const ann = { id: this.genId('ann'), date: 'Just now', ...payload };
+    this.data.announcements.unshift(ann);
+    this.save();
+    return ann;
+  }
+
+  deleteAnnouncement(id) {
+    this.data.announcements = this.data.announcements.filter(a => a.id !== id);
+    this.save();
+  }
+
+  // Exam history
+  recordExamAttempt(attempt) {
+    const entry = {
+      id: this.genId('att'),
+      date: new Date().toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' }),
+      ...attempt
+    };
+    this.data.examHistory.unshift(entry);
+    if (this.data.examHistory.length > 30) this.data.examHistory.pop();
+    this.save();
+    return entry;
+  }
+}
+
+export const store = new EduStore();

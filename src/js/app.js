@@ -1,14 +1,16 @@
 import { CURRICULA, DISABILITY_PROFILES, GRADES, SUBJECTS } from '../data/curriculumData.js';
 import { sounds } from './soundEngine.js';
+import { initModules, renderModule } from './modules.js';
 
 // Application State
 const state = {
   theme: localStorage.getItem('edubridge_theme') || 'light', // 'light' or 'dark'
-  curriculum: 'CBSE',
-  disability: 'ADHD',
+  activeModule: 'home',
+  curriculum: 'NIOS',
+  disability: 'General',
   grade: 2,
-  subject: 'Math',
-  topic: 'math_addition',
+  subject: 'English',
+  topic: 'eng_nios_comp',
   currentQuestionIndex: 0,
   isDyslexic: false,
   isProjectorMode: false,
@@ -87,7 +89,77 @@ function initialize() {
   populateDropdowns();
   setupEventListeners();
   updateUI();
+  initModules({
+    switchModule,
+    launchQuizTopic,
+    launchConceptClip,
+    speak: (txt) => speakText(txt),
+    playSuccess: () => { if (state.soundEffectsEnabled) sounds.playSuccess(); },
+    playTap: (n = 1) => { if (state.soundEffectsEnabled) sounds.playTap(n); }
+  });
+  switchModule('home');
   dismissLandingSplash();
+}
+
+function normalizeQuizSubjectId(id) {
+  if (id === 'Mathematics') return 'Math';
+  return id;
+}
+
+function switchModule(moduleName) {
+  state.activeModule = moduleName;
+  if (moduleName !== 'quizzes' && state.clipPlaying) {
+    pauseConceptClip();
+  }
+
+  document.querySelectorAll('.module-nav-btn').forEach(btn => {
+    const isTarget = btn.dataset.module === moduleName;
+    btn.classList.toggle('module-nav-active', isTarget);
+  });
+
+  const map = {
+    home: 'viewHome',
+    portions: 'viewPortions',
+    schedule: 'viewSchedule',
+    notes: 'viewNotes',
+    videos: 'viewVideos',
+    quizzes: 'viewQuizzes',
+    students: 'viewStudents',
+    exams: 'viewExams',
+    teacher: 'viewTeacher'
+  };
+
+  Object.entries(map).forEach(([key, elId]) => {
+    const el = document.getElementById(elId);
+    if (el) el.classList.toggle('hidden', key !== moduleName);
+  });
+
+  renderModule(moduleName);
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+window.switchModule = switchModule;
+
+function launchQuizTopic(subjectId, topicId) {
+  const mappedSubj = normalizeQuizSubjectId(subjectId);
+  const subjObj = SUBJECTS.find(s => s.id === mappedSubj) || SUBJECTS[0];
+  state.subject = subjObj.id;
+  if (elements.selSubject) elements.selSubject.value = state.subject;
+  updateTopicDropdown();
+  if (topicId && subjObj.topics.some(t => t.id === topicId)) {
+    state.topic = topicId;
+    if (elements.selTopic) elements.selTopic.value = topicId;
+  }
+  state.currentQuestionIndex = 0;
+  resetConceptClip();
+  updateUI();
+  setStageTab('interactive');
+  switchModule('quizzes');
+}
+
+function launchConceptClip(subjectId, topicId) {
+  launchQuizTopic(subjectId, topicId);
+  setStageTab('video');
 }
 
 function dismissLandingSplash() {
@@ -628,9 +700,24 @@ function setupEventListeners() {
   elements.btnDyslexia.addEventListener('click', toggleDyslexia);
   elements.btnProjector.addEventListener('click', toggleProjector);
   elements.btnTts.addEventListener('click', () => {
+    const mode = state.currentVoiceOption ? state.currentVoiceOption.id : 'en_us';
+    if (state.activeModule !== 'quizzes') {
+      const summaries = {
+        home: 'Welcome to EduBridge, Sri Jnanakshi Shubhodaya School NIOS Digital Learning Hub.',
+        portions: 'Academic Portions and Syllabus. Track chapters across English, Carnatic Music, Data Entry, Vocational Training, Mathematics, and Kannada.',
+        schedule: 'Weekly Class Schedules and Timetable for Sri Jnanakshi Shubhodaya School.',
+        notes: 'Topic-wise Study Notes. Click Read Aloud on any note card to hear the full lesson.',
+        videos: 'Educational Videos and Visual Concept Clips with captions and narration.',
+        students: 'Student Details and Academic Records directory.',
+        exams: 'Examination Preparation with practice question papers and timed mock tests.',
+        teacher: 'Teacher Dashboard for managing portions, timetables, notes, videos, students, and notices.'
+      };
+      speakText(summaries[state.activeModule] || summaries.home);
+      return;
+    }
+
     const topicObj = getCurrentTopic();
     const q = getCurrentQuestion(topicObj);
-    const mode = state.currentVoiceOption ? state.currentVoiceOption.id : 'en_us';
 
     if (state.subject === 'Kannada' || mode === 'kannada') {
       const prompt = q.promptKn || q.taskPrompt;
@@ -641,6 +728,13 @@ function setupEventListeners() {
     } else {
       speakText(`Class prompt: ${q.taskPrompt}`);
     }
+  });
+
+  // Top-level Module Nav Buttons
+  document.querySelectorAll('.module-nav-btn').forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      switchModule(e.currentTarget.dataset.module);
+    });
   });
 
   // Stage Mode Tabs

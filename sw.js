@@ -1,12 +1,15 @@
-const CACHE_NAME = 'edubridge-v8';
+const CACHE_NAME = 'edubridge-v10';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
   './manifest.json',
   './src/css/style.css',
   './src/js/app.js',
+  './src/js/modules.js',
+  './src/js/store.js',
   './src/js/soundEngine.js',
   './src/data/curriculumData.js',
+  './src/data/niosData.js',
   './src/assets/logo.jpg'
 ];
 
