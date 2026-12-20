@@ -781,6 +781,24 @@ function setupEventListeners() {
       return;
     }
 
+    // If user is on the Concept Clip tab inside Quizzes, read the clip content (not the quiz prompt!)
+    if (state.activeTab === 'video') {
+      const topicObj = getCurrentTopic();
+      const clipSteps = getActiveClipSteps(topicObj);
+      const step = clipSteps[state.clipStepIndex] || clipSteps[0];
+      if (step) {
+        const cleanCaption = String(step.caption || '').replace(/^Step\s+\d+:\s*/i, '');
+        const stageText = elements.clipVisualStage
+          ? elements.clipVisualStage.innerText.replace(/\s+/g, ' ').trim()
+          : '';
+        const toRead = stageText && !cleanCaption.toLowerCase().includes(stageText.toLowerCase())
+          ? `${topicObj.videoTitle}. ${cleanCaption} On screen: ${stageText}`
+          : `${topicObj.videoTitle}. ${cleanCaption}`;
+        speakText(toRead);
+        return;
+      }
+    }
+
     const topicObj = getCurrentTopic();
     const q = getCurrentQuestion(topicObj);
 
@@ -1209,7 +1227,16 @@ function playStepByIndex(index) {
   elements.clipProgressBar.style.width = `${pct}%`;
   elements.clipTimeDisplay.innerText = `Step ${index + 1} of ${clipSteps.length}`;
 
-  speakClipStep(step.caption, () => {
+  // Strip "Step 1:" label and also read on-screen visual labels if distinct
+  const rawCaption = String(step.narration || step.caption || '').replace(/^Step\s+\d+:\s*/i, '').trim();
+  const stageEl = document.createElement('div');
+  stageEl.innerHTML = step.visualHtml || '';
+  const visualText = stageEl.innerText.replace(/[^\p{L}\p{N}\s=+\-().,₹]/gu, ' ').replace(/\s+/g, ' ').trim();
+  const spokenText = (visualText && visualText.length > 2 && visualText.length <= 120 && !rawCaption.toLowerCase().includes(visualText.toLowerCase()))
+    ? `${rawCaption}. ${visualText}`
+    : rawCaption;
+
+  speakClipStep(spokenText, () => {
     if (!state.clipPlaying) return;
 
     state.clipTimeout = setTimeout(() => {

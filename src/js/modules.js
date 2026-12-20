@@ -594,6 +594,9 @@ function renderVideos() {
                       <i class="fa-solid fa-arrow-up-right-from-square mr-1 text-[10px]"></i>Watch Online
                     </a>
                   ` : ''}
+                  <button onclick="readVideoAloud('${v.id}')" class="btn-secondary px-2.5 py-1.5 rounded-lg text-xs font-semibold cursor-pointer" title="Read video lesson summary aloud">
+                    <i class="fa-solid fa-volume-high text-[10px]"></i>
+                  </button>
                 </div>
               </div>
             </div>
@@ -1219,6 +1222,11 @@ function exposeGlobalHandlers() {
   window.setVideoSubject = (val) => {
     uiState.videoSubject = val;
     renderVideos();
+  };
+  window.readVideoAloud = (id) => {
+    const v = store.data.videos.find(x => x.id === id);
+    if (!v) return;
+    bridge.speak(`${v.title}. ${v.description}`);
   };
 
   // Students
