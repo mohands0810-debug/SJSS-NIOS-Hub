@@ -532,11 +532,32 @@ function speakViaUtterance(text, voice, lang, rate, onComplete) {
   }, 35);
 }
 
+const translationCache = new Map();
+let activeSpeechRequestId = 0;
+
+async function translateForSpeech(text, targetLang) {
+  const key = `${targetLang}::${text}`;
+  if (translationCache.has(key)) return translationCache.get(key);
+  try {
+    const res = await fetch(`/api/translate?tl=${encodeURIComponent(targetLang)}&q=${encodeURIComponent(text.substring(0, 480))}`);
+    if (!res.ok) return text;
+    const data = await res.json();
+    const out = (data && data.translated) ? data.translated : text;
+    translationCache.set(key, out);
+    return out;
+  } catch (e) {
+    return text;
+  }
+}
+
 function speakText(text, onComplete) {
   if (!text) {
     if (onComplete) onComplete();
     return;
   }
+
+  const reqId = ++activeSpeechRequestId;
+  stopAllSpeech();
 
   const rawVoices = ('speechSynthesis' in window) ? window.speechSynthesis.getVoices() : [];
   const isKannadaText = /[\u0C80-\u0CFF]/.test(text);
@@ -544,64 +565,81 @@ function speakText(text, onComplete) {
   const mode = state.currentVoiceOption ? state.currentVoiceOption.id : 'en_us';
 
   const isKn = isKannadaText || mode === 'kannada';
-  const isHi = isHindiText || mode === 'hindi';
+  const isHi = !isKn && (isHindiText || mode === 'hindi');
 
-  // 1. KANNADA SPEECH (Authentic native pronunciation)
-  if (isKn) {
+  // Helper to speak Kannada once we have Kannada text
+  const speakKannadaNow = (knText) => {
+    if (reqId !== activeSpeechRequestId) return;
     const nativeKn = (state.currentVoiceOption?.voice && state.currentVoiceOption.lang.startsWith('kn'))
       ? state.currentVoiceOption.voice
-      : rawVoices.find(v => 
-          v.lang.toLowerCase().startsWith('kn') || 
+      : rawVoices.find(v =>
+          v.lang.toLowerCase().startsWith('kn') ||
           v.name.toLowerCase().includes('kannada') ||
           v.name.toLowerCase().includes('gagan') ||
           v.name.toLowerCase().includes('sapna')
         );
 
-    // If browser has an authentic native offline Kannada voice (Edge / Android)
     if (nativeKn) {
-      speakViaUtterance(text, nativeKn, 'kn-IN', 0.92, onComplete);
+      speakViaUtterance(knText, nativeKn, 'kn-IN', 0.92, onComplete);
       return;
     }
 
-    // Stream 100% natural native Kannada speech via /api/tts endpoint
-    playNativeAudioStream(text, 'kn', onComplete, () => {
-      // Offline fallback: phonetic Roman Kannada speech via available voice
-      const phonetic = isKannadaText ? knToPhonetic(text) : text;
+    playNativeAudioStream(knText, 'kn', onComplete, () => {
+      if (reqId !== activeSpeechRequestId) return;
+      const phonetic = /[\u0C80-\u0CFF]/.test(knText) ? knToPhonetic(knText) : knText;
       const inVoice = rawVoices.find(v => v.lang === 'en-IN' || v.name.toLowerCase().includes('india'))
         || state.currentVoiceOption?.voice
         || rawVoices[0]
         || null;
-
       speakViaUtterance(phonetic, inVoice, inVoice?.lang || 'en-IN', 0.90, onComplete);
     });
-    return;
-  }
+  };
 
-  // 2. HINDI SPEECH
-  if (isHi) {
+  // Helper to speak Hindi once we have Hindi text
+  const speakHindiNow = (hiText) => {
+    if (reqId !== activeSpeechRequestId) return;
     const nativeHi = (state.currentVoiceOption?.voice && state.currentVoiceOption.lang.startsWith('hi'))
       ? state.currentVoiceOption.voice
-      : rawVoices.find(v => 
-          v.lang.startsWith('hi') || 
-          v.name.toLowerCase().includes('hindi') || 
-          v.name.toLowerCase().includes('swara') || 
+      : rawVoices.find(v =>
+          v.lang.startsWith('hi') ||
+          v.name.toLowerCase().includes('hindi') ||
+          v.name.toLowerCase().includes('swara') ||
           v.name.toLowerCase().includes('kalpana')
         );
 
     if (nativeHi) {
-      speakViaUtterance(text, nativeHi, 'hi-IN', 0.92, onComplete);
+      speakViaUtterance(hiText, nativeHi, 'hi-IN', 0.92, onComplete);
       return;
     }
 
-    playNativeAudioStream(text, 'hi', onComplete, () => {
-      const phonetic = isHindiText ? hiToPhonetic(text) : text;
+    playNativeAudioStream(hiText, 'hi', onComplete, () => {
+      if (reqId !== activeSpeechRequestId) return;
+      const phonetic = /[\u0900-\u097F]/.test(hiText) ? hiToPhonetic(hiText) : hiText;
       const inVoice = rawVoices.find(v => v.lang === 'en-IN' || v.name.toLowerCase().includes('india'))
         || state.currentVoiceOption?.voice
         || rawVoices[0]
         || null;
-
       speakViaUtterance(phonetic, inVoice, inVoice?.lang || 'en-IN', 0.92, onComplete);
     });
+  };
+
+  // 1. KANNADA SPEECH — auto-translate English text into genuine Kannada when Kannada voice is selected!
+  if (isKn) {
+    if (!isKannadaText && mode === 'kannada') {
+      translateForSpeech(text, 'kn').then(speakKannadaNow);
+    } else {
+      speakKannadaNow(text);
+    }
+    return;
+  }
+
+  // 2. HINDI SPEECH — auto-translate English text into genuine Hindi when Hindi voice is selected!
+  if (isHi) {
+    if (!isHindiText && mode === 'hindi') {
+      translateForSpeech(text, 'hi').then(speakHindiNow);
+    } else {
+      speakHindiNow(text);
+    }
     return;
   }
 
@@ -611,9 +649,9 @@ function speakText(text, onComplete) {
     : null;
 
   if (!chosenVoice) {
-    chosenVoice = rawVoices.find(v => 
+    chosenVoice = rawVoices.find(v =>
       v.lang.startsWith('en') && (
-        v.name.toLowerCase().includes('natural') || 
+        v.name.toLowerCase().includes('natural') ||
         v.name.toLowerCase().includes('neural') ||
         v.name.toLowerCase().includes('google us') ||
         v.name.toLowerCase().includes('aria') ||
@@ -702,7 +740,7 @@ function setupEventListeners() {
   elements.btnTts.addEventListener('click', () => {
     const mode = state.currentVoiceOption ? state.currentVoiceOption.id : 'en_us';
     if (state.activeModule !== 'quizzes') {
-      const summaries = {
+      const summariesEn = {
         home: 'Welcome to Vidya Marga, the pathway to knowledge. NIOS Digital Learning Hub for Sri Jnanakshi Shubhodaya School.',
         portions: 'Academic Portions and Syllabus. Track chapters across English, Carnatic Music, Data Entry, Vocational Training, Mathematics, and Kannada.',
         schedule: 'Weekly Class Schedules and Timetable for Sri Jnanakshi Shubhodaya School.',
@@ -712,7 +750,34 @@ function setupEventListeners() {
         exams: 'Examination Preparation with practice question papers and timed mock tests.',
         teacher: 'Teacher Dashboard for managing portions, timetables, notes, videos, students, and notices.'
       };
-      speakText(summaries[state.activeModule] || summaries.home);
+      const summariesKn = {
+        home: 'ವಿದ್ಯಾ ಮಾರ್ಗಕ್ಕೆ ಸುಸ್ವಾಗತ. ಶ್ರೀ ಜ್ಞಾನಾಕ್ಷಿ ಶುಭೋದಯ ಶಾಲೆಯ ಎನ್‌ಐಒಎಸ್ ಡಿಜಿಟಲ್ ಕಲಿಕಾ ವೇದಿಕೆ.',
+        portions: 'ಶೈಕ್ಷಣಿಕ ಪಠ್ಯಕ್ರಮ ಮತ್ತು ಅಧ್ಯಾಯಗಳು. ಇಂಗ್ಲಿಷ್, ಕರ್ನಾಟಕ ಸಂಗೀತ, ಡೇಟಾ ಎಂಟ್ರಿ, ವೃತ್ತಿಪರ ತರಬೇತಿ, ಗಣಿತ ಮತ್ತು ಕನ್ನಡ ಅಧ್ಯಾಯಗಳನ್ನು ಗಮನಿಸಿ.',
+        schedule: 'ವಾರದ ತರಗತಿ ವೇಳಾಪಟ್ಟಿ ಮತ್ತು ಸಮಯ.',
+        notes: 'ವಿಷಯವಾರು ಅಧ್ಯಯನ ಟಿಪ್ಪಣಿಗಳು. ಯಾವುದೇ ಟಿಪ್ಪಣಿಯನ್ನು ಕನ್ನಡದಲ್ಲಿ ಕೇಳಲು ಓದು ಬಟನ್ ಒತ್ತಿ.',
+        videos: 'ಶೈಕ್ಷಣಿಕ ವೀಡಿಯೊಗಳು ಮತ್ತು ದೃಶ್ಯ ಕಲಿಕಾ ಕ್ಲಿಪ್‌ಗಳು.',
+        students: 'ವಿದ್ಯಾರ್ಥಿ ವಿವರಗಳು ಮತ್ತು ಶೈಕ್ಷಣಿಕ ದಾಖಲೆಗಳು.',
+        exams: 'ಪರೀಕ್ಷಾ ಸಿದ್ಧತೆ, ಮಾದರಿ ಪ್ರಶ್ನೆಪತ್ರಿಕೆಗಳು ಮತ್ತು ಅಣಕು ಪರೀಕ್ಷೆಗಳು.',
+        teacher: 'ಶಿಕ್ಷಕರ ಡ್ಯಾಶ್‌ಬೋರ್ಡ್: ಪಠ್ಯಕ್ರಮ, ವೇಳಾಪಟ್ಟಿ, ಟಿಪ್ಪಣಿಗಳು, ವೀಡಿಯೊಗಳು ಮತ್ತು ವಿದ್ಯಾರ್ಥಿ ಮಾಹಿತಿಯನ್ನು ನಿರ್ವಹಿಸಿ.'
+      };
+      const summariesHi = {
+        home: 'विद्या मार्ग में आपका स्वागत है। श्री ज्ञानाक्षी शुभोदय स्कूल के लिए एनआईओएस डिजिटल लर्निंग हब।',
+        portions: 'शैक्षणिक पाठ्यक्रम और अध्याय। सभी छह विषयों की प्रगति यहाँ देखें।',
+        schedule: 'साप्ताहिक कक्षा समय-सारणी।',
+        notes: 'विषयवार अध्ययन नोट्स। पूरा पाठ सुनने के लिए किसी भी नोट पर पढ़ें बटन दबाएँ।',
+        videos: 'शैक्षणिक वीडियो और दृश्य पाठ।',
+        students: 'छात्र विवरण और शैक्षणिक रिकॉर्ड।',
+        exams: 'परीक्षा तैयारी, अभ्यास प्रश्नपत्र और मॉक टेस्ट।',
+        teacher: 'शिक्षक डैशबोर्ड: पाठ्यक्रम, समय-सारणी, नोट्स, वीडियो और छात्र रिकॉर्ड प्रबंधित करें।'
+      };
+
+      if (mode === 'kannada') {
+        speakText(summariesKn[state.activeModule] || summariesKn.home);
+      } else if (mode === 'hindi') {
+        speakText(summariesHi[state.activeModule] || summariesHi.home);
+      } else {
+        speakText(summariesEn[state.activeModule] || summariesEn.home);
+      }
       return;
     }
 
