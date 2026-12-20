@@ -1,5 +1,5 @@
 /**
- * EduBridge Web Audio Synthesizer
+ * Vidya Marga Web Audio Synthesizer
  * Generates soft, pleasant harmonic frequencies using native Web Audio API
  * No external audio files or network dependencies required.
  * Calibrated specifically for sensory sensitivity (ASD / ADHD friendly).

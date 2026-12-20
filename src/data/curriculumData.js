@@ -1,5 +1,5 @@
 /**
- * EduBridge Curriculum & Adaptation Knowledge Base
+ * Vidya Marga — NIOS Curriculum & Adaptation Knowledge Base
  */
 
 export const CURRICULA = [

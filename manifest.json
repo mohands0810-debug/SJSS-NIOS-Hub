@@ -1,7 +1,7 @@
 {
-  "name": "EduBridge — Inclusive Classroom Platform",
-  "short_name": "EduBridge",
-  "description": "Teacher-Led Classroom Projection System for Inclusive Education",
+  "name": "Vidya Marga — The Pathway to Knowledge",
+  "short_name": "Vidya Marga",
+  "description": "NIOS Inclusive Digital Learning Hub for Sri Jnanakshi Shubhodaya School",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

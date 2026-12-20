@@ -1,112 +1,118 @@
-# EduBridge — Inclusive Classroom Learning & Projection Platform
+<p align="center">
+  <img src="src/assets/logo.jpg" alt="Vidya Marga Logo" width="180" />
+</p>
 
-[![Vercel Deployment](https://img.shields.io/badge/Vercel-Live%20Demo-black?logo=vercel&style=for-the-badge)](https://edubridge-cp.vercel.app)
-[![GitHub Repo](https://img.shields.io/badge/GitHub-Repository-blue?logo=github&style=for-the-badge)](https://github.com/mohands0810-debug/EduBridge)
-[![Accessibility](https://img.shields.io/badge/WCAG%202.2-Compliant-emerald?style=for-the-badge)](https://www.w3.org/WAI/standards-guidelines/wcag/)
-[![License: MIT](https://img.shields.io/badge/License-MIT-zinc?style=for-the-badge)](LICENSE)
+<h1 align="center">Vidya Marga (ವಿದ್ಯಾ ಮಾರ್ಗ)</h1>
+<p align="center"><strong>The Pathway to Knowledge — NIOS Inclusive Digital Learning Hub</strong></p>
+<p align="center">
+  Designed for <strong>Sri Jnanakshi Shubhodaya School</strong> • Built on the <strong>NIOS (National Institute of Open Schooling)</strong> Framework
+</p>
 
-🔗 **Live Platform Demo:** [https://edubridge-cp.vercel.app](https://edubridge-cp.vercel.app)
-
----
-
-## 📌 Project Overview
-**EduBridge** is a modern, teacher-led classroom projection web application designed to empower inclusive primary education. It enables educators to dynamically adapt curriculum-aligned content for learners with diverse developmental and neurodivergent needs—including **ADHD, Autism Spectrum Disorder (ASD), Dyslexia, and Mild Intellectual Disabilities**.
-
-Unlike conventional edtech applications that mandate individual student tablets, personal accounts, and screen isolation, EduBridge is operated by the teacher on a laptop and projected onto a classroom smart screen or projector. This architectural model eliminates device cost barriers, prevents digital distraction, and encourages whole-class collaborative participation.
-
----
-
-## 🌟 Key Features
-
-### 1. 5-Tier Adaptive Curriculum Filter
-A streamlined hierarchical selector tailored for inclusive primary classrooms:
-$$\text{Curriculum (CBSE / ICSE / State)} \longrightarrow \text{Support Profile} \longrightarrow \text{Grade (1–5)} \longrightarrow \text{Subject} \longrightarrow \text{Topic}$$
-
-### 2. Condition-Specific Pedagogical Strategies
-* **ADHD:** Micro-paced tasks, vibrant visual focal points, immediate feedback, and reduced visual clutter.
-* **Autism Spectrum (ASD):** Predictable routines, calm monochrome surfaces, clear begin/end markers, and zero sudden sensory transitions.
-* **Dyslexia:** OpenDyslexic high-readability typography, increased letter & line spacing, and synchronized audio-visual cues.
-* **Intellectual Disabilities (ID):** Tangible real-world items (fruits, shapes, plants), single-concept prompts, and repetitive reinforcement.
-
-### 3. Multimodal Classroom Learning Modes
-* **Interactive Tap-to-Count:** Students and teachers can tap tokens directly on screen to highlight items, display numeric badges, and count along aloud with gentle audio chimes. Supports both English and Kannada numerals (೧, ೨, ೩).
-* **Multilingual Curriculum Support:** Comprehensive modules for Mathematics, EVS, English Phonics, and Kannada (ಕನ್ನಡ ಸ್ವರಗಳು, ಕನ್ನಡ ಅಂಕಿಗಳು, ಸರಳ ಪದಗಳು) with regional voice routing and native phonics.
-* **On-The-Fly Activity Builder:** Allows educators to create custom counting/matching prompts with arbitrary emoji tokens and polling choices in seconds.
-* **Classroom Collaboration Challenges:** Group team games (e.g. Left Row vs. Right Row) with interactive scoring and praise audio.
-* **Animated Concept Clips:** Step-by-step animated visual lessons with live closed captions and synchronized speech narration.
-* **Printable Student Worksheets:** One-click print-ready classroom activity sheet generation for physical handwriting and practice.
-
-### 4. Accessibility & Inclusive Technology (WCAG 2.2)
-* **Natural Speech Synthesis:** Integrated Web Speech API narration with custom voice selection and balanced classroom pacing.
-* **Sensory Harmonic Synthesizer:** Built-in Web Audio API engine providing soft harmonic chimes for correct answers and taps without jarring noises.
-* **One-Click Dyslexia Font:** Toggles specialized letter-spacing and weighted character baselines.
-* **Minimalist Black & White System:** Clean Light and Dark modes engineered for maximum contrast and zero visual fatigue.
-* **Offline Progressive Web App (PWA):** Installs natively and functions fully offline via service worker caching for low-connectivity environments.
-* **Classroom Projector Mode:** One-click full-screen stage that hides administrative setup controls for distraction-free classroom projection.
+<p align="center">
+  <img src="https://img.shields.io/badge/Curriculum-NIOS%20Only-0f172a?style=flat-square" alt="NIOS Curriculum" />
+  <img src="https://img.shields.io/badge/Languages-English%20%7C%20%E0%B2%95%E0%B2%A8%E0%B3%8D%E0%B2%A8%E0%B2%A1%20%7C%20%E0%A4%B9%E0%A4%BF%E0%A4%A8%E0%A5%8D%E0%A4%A6%E0%A5%80-334155?style=flat-square" alt="Multilingual" />
+  <img src="https://img.shields.io/badge/PWA-Offline%20Ready-15803d?style=flat-square" alt="PWA Ready" />
+  <img src="https://img.shields.io/badge/Privacy-No%20Fake%20Data-475569?style=flat-square" alt="No Fake Data" />
+</p>
 
 ---
 
-## 📊 The Problem & Educational Impact
-Children with learning difficulties face severe barriers when taught with rigid, text-heavy mainstream materials:
+## Overview
 
-* **50% Shortage:** Half of inclusive educational settings report a severe shortage of adaptive digital materials.
-* **42% Learning Gap:** Neurodiverse students without multimodal aids are 42% less likely to achieve foundational literacy and numeracy benchmarks.
-* **Infrastructure Feasibility:** Delivering adaptive learning through a single projector leverages existing classroom hardware without requiring expensive 1:1 student tablets.
+**Vidya Marga** is an accessible, teacher-led digital learning platform that organizes academic resources, schedules, study notes, videos, interactive quizzes, student records, exam preparation, and teacher management in one calm, distraction-free interface.
+
+Built strictly for **NIOS** subjects with **no preloaded fake personal records** — student details, class timetables, and school notices start clean so schools can enter real data safely and back it up locally via JSON.
 
 ---
 
-## 🏗️ System Architecture & Data Flow
+## NIOS Subjects Covered
+
+| Code | Subject | Focus Areas |
+| :--- | :--- | :--- |
+| **NIOS 202** | **English** | Reading comprehension, grammar & tenses, formal writing, spoken communication |
+| **NIOS 243** | **Carnatic Music** | Sapta swaras, Adi & Rupaka talas, Sarali varisai, Mayamalavagowla, geethams |
+| **NIOS 229** | **Data Entry Operations** | Computer basics, MS Word shortcuts, Excel formulas (`=SUM()`), cyber safety |
+| **NIOS 632** | **Vocational Training** | Tailoring safety, bakery hygiene, organic kitchen gardening, office etiquette |
+| **NIOS 211** | **Mathematics** | Visual addition, everyday coin counting, 2D shapes, patterns |
+| **NIOS 208** | **Kannada (ಕನ್ನಡ)** | ಸ್ವರಗಳು (ಅ–ಈ), ಅಂಕಿಗಳು (೧–೫), ಸರಳ ಪದಗಳು |
+
+---
+
+## 8 Core Platform Modules
+
+1. **Academic Portions** — Subject-wise NIOS syllabus units with status tracking (`Pending` → `In Progress` → `Completed`), progress bars, and direct links to Notes & Quizzes.
+2. **Class Schedules** — Weekly timetable (Mon–Sat) with Today highlight, day/subject filters, and print support.
+3. **Topic-wise Notes** — Clean, readable study guides with search, bookmarking, **Read Aloud**, and single-note printing.
+4. **Educational Videos** — Curated lesson cards with built-in narrated **Concept Clips** (closed captions + visual steps) and external lesson links.
+5. **Interactive Quizzes** — Multi-question tasks, tap-to-count tokens, **Classroom Team Game**, custom activity builder, and synchronized Concept Clips.
+6. **Student Details** — Privacy-first learner directory (Cards & Table views), attendance & quiz tracking, support accommodations, and Add/Edit profile modals. Starts empty until real records are added.
+7. **Examination Preparation** — NIOS practice question papers, timed interactive mock tests, instant grading, answer key explanations, attempt history, and printable papers.
+8. **Teacher Dashboard** — Persistent local management console for Portions, Schedules, Notes, Videos, Students, and Notices, plus **JSON Backup Export/Import** and **Reset Defaults**.
+
+---
+
+## Accessibility & Inclusive Design
+
+- **Multilingual Narration**: Read Aloud in **English**, **ಕನ್ನಡ (Kannada)**, and **हिन्दी (Hindi)** using native voices and the `/api/tts` streaming endpoint.
+- **Dyslexia-Friendly Mode**: One-click increased letter spacing, word spacing, and comfortable line height.
+- **Light & Dark Monochrome Themes**: High-contrast, low-clutter interface calibrated for sensory comfort.
+- **Projector Fullscreen Mode**: Hides teacher chrome for clear whole-class projection.
+- **Soft Web Audio Feedback**: Toggleable gentle harmonic chimes (no harsh sounds).
+- **Offline PWA Support**: Installable web app with service worker asset caching (`vidya-marga-v1`).
+- **Reduced Motion**: Respects `prefers-reduced-motion` OS settings.
+
+---
+
+## Project Structure
+
+```text
+├── api/
+│   └── tts.js                # Serverless TTS audio streaming endpoint (Kannada / Hindi)
+├── docs/
+│   └── PROJECT_SPECIFICATION.md
+├── src/
+│   ├── assets/
+│   │   └── logo.jpg          # Vidya Marga official emblem
+│   ├── css/
+│   │   └── style.css         # Theme system, animations, accessibility & print styles
+│   ├── data/
+│   │   ├── curriculumData.js # NIOS interactive quizzes, team games & concept clips
+│   │   └── niosData.js       # NIOS subjects, syllabus units, notes, videos & mock tests
+│   └── js/
+│       ├── app.js            # Core controller, module router, speech engine & clip player
+│       ├── modules.js        # Renderers & CRUD handlers for all 8 platform modules
+│       ├── soundEngine.js    # Web Audio harmonic feedback synthesizer
+│       └── store.js          # localStorage persistence, JSON export/import & reset
+├── index.html                # Responsive application shell
+├── manifest.json             # PWA web app manifest
+├── sw.js                     # Offline service worker cache
+└── vercel.json               # Deployment configuration
 ```
-[ Teacher Workstation / Laptop ]
-       │
-       ▼ (Selects Curriculum, Support Profile, Grade, Subject, Topic)
-[ EduBridge Adaptive Platform ]
-       │
-       ├──► Interactive Visual Tasks (Tactile class polling & counting)
-       ├──► Collaborative Group Games (Team scorekeeper & challenges)
-       └──► Animated Concept Clips (Synchronized visual steps & captions)
-       │
-       ▼
-[ Classroom Projector / Smart Display ] ──► [ Inclusive Student Cohort ]
-       ▲
-       └────── Accessibility Layer (WCAG 2.2, Dyslexia Typography, Natural TTS)
+
+---
+
+## Running Locally
+
+Because **Vidya Marga** uses native ES6 modules, serve it over a local HTTP server:
+
+```bash
+# Using Node
+npx serve .
+
+# Or using Python
+python -m http.server 8000
 ```
 
----
-
-## 🛠️ Tech Stack
-* **Frontend:** HTML5, Modern JavaScript (ES6+ Modules), Tailwind CSS
-* **Design & Icons:** Minimalist Black & White Theme, FontAwesome Icons, Inter & Comic Neue Typography
-* **Audio Engine:** Native Web Speech API (SpeechSynthesis)
-* **Hosting & CI/CD:** Vercel (Automatic GitHub deployment on push)
-* **Version Control:** Git & GitHub
+Then open `http://localhost:8000` (or the printed port) in your browser.
 
 ---
 
-## 🚀 Getting Started Locally
+## Deployment
 
-1. **Clone the repository:**
-   ```bash
-   git clone https://github.com/mohands0810-debug/EduBridge.git
-   cd EduBridge
-   ```
-
-2. **Run locally:**
-   Because EduBridge uses native ES6 modules, open the folder using any local HTTP server:
-   ```bash
-   # Using Python:
-   python -m http.server 3000
-   
-   # Or using VS Code:
-   # Right click index.html -> 'Open with Live Server'
-   ```
-
-3. **Open in browser:**
-   ```
-   http://localhost:3000
-   ```
+Deploy directly to **Vercel** (zero build step required). The `/api/tts.js` serverless function is automatically detected and deployed for natural Kannada and Hindi speech streaming.
 
 ---
 
-## 📄 License
-Distributed under the MIT License. Feel free to use, adapt, and build upon this project.
+<p align="center">
+  <strong>Vidya Marga (ವಿದ್ಯಾ ಮಾರ್ಗ)</strong> — The Pathway to Knowledge
+</p>

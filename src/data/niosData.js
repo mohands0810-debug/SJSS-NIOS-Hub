@@ -1,5 +1,5 @@
 /**
- * EduBridge — NIOS Learning Hub Seed Data
+ * Vidya Marga (ವಿದ್ಯಾ ಮಾರ್ಗ) — NIOS Digital Learning Hub Data
  * Aligned with NIOS (National Institute of Open Schooling) Framework
  * Prepared for Sri Jnanakshi Shubhodaya School
  */
@@ -72,7 +72,7 @@ export const DEFAULT_PORTIONS = [
     title: 'Reading Comprehension & Main Ideas',
     description: 'Understanding short passages, finding key facts, and identifying new vocabulary.',
     hours: 6,
-    status: 'completed',
+    status: 'pending',
     linkedNoteId: 'note_eng_1',
     linkedQuizTopicId: 'eng_nios_comp'
   },
@@ -83,7 +83,7 @@ export const DEFAULT_PORTIONS = [
     title: 'Grammar Foundations (Nouns, Verbs & Tenses)',
     description: 'Using correct parts of speech and forming simple present, past, and future sentences.',
     hours: 8,
-    status: 'in_progress',
+    status: 'pending',
     linkedNoteId: 'note_eng_2',
     linkedQuizTopicId: 'eng_nios_grammar'
   },
@@ -118,7 +118,7 @@ export const DEFAULT_PORTIONS = [
     title: 'Swaras & Sapta Swaras (Sa Ri Ga Ma Pa Da Ni)',
     description: 'Origin, names, and accurate pitch singing of the seven fundamental musical notes.',
     hours: 8,
-    status: 'completed',
+    status: 'pending',
     linkedNoteId: 'note_car_1',
     linkedQuizTopicId: 'car_swaras'
   },
@@ -129,7 +129,7 @@ export const DEFAULT_PORTIONS = [
     title: 'Shruti, Laya & Talas (Adi & Rupaka)',
     description: 'Maintaining steady beat cycles with hand gestures (laghu, drutam, anudrutam).',
     hours: 8,
-    status: 'in_progress',
+    status: 'pending',
     linkedNoteId: 'note_car_2',
     linkedQuizTopicId: 'car_talas'
   },
@@ -164,7 +164,7 @@ export const DEFAULT_PORTIONS = [
     title: 'Computer Fundamentals & Input/Output Devices',
     description: 'Identifying hardware components, keyboard rows, mouse actions, and file folders.',
     hours: 6,
-    status: 'completed',
+    status: 'pending',
     linkedNoteId: 'note_deo_1',
     linkedQuizTopicId: 'deo_basics'
   },
@@ -175,7 +175,7 @@ export const DEFAULT_PORTIONS = [
     title: 'Word Processing: Formatting & Shortcuts',
     description: 'Creating clean documents, bold/italic/align formatting, tables, and saving files.',
     hours: 8,
-    status: 'in_progress',
+    status: 'pending',
     linkedNoteId: 'note_deo_2',
     linkedQuizTopicId: 'deo_office'
   },
@@ -210,7 +210,7 @@ export const DEFAULT_PORTIONS = [
     title: 'Basic Tailoring, Stitching & Hand Crafts',
     description: 'Tools of tailoring, safety with needles/scissors, running stitch, and button fixing.',
     hours: 10,
-    status: 'completed',
+    status: 'pending',
     linkedNoteId: 'note_voc_1',
     linkedQuizTopicId: 'voc_skills'
   },
@@ -221,7 +221,7 @@ export const DEFAULT_PORTIONS = [
     title: 'Bakery, Hygiene & Culinary Basics',
     description: 'Kitchen hygiene, measuring ingredients accurately, and safe food handling practices.',
     hours: 8,
-    status: 'in_progress',
+    status: 'pending',
     linkedNoteId: 'note_voc_2',
     linkedQuizTopicId: 'voc_hygiene'
   },
@@ -256,7 +256,7 @@ export const DEFAULT_PORTIONS = [
     title: 'Visual Addition & Everyday Counting',
     description: 'Counting concrete objects and adding numbers accurately up to 20.',
     hours: 6,
-    status: 'completed',
+    status: 'pending',
     linkedNoteId: 'note_mat_1',
     linkedQuizTopicId: 'math_addition'
   },
@@ -267,7 +267,7 @@ export const DEFAULT_PORTIONS = [
     title: '2D Shapes & Everyday Money',
     description: 'Recognizing circles, squares, triangles, and counting Indian currency coins/notes.',
     hours: 6,
-    status: 'in_progress',
+    status: 'pending',
     linkedNoteId: 'note_mat_2',
     linkedQuizTopicId: 'math_shapes'
   },
@@ -280,7 +280,7 @@ export const DEFAULT_PORTIONS = [
     title: 'ಕನ್ನಡ ಸ್ವರಗಳು (Vowels ಅ–ಈ)',
     description: 'Recognizing, pronouncing, and matching foundational Kannada vowels with words.',
     hours: 6,
-    status: 'completed',
+    status: 'pending',
     linkedNoteId: 'note_kan_1',
     linkedQuizTopicId: 'kan_swaragalu'
   },
@@ -291,41 +291,13 @@ export const DEFAULT_PORTIONS = [
     title: 'ಕನ್ನಡ ಅಂಕಿಗಳು & ಸರಳ ಪದಗಳು (Numbers & Words)',
     description: 'Counting ೧–೫ with Kannada numerals and reading simple everyday words.',
     hours: 6,
-    status: 'in_progress',
+    status: 'pending',
     linkedNoteId: 'note_kan_2',
     linkedQuizTopicId: 'kan_ankigalu'
   }
 ];
 
-export const DEFAULT_SCHEDULE = [
-  { id: 'sch_1', day: 'Monday', time: '09:30 – 10:15', subjectId: 'English', topic: 'Reading Comprehension & Vocabulary', teacher: 'Mrs. Lakshmi Devi', room: 'Room 101', mode: 'Classroom + Read Aloud' },
-  { id: 'sch_2', day: 'Monday', time: '10:30 – 11:15', subjectId: 'DataEntry', topic: 'Keyboard Typing & Home Row Practice', teacher: 'Mr. Prakash R.', room: 'Computer Lab', mode: 'Practical Lab' },
-  { id: 'sch_3', day: 'Monday', time: '11:30 – 12:15', subjectId: 'CarnaticMusic', topic: 'Sapta Swaras & Shruti Practice', teacher: 'Vid. Meenakshi S.', room: 'Music Hall', mode: 'Guided Vocal' },
-  { id: 'sch_4', day: 'Monday', time: '01:30 – 02:30', subjectId: 'Vocational', topic: 'Basic Hand Stitching & Safety', teacher: 'Mrs. Kavitha N.', room: 'Craft Studio', mode: 'Hands-on Workshop' },
-
-  { id: 'sch_5', day: 'Tuesday', time: '09:30 – 10:15', subjectId: 'Mathematics', topic: 'Visual Addition & Counting Coins', teacher: 'Mr. Raghavendra', room: 'Room 102', mode: 'Projector Interactive' },
-  { id: 'sch_6', day: 'Tuesday', time: '10:30 – 11:15', subjectId: 'Kannada', topic: 'ಸ್ವರಗಳು (Vowels) & Pronunciation', teacher: 'Mrs. Suma B.', room: 'Room 101', mode: 'Classroom + Audio' },
-  { id: 'sch_7', day: 'Tuesday', time: '11:30 – 12:15', subjectId: 'DataEntry', topic: 'MS Word Document Formatting', teacher: 'Mr. Prakash R.', room: 'Computer Lab', mode: 'Practical Lab' },
-  { id: 'sch_8', day: 'Tuesday', time: '01:30 – 02:30', subjectId: 'English', topic: 'Grammar: Nouns & Action Verbs', teacher: 'Mrs. Lakshmi Devi', room: 'Room 101', mode: 'Interactive Quiz' },
-
-  { id: 'sch_9', day: 'Wednesday', time: '09:30 – 10:15', subjectId: 'CarnaticMusic', topic: 'Adi Tala Beat Cycle & Clap Practice', teacher: 'Vid. Meenakshi S.', room: 'Music Hall', mode: 'Rhythm Session' },
-  { id: 'sch_10', day: 'Wednesday', time: '10:30 – 11:15', subjectId: 'Vocational', topic: 'Kitchen Hygiene & Measuring Basics', teacher: 'Mrs. Kavitha N.', room: 'Craft Studio', mode: 'Demo + Practice' },
-  { id: 'sch_11', day: 'Wednesday', time: '11:30 – 12:15', subjectId: 'Mathematics', topic: '2D Shapes Around the Classroom', teacher: 'Mr. Raghavendra', room: 'Room 102', mode: 'Visual Activity' },
-  { id: 'sch_12', day: 'Wednesday', time: '01:30 – 02:30', subjectId: 'DataEntry', topic: 'Excel Tables & SUM Formula', teacher: 'Mr. Prakash R.', room: 'Computer Lab', mode: 'Practical Lab' },
-
-  { id: 'sch_13', day: 'Thursday', time: '09:30 – 10:15', subjectId: 'English', topic: 'Letter Writing & Polite Notices', teacher: 'Mrs. Lakshmi Devi', room: 'Room 101', mode: 'Guided Writing' },
-  { id: 'sch_14', day: 'Thursday', time: '10:30 – 11:15', subjectId: 'Kannada', topic: 'ಅಂಕಿಗಳು (Numbers ೧–೫) & Counting', teacher: 'Mrs. Suma B.', room: 'Room 101', mode: 'Interactive Task' },
-  { id: 'sch_15', day: 'Thursday', time: '11:30 – 12:15', subjectId: 'CarnaticMusic', topic: 'Sarali Varisai in Mayamalavagowla', teacher: 'Vid. Meenakshi S.', room: 'Music Hall', mode: 'Group Vocal' },
-  { id: 'sch_16', day: 'Thursday', time: '01:30 – 02:30', subjectId: 'Vocational', topic: 'Kitchen Gardening & Watering Routine', teacher: 'Mrs. Kavitha N.', room: 'School Garden', mode: 'Outdoor Practical' },
-
-  { id: 'sch_17', day: 'Friday', time: '09:30 – 10:15', subjectId: 'DataEntry', topic: 'Internet Safety & Polite Emails', teacher: 'Mr. Prakash R.', room: 'Computer Lab', mode: 'Interactive Demo' },
-  { id: 'sch_18', day: 'Friday', time: '10:30 – 11:15', subjectId: 'English', topic: 'Spoken Communication Roleplay', teacher: 'Mrs. Lakshmi Devi', room: 'Room 101', mode: 'Pair Activity' },
-  { id: 'sch_19', day: 'Friday', time: '11:30 – 12:15', subjectId: 'Mathematics', topic: 'Patterns & Weekly Quiz Revision', teacher: 'Mr. Raghavendra', room: 'Room 102', mode: 'Team Challenge' },
-  { id: 'sch_20', day: 'Friday', time: '01:30 – 02:30', subjectId: 'Vocational', topic: 'Office Etiquette & File Organization', teacher: 'Mrs. Kavitha N.', room: 'Craft Studio', mode: 'Roleplay' },
-
-  { id: 'sch_21', day: 'Saturday', time: '09:30 – 10:30', subjectId: 'CarnaticMusic', topic: 'Geetham Revision & Bhajan Circle', teacher: 'Vid. Meenakshi S.', room: 'Music Hall', mode: 'Assembly Session' },
-  { id: 'sch_22', day: 'Saturday', time: '10:45 – 11:45', subjectId: 'DataEntry', topic: 'Mock Practical Data Entry Test', teacher: 'Mr. Prakash R.', room: 'Computer Lab', mode: 'Exam Prep' }
-];
+export const DEFAULT_SCHEDULE = [];
 
 export const DEFAULT_NOTES = [
   {
@@ -653,86 +625,7 @@ export const DEFAULT_VIDEOS = [
   }
 ];
 
-export const DEFAULT_STUDENTS = [
-  {
-    id: 'stu_1',
-    rollNo: 'SJSS-01',
-    name: 'Aarav Kulkarni',
-    level: 'NIOS Secondary (Batch A)',
-    subjects: ['English', 'CarnaticMusic', 'DataEntry', 'Vocational'],
-    supportFocus: 'Attention Support (ADHD)',
-    attendance: 94,
-    quizAvg: 88,
-    guardian: 'Mr. Suresh Kulkarni',
-    phone: '98450-11223',
-    notes: 'Responds very well to visual timers and practical computer lab tasks.'
-  },
-  {
-    id: 'stu_2',
-    rollNo: 'SJSS-02',
-    name: 'Ananya Rao',
-    level: 'NIOS Secondary (Batch A)',
-    subjects: ['English', 'CarnaticMusic', 'Mathematics', 'Kannada'],
-    supportFocus: 'Visual & Audio Learner',
-    attendance: 97,
-    quizAvg: 92,
-    guardian: 'Mrs. Padma Rao',
-    phone: '98450-22334',
-    notes: 'Strong pitch accuracy in Carnatic Music; enjoys helping peers during group games.'
-  },
-  {
-    id: 'stu_3',
-    rollNo: 'SJSS-03',
-    name: 'Rohan Gowda',
-    level: 'NIOS Secondary (Batch A)',
-    subjects: ['English', 'DataEntry', 'Vocational', 'Kannada'],
-    supportFocus: 'Dyslexia Reading Support',
-    attendance: 89,
-    quizAvg: 79,
-    guardian: 'Mr. Mahesh Gowda',
-    phone: '98450-33445',
-    notes: 'Prefers Dyslexia font mode and Read Aloud narration during English quizzes.'
-  },
-  {
-    id: 'stu_4',
-    rollNo: 'SJSS-04',
-    name: 'Kavya Nair',
-    level: 'NIOS Secondary (Batch B)',
-    subjects: ['English', 'CarnaticMusic', 'Vocational', 'Mathematics'],
-    supportFocus: 'Structured Steps (ASD)',
-    attendance: 92,
-    quizAvg: 85,
-    guardian: 'Mrs. Rekha Nair',
-    phone: '98450-44556',
-    notes: 'Excels in predictable timetables and neatly organized gardening checklists.'
-  },
-  {
-    id: 'stu_5',
-    rollNo: 'SJSS-05',
-    name: 'Karthik Shetty',
-    level: 'NIOS Secondary (Batch B)',
-    subjects: ['DataEntry', 'Vocational', 'Mathematics', 'English'],
-    supportFocus: 'Mild Intellectual Support',
-    attendance: 86,
-    quizAvg: 76,
-    guardian: 'Mr. Ganesh Shetty',
-    phone: '98450-55667',
-    notes: 'Thrives with concrete examples and step-by-step spreadsheet typing practice.'
-  },
-  {
-    id: 'stu_6',
-    rollNo: 'SJSS-06',
-    name: 'Meghana Hegde',
-    level: 'NIOS Secondary (Batch B)',
-    subjects: ['English', 'CarnaticMusic', 'DataEntry', 'Kannada'],
-    supportFocus: 'Inclusive Whole Cohort',
-    attendance: 98,
-    quizAvg: 95,
-    guardian: 'Mrs. Shobha Hegde',
-    phone: '98450-66778',
-    notes: 'Consistent performance across quizzes and practice papers; leads Sarali Varisai group.'
-  }
-];
+export const DEFAULT_STUDENTS = [];
 
 export const DEFAULT_EXAMS = [
   {
@@ -873,19 +766,4 @@ export const DEFAULT_EXAMS = [
   }
 ];
 
-export const DEFAULT_ANNOUNCEMENTS = [
-  {
-    id: 'ann_1',
-    date: 'Today',
-    title: 'Welcome to the NIOS Digital Learning Hub',
-    message: 'Teachers and students at Sri Jnanakshi Shubhodaya School can now access Academic Portions, Timetables, Notes, Videos, Quizzes, and Exam Prep from one place.',
-    author: 'Coordinator Desk'
-  },
-  {
-    id: 'ann_2',
-    date: 'This Week',
-    title: 'Saturday Practical & Revision Schedule',
-    message: 'Carnatic Music Geetham Revision starts at 09:30 AM in the Music Hall, followed by the Data Entry Mock Practical Test at 10:45 AM in the Computer Lab.',
-    author: 'Academic Office'
-  }
-];
+export const DEFAULT_ANNOUNCEMENTS = [];

@@ -1,5 +1,5 @@
 /**
- * EduBridge — 8-Module NIOS Digital Learning Platform Renderer
+ * Vidya Marga (ವಿದ್ಯಾ ಮಾರ್ಗ) — 8-Module NIOS Digital Learning Platform Renderer
  * Sri Jnanakshi Shubhodaya School
  */
 import { SCHOOL_INFO, NIOS_SUBJECTS, DAYS_OF_WEEK } from '../data/niosData.js';
@@ -279,7 +279,7 @@ function renderHome() {
                   <span class="text-[10px] font-mono text-secondary whitespace-nowrap flex-shrink-0">${esc(c.time)}</span>
                 </div>
               `;
-            }).join('') : '<p class="text-xs text-secondary">No classes scheduled today.</p>'}
+            }).join('') : '<p class="text-xs text-secondary">No classes added yet. <button onclick="setTeacherTab(\'schedule\'); switchModule(\'teacher\')" class="underline font-semibold cursor-pointer">Add timetable in Teacher Dashboard</button>.</p>'}
           </div>
         </div>
 
@@ -288,7 +288,7 @@ function renderHome() {
             <i class="fa-solid fa-bullhorn mr-1.5 opacity-70"></i>School Notices
           </h3>
           <div class="flex flex-col gap-2.5">
-            ${announcements.slice(0, 3).map(a => `
+            ${announcements.length ? announcements.slice(0, 3).map(a => `
               <div class="surface-secondary rounded-lg p-3 text-xs">
                 <div class="flex items-center justify-between gap-2 mb-1">
                   <span class="font-bold">${esc(a.title)}</span>
@@ -296,7 +296,7 @@ function renderHome() {
                 </div>
                 <p class="text-[11px] text-secondary leading-snug">${esc(a.message)}</p>
               </div>
-            `).join('')}
+            `).join('') : '<p class="text-xs text-secondary">No notices posted yet. <button onclick="setTeacherTab(\'announcements\'); switchModule(\'teacher\')" class="underline font-semibold cursor-pointer">Post a notice</button>.</p>'}
           </div>
         </div>
       </div>
@@ -653,7 +653,20 @@ function renderStudents() {
         </div>
       </div>
 
-      ${uiState.studentView === 'cards' ? `
+      ${store.data.students.length === 0 ? `
+        <div class="surface-secondary rounded-2xl p-8 text-center flex flex-col items-center gap-3">
+          <div class="w-12 h-12 surface-card rounded-xl flex items-center justify-center text-lg text-secondary">
+            <i class="fa-solid fa-user-graduate"></i>
+          </div>
+          <div>
+            <h3 class="font-bold text-sm">No Student Records Added Yet</h3>
+            <p class="text-xs text-secondary mt-1 max-w-md">For privacy and accuracy, no sample student details are preloaded. Add real student profiles here or from the Teacher Dashboard.</p>
+          </div>
+          <button onclick="openStudentForm()" class="btn-primary px-4 py-2 rounded-xl text-xs font-bold cursor-pointer">
+            <i class="fa-solid fa-plus mr-1"></i>Add First Student
+          </button>
+        </div>
+      ` : uiState.studentView === 'cards' ? `
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
           ${list.map(st => `
             <div class="surface-secondary rounded-xl p-4 flex flex-col gap-3">
@@ -1492,7 +1505,7 @@ function exposeGlobalHandlers() {
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `edubridge-sjss-backup-${new Date().toISOString().slice(0, 10)}.json`;
+    a.download = `vidya-marga-backup-${new Date().toISOString().slice(0, 10)}.json`;
     a.click();
     URL.revokeObjectURL(url);
     showToast('Backup downloaded!');

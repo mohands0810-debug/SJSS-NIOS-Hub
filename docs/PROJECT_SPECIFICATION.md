@@ -1,4 +1,4 @@
-# EduBridge — System Specification & Architectural Design
+# Vidya Marga (ವಿದ್ಯಾ ಮಾರ್ಗ) — System Specification & Architectural Design
 
 ## 1. Domain Overview
 In inclusive classrooms worldwide, students with diverse cognitive and developmental profiles (such as ADHD, Autism Spectrum Disorder, Dyslexia, and Mild Intellectual Disabilities) learn alongside neurotypical peers. 
@@ -8,18 +8,18 @@ Standard electronic learning software frequently relies on 1:1 hardware deployme
 * **Cognitive fragmentation:** Individual screens often isolate special-needs learners and increase off-task distraction.
 * **Loss of peer dynamics:** Learning in early childhood is inherently social; shared activities produce superior communicative and behavioral outcomes.
 
-**EduBridge solves this through a Teacher-Led Classroom Projection Architecture.**
+**Vidya Marga solves this through a Teacher-Led, NIOS-Aligned Inclusive Digital Learning Hub for Sri Jnanakshi Shubhodaya School.**
 
 ---
 
 ## 2. Core Functional Requirements
 
-### 2.1 The 5-Tier Adaptive Navigation Pipeline
-1. **Curriculum Mapping:** Support national and state-level standards (CBSE, ICSE, State Boards).
+### 2.1 The NIOS Subject & Support Pipeline
+1. **Curriculum Mapping:** Aligned exclusively to the **NIOS (National Institute of Open Schooling)** framework.
 2. **Condition-Specific Profile:** Dynamically calibrates pacing, contrast, and layout complexity.
-3. **Grade Level:** Primary school grades 1 through 5 (ages 6–11).
-4. **Subject Areas:** Mathematics, Environmental Studies (EVS), and English Language.
-5. **Topic Modules:** Concrete conceptual lessons aligned with foundational literacy and numeracy.
+3. **Grade / Batch Level:** Inclusive foundational through secondary open schooling support.
+4. **NIOS Subject Areas:** English (202), Carnatic Music (243), Data Entry Operations (229), Vocational Training (632), Mathematics (211), and Kannada (208).
+5. **Topic Modules & 8 Platform Sections:** Portions, Class Schedules, Topic-wise Notes, Educational Videos, Interactive Quizzes, Student Details (empty by default for privacy — no fake data), Examination Prep (timed mock tests), and Teacher Dashboard (CRUD + JSON backup).
 
 ### 2.2 Multimodal Presentation Engine
 * **Interactive Class Polling:** High-contrast visual tokens and prompt questions designed for whole-group verbal answers.
@@ -45,7 +45,7 @@ Standard electronic learning software frequently relies on 1:1 hardware deployme
                             │
                             ▼
 ┌────────────────────────────────────────────────────────┐
-│              EduBridge Core State Engine               │
+│             Vidya Marga Core State Engine              │
 │        (Curriculum Data Model & Adaptation Logic)       │
 └───────┬───────────────────┼────────────────────┬───────┘
         │                   │                    │
