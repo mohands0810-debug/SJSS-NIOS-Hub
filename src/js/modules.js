@@ -697,7 +697,7 @@ function renderNotes() {
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-zinc-200 dark:border-zinc-800 pb-4">
         <div>
           <h2 class="text-xl sm:text-2xl font-extrabold tracking-tight">Topic-wise Study Notes</h2>
-          <p class="text-xs text-secondary mt-0.5">Select a learning style to adapt every note for classroom display and easy understanding.</p>
+          <p class="text-xs text-secondary mt-0.5">Showing <strong>${list.length}</strong> of <strong>${store.data.notes.length}</strong> syllabus chapter notes • Select a learning style to adapt every card.</p>
         </div>
         <div class="flex flex-wrap gap-2 no-print">
           <input type="text" value="${esc(uiState.noteSearch)}" oninput="setNoteFilter('search', this.value)" placeholder="Search notes..." class="app-input rounded-lg px-3 py-1.5 text-xs w-40 sm:w-44">
@@ -779,7 +779,7 @@ function renderVideos() {
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-zinc-200 dark:border-zinc-800 pb-4">
         <div>
           <h2 class="text-xl sm:text-2xl font-extrabold tracking-tight">Educational Videos & Visual Clips</h2>
-          <p class="text-xs text-secondary mt-0.5">Built-in narrated Concept Clips plus curated NIOS video lessons with captions.</p>
+          <p class="text-xs text-secondary mt-0.5">Showing <strong>${list.length}</strong> of <strong>${store.data.videos.length}</strong> syllabus video lessons with Concept Clips and online links.</p>
         </div>
         <select onchange="setVideoSubject(this.value)" class="app-input rounded-lg px-3 py-1.5 text-xs font-semibold">
           ${subjectOptionsHtml(true, uiState.videoSubject)}

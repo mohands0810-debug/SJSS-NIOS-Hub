@@ -5,14 +5,13 @@
 import {
   DEFAULT_PORTIONS,
   DEFAULT_SCHEDULE,
-  DEFAULT_NOTES,
-  DEFAULT_VIDEOS,
   DEFAULT_STUDENTS,
   DEFAULT_EXAMS,
   DEFAULT_ANNOUNCEMENTS
 } from '../data/niosData.js';
+import { ALL_SYLLABUS_NOTES, ALL_SYLLABUS_VIDEOS } from '../data/syllabusContent.js';
 
-const STORAGE_KEY = 'sjss_nios_store_v2';
+const STORAGE_KEY = 'sjss_nios_store_v3';
 
 function clone(obj) {
   return JSON.parse(JSON.stringify(obj));
@@ -22,8 +21,8 @@ function getDefaults() {
   return {
     portions: clone(DEFAULT_PORTIONS),
     schedule: clone(DEFAULT_SCHEDULE),
-    notes: clone(DEFAULT_NOTES),
-    videos: clone(DEFAULT_VIDEOS),
+    notes: clone(ALL_SYLLABUS_NOTES),
+    videos: clone(ALL_SYLLABUS_VIDEOS),
     students: clone(DEFAULT_STUDENTS),
     exams: clone(DEFAULT_EXAMS),
     announcements: clone(DEFAULT_ANNOUNCEMENTS),
