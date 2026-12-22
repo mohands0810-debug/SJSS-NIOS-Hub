@@ -5,11 +5,16 @@
 </p>
 
 <p align="center">
+  <a href="https://sri-jnanakshi-shubhodaya-school.vercel.app/" target="_blank"><img src="https://img.shields.io/badge/Live%20Website-sri--jnanakshi--shubhodaya--school.vercel.app-0f172a?style=flat-square&logo=vercel" alt="Live Website" /></a>
   <img src="https://img.shields.io/badge/Curriculum-NIOS%20Only-0f172a?style=flat-square" alt="NIOS Curriculum" />
   <img src="https://img.shields.io/badge/Support%20Profiles-8%20Conditions-334155?style=flat-square" alt="8 Inclusive Learning Profiles" />
   <img src="https://img.shields.io/badge/Languages-English%20%7C%20%E0%B2%95%E0%B2%A8%E0%B3%8D%E0%B2%A8%E0%B2%A1%20%7C%20%E0%A4%B9%E0%A4%BF%E0%A4%A8%E0%A5%8D%E0%A4%A6%E0%A5%80-334155?style=flat-square" alt="Multilingual" />
   <img src="https://img.shields.io/badge/PWA-Offline%20Ready-15803d?style=flat-square" alt="PWA Ready" />
   <img src="https://img.shields.io/badge/Privacy-No%20Fake%20Data-475569?style=flat-square" alt="No Fake Data" />
+</p>
+
+<p align="center">
+  🌐 <strong>Live Website:</strong> <a href="https://sri-jnanakshi-shubhodaya-school.vercel.app/">https://sri-jnanakshi-shubhodaya-school.vercel.app/</a>
 </p>
 
 ---
