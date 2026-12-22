@@ -9,7 +9,7 @@ const state = {
   activeModule: 'home',
   curriculum: 'NIOS',
   disability: 'General',
-  grade: 2,
+  grade: 10,
   subject: 'English',
   topic: 'eng_nios_comp',
   currentQuestionIndex: 0,
@@ -981,7 +981,7 @@ function updateUI() {
     <i class="fa-solid fa-chevron-right text-[10px] opacity-40"></i>
     <span class="font-medium">${disObj.name}</span> 
     <i class="fa-solid fa-chevron-right text-[10px] opacity-40"></i>
-    <span>Grade ${state.grade}</span> 
+    <span>Class 10</span> 
     <i class="fa-solid fa-chevron-right text-[10px] opacity-40"></i>
     <span class="font-medium">${subjObj.name}</span>
     <i class="fa-solid fa-chevron-right text-[10px] opacity-40"></i>

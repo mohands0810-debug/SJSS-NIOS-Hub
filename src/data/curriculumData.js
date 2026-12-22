@@ -64,11 +64,7 @@ export const DISABILITY_PROFILES = [
 ];
 
 export const GRADES = [
-  { id: 1, name: 'Grade 1', ageRange: 'Ages 6–7' },
-  { id: 2, name: 'Grade 2', ageRange: 'Ages 7–8' },
-  { id: 3, name: 'Grade 3', ageRange: 'Ages 8–9' },
-  { id: 4, name: 'Grade 4', ageRange: 'Ages 9–10' },
-  { id: 5, name: 'Grade 5', ageRange: 'Ages 10–11' }
+  { id: 10, name: 'Class 10', ageRange: 'NIOS Secondary' }
 ];
 
 export const SUBJECTS = [

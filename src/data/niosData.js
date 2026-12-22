@@ -6,7 +6,8 @@
 export const SCHOOL_INFO = {
   name: 'Sri Jnanakshi Shubhodaya School',
   shortName: 'SJSS',
-  framework: 'NIOS Open Schooling & Inclusive Learning Framework',
+  classLevel: 'Class 10',
+  framework: 'Class 10 • NIOS Secondary Open Schooling',
   academicYear: '2026–27'
 };
 

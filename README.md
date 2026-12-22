@@ -1,5 +1,5 @@
 <h1 align="center">Sri Jnanakshi Shubhodaya School</h1>
-<p align="center"><strong>NIOS Inclusive Digital Learning Hub</strong></p>
+<p align="center"><strong>Class 10 • NIOS Inclusive Digital Learning Hub</strong></p>
 <p align="center">
   Simple, student-friendly digital learning platform built on the <strong>NIOS (National Institute of Open Schooling)</strong> framework.
 </p>
@@ -61,7 +61,7 @@ Study notes and interactive lessons adapt cleanly to each learner's preferred st
 - **Whole-Page Translation & Multilingual Audio**: English, Kannada (`ಕನ್ನಡ`), Hindi (`हिन्दी`), Tamil, Telugu, and Malayalam UI translation + Kannada/Hindi/English Read Aloud.
 - **Popup-Free Printing**: In-page print sheets for Study Notes, Worksheets, Timetables, and Exam Papers.
 - **Teacher Dashboard**: Manage portions, schedules, notes, videos, students, and notices locally with JSON backup export/import.
-- **Offline PWA & Security**: Installable offline (`sjss-nios-v2`), network-first service worker for same-origin assets, hardened with HTTP security headers (`vercel.json`), XSS escaping, and URL validation.
+- **Offline PWA & Security**: Installable offline (`sjss-nios-v4`), network-first service worker for same-origin assets, hardened with HTTP security headers (`vercel.json`), XSS escaping, and URL validation.
 
 ---
 
@@ -89,7 +89,7 @@ Study notes and interactive lessons adapt cleanly to each learner's preferred st
 │       └── translator.js     # Whole-page multilingual translator (EN/KN/HI/TA/TE/ML)
 ├── index.html                # Student-friendly responsive app shell
 ├── manifest.json             # PWA web app manifest
-├── sw.js                     # Network-first offline service worker (sjss-nios-v2)
+├── sw.js                     # Network-first offline service worker (sjss-nios-v4)
 └── vercel.json               # Deployment & HTTP security headers
 ```
 

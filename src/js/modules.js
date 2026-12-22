@@ -167,158 +167,166 @@ function renderHome() {
   const el = document.getElementById('viewHome');
   if (!el) return;
 
-  const { portions, schedule, notes, videos, students, exams, announcements } = store.data;
+  const { portions, schedule, notes, videos, exams } = store.data;
   const completedPortions = portions.filter(p => p.status === 'completed').length;
   const pct = portions.length ? Math.round((completedPortions / portions.length) * 100) : 0;
   const today = getTodayName();
   const todaysClasses = schedule.filter(c => c.day === today);
   const activeProfile = LEARNING_PROFILES.find(p => p.id === uiState.learningProfile) || LEARNING_PROFILES[0];
 
-  const studentCards = [
-    { key: 'portions', title: 'Syllabus', icon: 'fa-list-check', desc: `${portions.length} chapters to learn` },
-    { key: 'schedule', title: 'Timetable', icon: 'fa-calendar-days', desc: todaysClasses.length ? `${todaysClasses.length} classes today` : 'Weekly class timings' },
-    { key: 'notes', title: 'Study Notes', icon: 'fa-book-open', desc: `${notes.length} easy notes with audio` },
-    { key: 'videos', title: 'Videos', icon: 'fa-circle-play', desc: `${videos.length} visual lessons` },
-    { key: 'quizzes', title: 'Quizzes', icon: 'fa-shapes', desc: 'Fun practice & team games' },
-    { key: 'exams', title: 'Mock Tests', icon: 'fa-file-pen', desc: `${exams.length} practice papers` }
-  ];
-
   el.innerHTML = `
-    <!-- Clean, Friendly School Welcome -->
-    <div class="surface-card rounded-2xl p-5 sm:p-7 shadow-sm flex flex-col gap-4">
+    <!-- Clean Class 10 Dashboard Header -->
+    <div class="surface-card rounded-2xl p-5 sm:p-6 shadow-sm flex flex-col gap-5">
       <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
-        <div class="space-y-1.5 max-w-2xl">
-          <p class="text-[11px] font-bold uppercase tracking-wider text-secondary">${esc(SCHOOL_INFO.framework)}</p>
+        <div class="space-y-1.5">
+          <div class="inline-flex items-center gap-2 surface-secondary px-3 py-1 rounded-full text-[11px] font-bold">
+            <i class="fa-solid fa-graduation-cap text-[10px]"></i>
+            <span>Class 10 • NIOS Secondary</span>
+          </div>
           <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight">${esc(SCHOOL_INFO.name)}</h2>
-          <p class="text-xs sm:text-sm text-secondary leading-relaxed">
-            Tap any big card below to read notes, watch lessons, practice quizzes, or prepare for exams. Use <strong>Read Aloud</strong> anytime to listen.
-          </p>
+          <p class="text-xs sm:text-sm text-secondary">Pick a subject below to learn with notes, videos, quizzes, and mock tests.</p>
         </div>
         <div class="flex flex-wrap gap-2">
-          <button onclick="switchModule('notes')" class="btn-primary px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-2 cursor-pointer">
-            <i class="fa-solid fa-book-open"></i><span>Open Notes</span>
+          <button onclick="switchModule('notes')" class="btn-primary px-4 py-2.5 rounded-xl text-xs font-bold flex items-center gap-2 cursor-pointer">
+            <i class="fa-solid fa-book-open"></i><span>Notes</span>
           </button>
-          <button onclick="switchModule('quizzes')" class="btn-secondary px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold flex items-center gap-2 cursor-pointer">
-            <i class="fa-solid fa-play text-[10px]"></i><span>Play Quiz</span>
+          <button onclick="switchModule('videos')" class="btn-secondary px-4 py-2.5 rounded-xl text-xs font-semibold flex items-center gap-2 cursor-pointer">
+            <i class="fa-solid fa-circle-play"></i><span>Videos</span>
+          </button>
+          <button onclick="switchModule('quizzes')" class="btn-secondary px-4 py-2.5 rounded-xl text-xs font-semibold flex items-center gap-2 cursor-pointer">
+            <i class="fa-solid fa-shapes"></i><span>Quizzes</span>
+          </button>
+          <button onclick="switchModule('exams')" class="btn-secondary px-4 py-2.5 rounded-xl text-xs font-semibold flex items-center gap-2 cursor-pointer">
+            <i class="fa-solid fa-file-pen"></i><span>Mock Tests</span>
           </button>
         </div>
       </div>
 
-      <!-- Simple 6 Big Student Cards -->
-      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 pt-2">
-        ${studentCards.map(c => `
-          <button onclick="switchModule('${c.key}')"
-            class="surface-secondary rounded-2xl p-4 text-center hover:border-zinc-400 dark:hover:border-zinc-500 transition transform hover:-translate-y-0.5 cursor-pointer flex flex-col items-center justify-center gap-2 min-h-[116px]">
-            <div class="w-11 h-11 surface-card rounded-xl flex items-center justify-center text-lg shadow-sm">
-              <i class="fa-solid ${c.icon}"></i>
-            </div>
-            <div>
-              <div class="font-bold text-sm tracking-tight">${c.title}</div>
-              <div class="text-[11px] text-secondary mt-0.5">${esc(c.desc)}</div>
-            </div>
-          </button>
-        `).join('')}
+      <!-- Compact Class 10 Overview Strip -->
+      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 pt-2 border-t border-zinc-200 dark:border-zinc-800">
+        <div class="surface-secondary rounded-xl p-3 text-center">
+          <div class="text-[10px] font-bold uppercase tracking-wider text-secondary">Subjects</div>
+          <div class="text-xl font-extrabold mt-0.5">${NIOS_SUBJECTS.length}</div>
+        </div>
+        <div class="surface-secondary rounded-xl p-3 text-center">
+          <div class="text-[10px] font-bold uppercase tracking-wider text-secondary">Chapters</div>
+          <div class="text-xl font-extrabold mt-0.5">${portions.length}</div>
+        </div>
+        <div class="surface-secondary rounded-xl p-3 text-center">
+          <div class="text-[10px] font-bold uppercase tracking-wider text-secondary">Study Notes</div>
+          <div class="text-xl font-extrabold mt-0.5">${notes.length}</div>
+        </div>
+        <div class="surface-secondary rounded-xl p-3 text-center">
+          <div class="text-[10px] font-bold uppercase tracking-wider text-secondary">Videos</div>
+          <div class="text-xl font-extrabold mt-0.5">${videos.length}</div>
+        </div>
+        <div class="surface-secondary rounded-xl p-3 text-center">
+          <div class="text-[10px] font-bold uppercase tracking-wider text-secondary">Mock Tests</div>
+          <div class="text-xl font-extrabold mt-0.5">${exams.length}</div>
+        </div>
+        <div class="surface-secondary rounded-xl p-3 text-center">
+          <div class="text-[10px] font-bold uppercase tracking-wider text-secondary">Progress</div>
+          <div class="text-xl font-extrabold mt-0.5">${pct}%</div>
+        </div>
       </div>
     </div>
 
-    <!-- Learning Support Mode (All 8 Conditions from Inclusive Guidance) -->
-    <div class="surface-card rounded-2xl p-4 sm:p-6 shadow-sm flex flex-col gap-3">
+    <!-- Class 10 Subject Learning Cards (Direct Quick Launch) -->
+    <div class="flex flex-col gap-3">
+      <div class="flex items-center justify-between">
+        <h3 class="text-sm font-bold uppercase tracking-wider text-secondary">Class 10 Subjects</h3>
+        <button onclick="switchModule('portions')" class="text-xs font-semibold text-secondary hover:underline cursor-pointer">Full Syllabus →</button>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
+        ${NIOS_SUBJECTS.map(s => {
+          const subPortions = portions.filter(p => p.subjectId === s.id);
+          const done = subPortions.filter(p => p.status === 'completed').length;
+          const p = subPortions.length ? Math.round((done / subPortions.length) * 100) : 0;
+          const quizTopic = subPortions.find(x => x.linkedQuizTopicId)?.linkedQuizTopicId || '';
+          return `
+            <div class="surface-card rounded-2xl p-4 sm:p-5 flex flex-col gap-3 shadow-sm hover:border-zinc-400 dark:hover:border-zinc-600 transition">
+              <div class="flex items-start justify-between gap-2">
+                <div class="flex items-center gap-3 min-w-0">
+                  <div class="w-10 h-10 surface-secondary rounded-xl flex items-center justify-center text-base flex-shrink-0">
+                    <i class="fa-solid ${s.icon}"></i>
+                  </div>
+                  <div class="min-w-0">
+                    <h4 class="font-bold text-sm sm:text-base tracking-tight truncate">${esc(s.name)}</h4>
+                    <span class="text-[10px] font-mono font-bold text-secondary">${esc(s.code)} • ${subPortions.length} chapters</span>
+                  </div>
+                </div>
+                <span class="text-xs font-mono font-bold text-secondary">${p}%</span>
+              </div>
+              <p class="text-xs text-secondary line-clamp-2 flex-1">${esc(s.description)}</p>
+              <div class="w-full h-1.5 bg-zinc-200 dark:bg-zinc-800 rounded-full overflow-hidden">
+                <div class="h-full bg-zinc-900 dark:bg-zinc-100 rounded-full transition-all" style="width:${p}%"></div>
+              </div>
+              <div class="grid grid-cols-3 gap-1.5 pt-1">
+                <button onclick="openLinkedNote('${s.id}')" class="btn-secondary py-1.5 rounded-lg text-[11px] font-semibold cursor-pointer">
+                  <i class="fa-solid fa-book-open mr-1 text-[10px]"></i>Notes
+                </button>
+                <button onclick="setVideoSubject('${s.id}'); switchModule('videos')" class="btn-secondary py-1.5 rounded-lg text-[11px] font-semibold cursor-pointer">
+                  <i class="fa-solid fa-circle-play mr-1 text-[10px]"></i>Video
+                </button>
+                ${quizTopic ? `
+                  <button onclick="openLinkedQuiz('${s.id}', '${quizTopic}')" class="btn-primary py-1.5 rounded-lg text-[11px] font-bold cursor-pointer">
+                    <i class="fa-solid fa-play mr-1 text-[9px]"></i>Quiz
+                  </button>
+                ` : `
+                  <button onclick="openSubjectPortions('${s.id}')" class="btn-primary py-1.5 rounded-lg text-[11px] font-bold cursor-pointer">
+                    Open
+                  </button>
+                `}
+              </div>
+            </div>
+          `;
+        }).join('')}
+      </div>
+    </div>
+
+    <!-- Learning Support Mode (All 8 Conditions) -->
+    <div class="surface-card rounded-2xl p-4 sm:p-5 shadow-sm flex flex-col gap-3">
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
         <div>
           <h3 class="font-bold text-sm sm:text-base"><i class="fa-solid fa-universal-access mr-1.5 opacity-75"></i>Choose Learning Support Style</h3>
-          <p class="text-[11px] text-secondary">Adapts how Study Notes are displayed. Every child is unique — pick what feels easiest to read.</p>
+          <p class="text-[11px] text-secondary">Every child is unique — pick a support mode to automatically adapt Study Notes.</p>
         </div>
         <select onchange="setLearningProfile(this.value)" class="app-input rounded-lg px-3 py-2 text-xs font-semibold sm:min-w-[230px]">
           ${LEARNING_PROFILES.map(p => `<option value="${p.id}" ${p.id === activeProfile.id ? 'selected' : ''}>${esc(p.name)}</option>`).join('')}
         </select>
       </div>
-      <div class="surface-secondary rounded-xl p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
-        <div class="space-y-0.5">
-          <div class="font-bold"><i class="fa-solid ${activeProfile.icon} mr-1.5 opacity-75"></i>${esc(activeProfile.name)} — ${esc(activeProfile.noteStyle)}</div>
-          <p class="text-secondary">${esc(activeProfile.approach)}</p>
+      <div class="surface-secondary rounded-xl p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
+        <div>
+          <span class="font-bold"><i class="fa-solid ${activeProfile.icon} mr-1.5 opacity-75"></i>${esc(activeProfile.name)}:</span>
+          <span class="text-secondary"> ${esc(activeProfile.noteStyle)} — ${esc(activeProfile.approach)}</span>
         </div>
         <button onclick="switchModule('notes')" class="btn-secondary px-3.5 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap cursor-pointer">
-          View Adapted Notes →
+          Open Adapted Notes →
         </button>
       </div>
     </div>
 
-    <!-- NIOS Subjects + Notices -->
-    <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
-      <!-- NIOS Subjects -->
-      <div class="surface-card rounded-2xl p-4 sm:p-5 lg:col-span-2">
+    <!-- Today's Timetable Preview (Clean Single Row when classes exist) -->
+    ${todaysClasses.length ? `
+      <div class="surface-card rounded-2xl p-4 sm:p-5">
         <div class="flex items-center justify-between mb-3 pb-2 border-b border-zinc-200 dark:border-zinc-800">
-          <h3 class="font-bold text-sm"><i class="fa-solid fa-layer-group mr-1.5 opacity-70"></i>NIOS Subjects Offered</h3>
-          <button onclick="switchModule('portions')" class="text-[11px] font-semibold text-secondary hover:underline cursor-pointer">View All Portions →</button>
+          <h3 class="font-bold text-sm"><i class="fa-solid fa-clock mr-1.5 opacity-70"></i>${today}'s Classes</h3>
+          <button onclick="switchModule('schedule')" class="text-[11px] font-semibold text-secondary hover:underline cursor-pointer">Full Timetable →</button>
         </div>
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-          ${NIOS_SUBJECTS.map(s => {
-            const subPortions = portions.filter(p => p.subjectId === s.id);
-            const done = subPortions.filter(p => p.status === 'completed').length;
-            const p = subPortions.length ? Math.round((done / subPortions.length) * 100) : 0;
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
+          ${todaysClasses.map(c => {
+            const s = getSubject(c.subjectId);
             return `
-              <button onclick="openSubjectPortions('${s.id}')" class="surface-secondary rounded-xl p-3.5 text-left hover:border-zinc-400 dark:hover:border-zinc-600 transition cursor-pointer flex flex-col gap-2">
-                <div class="flex items-center justify-between gap-2">
-                  <div class="flex items-center gap-2 min-w-0">
-                    <i class="fa-solid ${s.icon} text-xs opacity-80"></i>
-                    <span class="font-bold text-xs sm:text-sm truncate">${esc(s.name)}</span>
-                  </div>
-                  <span class="text-[10px] font-mono font-bold px-2 py-0.5 rounded surface-card text-secondary flex-shrink-0">${esc(s.code)}</span>
-                </div>
-                <p class="text-[11px] text-secondary line-clamp-2">${esc(s.description)}</p>
-                <div class="flex items-center gap-2 pt-0.5">
-                  <div class="flex-1 h-1.5 bg-zinc-300 dark:bg-zinc-700 rounded-full overflow-hidden">
-                    <div class="h-full bg-zinc-900 dark:bg-zinc-100 rounded-full" style="width:${p}%"></div>
-                  </div>
-                  <span class="text-[10px] font-mono font-bold text-secondary">${done}/${subPortions.length}</span>
-                </div>
-              </button>
+              <div class="surface-secondary rounded-xl p-3 text-xs">
+                <div class="font-bold truncate">${esc(s.name)}</div>
+                <div class="text-[11px] text-secondary truncate mt-0.5">${esc(c.topic)}</div>
+                <div class="text-[10px] font-mono text-secondary mt-1">${esc(c.time)}</div>
+              </div>
             `;
           }).join('')}
         </div>
       </div>
-
-      <!-- Today's Schedule & Notices -->
-      <div class="flex flex-col gap-4">
-        <div class="surface-card rounded-2xl p-4 sm:p-5">
-          <div class="flex items-center justify-between mb-3 pb-2 border-b border-zinc-200 dark:border-zinc-800">
-            <h3 class="font-bold text-sm"><i class="fa-solid fa-clock mr-1.5 opacity-70"></i>${today}'s Classes</h3>
-            <button onclick="switchModule('schedule')" class="text-[11px] font-semibold text-secondary hover:underline cursor-pointer">Full Week</button>
-          </div>
-          <div class="flex flex-col gap-2">
-            ${todaysClasses.length ? todaysClasses.map(c => {
-              const s = getSubject(c.subjectId);
-              return `
-                <div class="surface-secondary rounded-lg p-2.5 flex items-start justify-between gap-2 text-xs">
-                  <div class="min-w-0">
-                    <div class="font-bold truncate">${esc(s.name)}</div>
-                    <div class="text-[11px] text-secondary truncate">${esc(c.topic)}</div>
-                  </div>
-                  <span class="text-[10px] font-mono text-secondary whitespace-nowrap flex-shrink-0">${esc(c.time)}</span>
-                </div>
-              `;
-            }).join('') : '<p class="text-xs text-secondary">No classes scheduled today.</p>'}
-          </div>
-        </div>
-
-        <div class="surface-card rounded-2xl p-4 sm:p-5">
-          <h3 class="font-bold text-sm mb-3 pb-2 border-b border-zinc-200 dark:border-zinc-800">
-            <i class="fa-solid fa-bullhorn mr-1.5 opacity-70"></i>School Notices
-          </h3>
-          <div class="flex flex-col gap-2.5">
-            ${announcements.length ? announcements.slice(0, 3).map(a => `
-              <div class="surface-secondary rounded-lg p-3 text-xs">
-                <div class="flex items-center justify-between gap-2 mb-1">
-                  <span class="font-bold">${esc(a.title)}</span>
-                  <span class="text-[10px] text-secondary flex-shrink-0">${esc(a.date)}</span>
-                </div>
-                <p class="text-[11px] text-secondary leading-snug">${esc(a.message)}</p>
-              </div>
-            `).join('') : '<p class="text-xs text-secondary">No school notices right now.</p>'}
-          </div>
-        </div>
-      </div>
-    </div>
+    ` : ''}
   `;
 }
 
