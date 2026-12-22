@@ -61,7 +61,37 @@ Study notes and interactive lessons adapt cleanly to each learner's preferred st
 - **Whole-Page Translation & Multilingual Audio**: English, Kannada (`ಕನ್ನಡ`), Hindi (`हिन्दी`), Tamil, Telugu, and Malayalam UI translation + Kannada/Hindi/English Read Aloud.
 - **Popup-Free Printing**: In-page print sheets for Study Notes, Worksheets, Timetables, and Exam Papers.
 - **Teacher Dashboard**: Manage portions, schedules, notes, videos, students, and notices locally with JSON backup export/import.
-- **Offline PWA & Security**: Installable offline (`sjss-nios-v1`), hardened with OWASP HTTP security headers (`vercel.json`), XSS escaping, and URL validation.
+- **Offline PWA & Security**: Installable offline (`sjss-nios-v2`), network-first service worker for same-origin assets, hardened with HTTP security headers (`vercel.json`), XSS escaping, and URL validation.
+
+---
+
+## Project Structure
+
+```text
+├── api/
+│   ├── translate.js          # Serverless translation endpoint (MyMemory + Google fallback)
+│   └── tts.js                # Serverless TTS audio streaming endpoint (Kannada / Hindi)
+├── docs/
+│   └── PROJECT_SPECIFICATION.md
+├── src/
+│   ├── assets/
+│   │   └── school-icon.svg   # School emblem icon
+│   ├── css/
+│   │   └── style.css         # Theme system, animations, accessibility & print styles
+│   ├── data/
+│   │   ├── curriculumData.js # NIOS interactive quizzes, team games & concept clips
+│   │   └── niosData.js       # 8 learning profiles, NIOS subjects, syllabus, notes, videos & exams
+│   └── js/
+│       ├── app.js            # Core controller, module router, speech engine & clip player
+│       ├── modules.js        # Renderers & CRUD handlers for all modules
+│       ├── soundEngine.js    # Web Audio harmonic feedback synthesizer
+│       ├── store.js          # localStorage persistence, JSON export/import & reset
+│       └── translator.js     # Whole-page multilingual translator (EN/KN/HI/TA/TE/ML)
+├── index.html                # Student-friendly responsive app shell
+├── manifest.json             # PWA web app manifest
+├── sw.js                     # Network-first offline service worker (sjss-nios-v2)
+└── vercel.json               # Deployment & HTTP security headers
+```
 
 ---
 
