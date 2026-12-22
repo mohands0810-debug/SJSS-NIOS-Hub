@@ -1,4 +1,4 @@
-const CACHE_NAME = 'sjss-nios-v1';
+const CACHE_NAME = 'sjss-nios-v2';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
@@ -39,15 +39,26 @@ self.addEventListener('activate', (e) => {
 });
 
 self.addEventListener('fetch', (e) => {
+  const reqUrl = new URL(e.request.url);
+  // Never intercept cross-origin CDNs (Tailwind, FontAwesome, Google Fonts) or API calls
+  if (e.request.method !== 'GET' || reqUrl.origin !== self.location.origin || reqUrl.pathname.startsWith('/api/')) {
+    return;
+  }
+
+  // Network-first for same-origin app assets so updates show immediately; cache fallback offline
   e.respondWith(
-    caches.match(e.request).then((cachedResponse) => {
-      return cachedResponse || fetch(e.request).catch(() => {
-        // Fallback to cached index.html for navigation
-        if (e.request.mode === 'navigate') {
-          return caches.match('./index.html');
+    fetch(e.request)
+      .then((networkRes) => {
+        if (networkRes && networkRes.ok) {
+          const copy = networkRes.clone();
+          caches.open(CACHE_NAME).then((cache) => cache.put(e.request, copy));
         }
-      });
-    })
+        return networkRes;
+      })
+      .catch(() => caches.match(e.request).then((cached) => {
+        if (cached) return cached;
+        if (e.request.mode === 'navigate') return caches.match('./index.html');
+      }))
   );
 });
 
