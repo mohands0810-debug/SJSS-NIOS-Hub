@@ -1225,7 +1225,7 @@ export const SUBJECTS = [
   },
   {
     id: 'Vocational',
-    name: 'Vocational Training (NIOS 632)',
+    name: 'Vocational Training (NIOS 256/605)',
     icon: 'fa-briefcase',
     topics: [
       {

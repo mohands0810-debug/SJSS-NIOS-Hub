@@ -113,7 +113,7 @@ export const NIOS_SUBJECTS = [
   },
   {
     id: 'Vocational',
-    code: 'NIOS 632',
+    code: 'NIOS 256/605',
     name: 'Vocational Training',
     icon: 'fa-briefcase',
     category: 'Skill & Livelihood',
@@ -140,237 +140,122 @@ export const NIOS_SUBJECTS = [
 export const DAYS_OF_WEEK = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
 
 export const DEFAULT_PORTIONS = [
-  // English (NIOS 202)
-  {
-    id: 'por_eng_1',
-    subjectId: 'English',
-    chapterNo: 'Unit 1',
-    title: 'Reading Comprehension & Main Ideas',
-    description: 'Understanding short passages, finding key facts, and identifying new vocabulary.',
-    hours: 6,
-    status: 'pending',
-    linkedNoteId: 'note_eng_1',
-    linkedQuizTopicId: 'eng_nios_comp'
-  },
-  {
-    id: 'por_eng_2',
-    subjectId: 'English',
-    chapterNo: 'Unit 2',
-    title: 'Grammar Foundations (Nouns, Verbs & Tenses)',
-    description: 'Using correct parts of speech and forming simple present, past, and future sentences.',
-    hours: 8,
-    status: 'pending',
-    linkedNoteId: 'note_eng_2',
-    linkedQuizTopicId: 'eng_nios_grammar'
-  },
-  {
-    id: 'por_eng_3',
-    subjectId: 'English',
-    chapterNo: 'Unit 3',
-    title: 'Everyday Writing: Letters, Messages & Notices',
-    description: 'Writing polite leave letters, short notices, and clear everyday messages.',
-    hours: 6,
-    status: 'pending',
-    linkedNoteId: 'note_eng_3',
-    linkedQuizTopicId: 'eng_nios_comp'
-  },
-  {
-    id: 'por_eng_4',
-    subjectId: 'English',
-    chapterNo: 'Unit 4',
-    title: 'Spoken Communication & Polite Expressions',
-    description: 'Greetings, introducing yourself, asking directions, and active listening.',
-    hours: 5,
-    status: 'pending',
-    linkedNoteId: 'note_eng_1',
-    linkedQuizTopicId: 'eng_nios_grammar'
-  },
+  // ==========================================================
+  // ENGLISH (NIOS 202) — Complete 27 Lessons (16 Public + 11 TMA)
+  // ==========================================================
+  { id: 'por_eng_1', subjectId: 'English', chapterNo: 'Ch 1 • Exam', title: 'Snake Bite (Prose)', description: 'Public Examination lesson — Prose comprehension, vocabulary, and grammar.', hours: 3, status: 'pending', linkedNoteId: 'note_eng_1', linkedQuizTopicId: 'eng_nios_comp' },
+  { id: 'por_eng_2', subjectId: 'English', chapterNo: 'Ch 2 • TMA', title: 'How the Squirrel Got Its Stripes (Prose)', description: 'TMA lesson — Story comprehension and values of kindness.', hours: 2, status: 'pending', linkedNoteId: 'note_eng_1', linkedQuizTopicId: 'eng_nios_comp' },
+  { id: 'por_eng_3', subjectId: 'English', chapterNo: 'Ch 3 • Exam', title: 'Kondiba – A Hero (Prose)', description: 'Public Examination lesson — Courage, empathy, and narrative reading.', hours: 3, status: 'pending', linkedNoteId: 'note_eng_1', linkedQuizTopicId: 'eng_nios_comp' },
+  { id: 'por_eng_4', subjectId: 'English', chapterNo: 'Ch 4 • TMA', title: 'Tall Trees (Poetry)', description: 'TMA lesson — Poetry appreciation and nature imagery.', hours: 2, status: 'pending', linkedNoteId: 'note_eng_1', linkedQuizTopicId: 'eng_nios_comp' },
+  { id: 'por_eng_5', subjectId: 'English', chapterNo: 'Ch 5 • Exam', title: 'A Tiger Comes to Town – I (Prose)', description: 'Public Examination lesson — Comprehension and dialogue reading.', hours: 3, status: 'pending', linkedNoteId: 'note_eng_2', linkedQuizTopicId: 'eng_nios_grammar' },
+  { id: 'por_eng_6', subjectId: 'English', chapterNo: 'Ch 6 • Exam', title: 'A Tiger Comes to Town – II (Prose)', description: 'Public Examination lesson — Continuation, sequence, and tenses.', hours: 3, status: 'pending', linkedNoteId: 'note_eng_2', linkedQuizTopicId: 'eng_nios_grammar' },
+  { id: 'por_eng_7', subjectId: 'English', chapterNo: 'Ch 7 • TMA', title: 'The Shoeshine (Prose)', description: 'TMA lesson — Dignity of labor and descriptive writing.', hours: 2, status: 'pending', linkedNoteId: 'note_eng_3', linkedQuizTopicId: 'eng_nios_comp' },
+  { id: 'por_eng_8', subjectId: 'English', chapterNo: 'Ch 8 • Exam', title: 'A Birthday Letter (Prose)', description: 'Public Examination lesson — Letter format and inspirational prose.', hours: 3, status: 'pending', linkedNoteId: 'note_eng_3', linkedQuizTopicId: 'eng_nios_comp' },
+  { id: 'por_eng_9', subjectId: 'English', chapterNo: 'Ch 9 • Exam', title: 'Nine Gold Medals (Poetry)', description: 'Public Examination lesson — Inclusion, compassion, and teamwork.', hours: 3, status: 'pending', linkedNoteId: 'note_eng_1', linkedQuizTopicId: 'eng_nios_comp' },
+  { id: 'por_eng_10', subjectId: 'English', chapterNo: 'Ch 10 • TMA', title: 'Noise: How It Affects Our Life (Prose)', description: 'TMA lesson — Environmental awareness and informative reading.', hours: 2, status: 'pending', linkedNoteId: 'note_eng_1', linkedQuizTopicId: 'eng_nios_comp' },
+  { id: 'por_eng_11', subjectId: 'English', chapterNo: 'Ch 11 • TMA', title: 'My Elder Brother (Prose)', description: 'TMA lesson — Family relationships and reflection.', hours: 2, status: 'pending', linkedNoteId: 'note_eng_2', linkedQuizTopicId: 'eng_nios_grammar' },
+  { id: 'por_eng_12', subjectId: 'English', chapterNo: 'Ch 12 • Exam', title: 'Indian Weavers (Poetry)', description: 'Public Examination lesson — Rhythm, imagery, and Indian heritage.', hours: 3, status: 'pending', linkedNoteId: 'note_eng_1', linkedQuizTopicId: 'eng_nios_comp' },
+  { id: 'por_eng_13', subjectId: 'English', chapterNo: 'Ch 13 • Exam', title: 'The Last Stone Mason (Prose)', description: 'Public Examination lesson — Craftsmanship and character study.', hours: 3, status: 'pending', linkedNoteId: 'note_eng_1', linkedQuizTopicId: 'eng_nios_comp' },
+  { id: 'por_eng_14', subjectId: 'English', chapterNo: 'Ch 14 • Exam', title: 'Stealing and Atonement (Prose)', description: 'Public Examination lesson — Honesty, apology, and moral choices.', hours: 3, status: 'pending', linkedNoteId: 'note_eng_3', linkedQuizTopicId: 'eng_nios_comp' },
+  { id: 'por_eng_15', subjectId: 'English', chapterNo: 'Ch 15 • TMA', title: 'My Vision for India (Prose)', description: 'TMA lesson — Civic values and speech comprehension.', hours: 2, status: 'pending', linkedNoteId: 'note_eng_1', linkedQuizTopicId: 'eng_nios_comp' },
+  { id: 'por_eng_16', subjectId: 'English', chapterNo: 'Ch 16 • Exam', title: 'My Only Cry (Poetry)', description: 'Public Examination lesson — Peace, empathy, and poetic theme.', hours: 3, status: 'pending', linkedNoteId: 'note_eng_1', linkedQuizTopicId: 'eng_nios_comp' },
+  { id: 'por_eng_17', subjectId: 'English', chapterNo: 'Ch 17 • TMA', title: 'Caring for Others (Prose)', description: 'TMA lesson — Helping others and social responsibility.', hours: 2, status: 'pending', linkedNoteId: 'note_eng_1', linkedQuizTopicId: 'eng_nios_comp' },
+  { id: 'por_eng_18', subjectId: 'English', chapterNo: 'Ch 18 • TMA', title: 'The Little Girl (Prose)', description: 'TMA lesson — Understanding feelings and family bonds.', hours: 2, status: 'pending', linkedNoteId: 'note_eng_2', linkedQuizTopicId: 'eng_nios_grammar' },
+  { id: 'por_eng_19', subjectId: 'English', chapterNo: 'Ch 19 • Exam', title: 'A Prayer for Healing (Poetry)', description: 'Public Examination lesson — Earth care and poetic structure.', hours: 3, status: 'pending', linkedNoteId: 'note_eng_1', linkedQuizTopicId: 'eng_nios_comp' },
+  { id: 'por_eng_20', subjectId: 'English', chapterNo: 'Ch 20 • TMA', title: 'New Good Things from Rubbish (Prose)', description: 'TMA lesson — Recycling and sustainable living.', hours: 2, status: 'pending', linkedNoteId: 'note_eng_1', linkedQuizTopicId: 'eng_nios_comp' },
+  { id: 'por_eng_21', subjectId: 'English', chapterNo: 'Ch 21 • TMA', title: 'The Village Pharmacy (Prose)', description: 'TMA lesson — Traditional plants and health awareness.', hours: 2, status: 'pending', linkedNoteId: 'note_eng_1', linkedQuizTopicId: 'eng_nios_comp' },
+  { id: 'por_eng_22', subjectId: 'English', chapterNo: 'Ch 22 • Exam', title: 'The Truth (Poetry)', description: 'Public Examination lesson — Power of kind vs. harsh words.', hours: 3, status: 'pending', linkedNoteId: 'note_eng_2', linkedQuizTopicId: 'eng_nios_grammar' },
+  { id: 'por_eng_23', subjectId: 'English', chapterNo: 'Ch 23 • Exam', title: 'The Return of the Lion (Play)', description: 'Public Examination lesson — Drama reading and dialogues.', hours: 3, status: 'pending', linkedNoteId: 'note_eng_2', linkedQuizTopicId: 'eng_nios_grammar' },
+  { id: 'por_eng_24', subjectId: 'English', chapterNo: 'Ch 24 • Exam', title: 'Co-operate and Prosper (Prose)', description: 'Public Examination lesson — Cooperation and community success.', hours: 3, status: 'pending', linkedNoteId: 'note_eng_1', linkedQuizTopicId: 'eng_nios_comp' },
+  { id: 'por_eng_25', subjectId: 'English', chapterNo: 'Ch 25 • TMA', title: 'Once Upon a Time (Poetry)', description: 'TMA lesson — Sincerity and poetic contrast.', hours: 2, status: 'pending', linkedNoteId: 'note_eng_1', linkedQuizTopicId: 'eng_nios_comp' },
+  { id: 'por_eng_26', subjectId: 'English', chapterNo: 'Ch 26 • Exam', title: 'Ustad Bismillah Khan (Prose)', description: 'Public Examination lesson — Biography and cultural harmony.', hours: 3, status: 'pending', linkedNoteId: 'note_eng_1', linkedQuizTopicId: 'eng_nios_comp' },
+  { id: 'por_eng_27', subjectId: 'English', chapterNo: 'Ch 27 • Exam', title: "The Parrot Who Wouldn't Talk (Prose)", description: 'Public Examination lesson — Humor, comprehension, and grammar.', hours: 3, status: 'pending', linkedNoteId: 'note_eng_2', linkedQuizTopicId: 'eng_nios_grammar' },
 
-  // Carnatic Music (NIOS 243)
-  {
-    id: 'por_car_1',
-    subjectId: 'CarnaticMusic',
-    chapterNo: 'Unit 1',
-    title: 'Swaras & Sapta Swaras (Sa Ri Ga Ma Pa Da Ni)',
-    description: 'Origin, names, and accurate pitch singing of the seven fundamental musical notes.',
-    hours: 8,
-    status: 'pending',
-    linkedNoteId: 'note_car_1',
-    linkedQuizTopicId: 'car_swaras'
-  },
-  {
-    id: 'por_car_2',
-    subjectId: 'CarnaticMusic',
-    chapterNo: 'Unit 2',
-    title: 'Shruti, Laya & Talas (Adi & Rupaka)',
-    description: 'Maintaining steady beat cycles with hand gestures (laghu, drutam, anudrutam).',
-    hours: 8,
-    status: 'pending',
-    linkedNoteId: 'note_car_2',
-    linkedQuizTopicId: 'car_talas'
-  },
-  {
-    id: 'por_car_3',
-    subjectId: 'CarnaticMusic',
-    chapterNo: 'Unit 3',
-    title: 'Sarali Varisai & Sapta Tala Alankaras',
-    description: 'Foundational vocal exercises in Mayamalavagowla raga for voice control and rhythm.',
-    hours: 10,
-    status: 'pending',
-    linkedNoteId: 'note_car_3',
-    linkedQuizTopicId: 'car_swaras'
-  },
-  {
-    id: 'por_car_4',
-    subjectId: 'CarnaticMusic',
-    chapterNo: 'Unit 4',
-    title: 'Simple Geethams & Composers',
-    description: 'Learning Lambodara (Malahari) and appreciating Purandara Dasa & the Trinity.',
-    hours: 6,
-    status: 'pending',
-    linkedNoteId: 'note_car_2',
-    linkedQuizTopicId: 'car_talas'
-  },
+  // ==========================================================
+  // CARNATIC MUSIC (NIOS 243) — 7 Theory + 11 Practical Lessons
+  // ==========================================================
+  { id: 'por_car_t1', subjectId: 'CarnaticMusic', chapterNo: 'Theory Ch 1', title: 'Introduction & History of Carnatic Music', description: 'Overview of South Indian classical music tradition and evolution.', hours: 3, status: 'pending', linkedNoteId: 'note_car_1', linkedQuizTopicId: 'car_swaras' },
+  { id: 'por_car_t2', subjectId: 'CarnaticMusic', chapterNo: 'Theory Ch 2', title: 'Basic Acoustics & Swara Nomenclature', description: 'Nada, Sapta Swaras, and Dwadasa Swarasthanas.', hours: 4, status: 'pending', linkedNoteId: 'note_car_1', linkedQuizTopicId: 'car_swaras' },
+  { id: 'por_car_t3', subjectId: 'CarnaticMusic', chapterNo: 'Theory Ch 3', title: 'Important Composers & Personalities', description: 'Purandara Dasa (Pitamaha) and the Musical Trinity.', hours: 3, status: 'pending', linkedNoteId: 'note_car_3', linkedQuizTopicId: 'car_swaras' },
+  { id: 'por_car_t4', subjectId: 'CarnaticMusic', chapterNo: 'Theory Ch 4', title: 'Abhyasa Gana Forms & Raga Structure', description: 'Mayamalavagowla, Arohanam, Avarohanam, and Alankaras.', hours: 4, status: 'pending', linkedNoteId: 'note_car_3', linkedQuizTopicId: 'car_swaras' },
+  { id: 'por_car_t5', subjectId: 'CarnaticMusic', chapterNo: 'Theory Ch 5', title: 'Musical Instruments in Carnatic Music', description: 'Classification of string, wind, and percussion instruments.', hours: 3, status: 'pending', linkedNoteId: 'note_car_1', linkedQuizTopicId: 'car_swaras' },
+  { id: 'por_car_t6', subjectId: 'CarnaticMusic', chapterNo: 'Theory Ch 6', title: 'Structural Elements of Compositions', description: 'Pallavi, Anupallavi, and Charanam sections.', hours: 3, status: 'pending', linkedNoteId: 'note_car_2', linkedQuizTopicId: 'car_talas' },
+  { id: 'por_car_t7', subjectId: 'CarnaticMusic', chapterNo: 'Theory Ch 7', title: 'Basic Tala System (Laya & Talas)', description: 'Suladi Sapta Talas, Laghu, Drutam, and Anudrutam.', hours: 4, status: 'pending', linkedNoteId: 'note_car_2', linkedQuizTopicId: 'car_talas' },
+  { id: 'por_car_p1', subjectId: 'CarnaticMusic', chapterNo: 'Practical Ch 1', title: 'Sarali Varisai', description: 'Foundational exercises practiced in 3 speeds (kalas).', hours: 5, status: 'pending', linkedNoteId: 'note_car_3', linkedQuizTopicId: 'car_swaras' },
+  { id: 'por_car_p2', subjectId: 'CarnaticMusic', chapterNo: 'Practical Ch 2', title: 'Janta Varisai', description: 'Twin-note vocal exercises for strength and clarity.', hours: 4, status: 'pending', linkedNoteId: 'note_car_3', linkedQuizTopicId: 'car_swaras' },
+  { id: 'por_car_p3', subjectId: 'CarnaticMusic', chapterNo: 'Practical Ch 3', title: 'Dattu Varisai', description: 'Skipped/jumping note exercises for pitch precision.', hours: 4, status: 'pending', linkedNoteId: 'note_car_1', linkedQuizTopicId: 'car_swaras' },
+  { id: 'por_car_p4', subjectId: 'CarnaticMusic', chapterNo: 'Practical Ch 4', title: 'Mandhara Sthayi Varisai', description: 'Lower octave voice stability exercises.', hours: 3, status: 'pending', linkedNoteId: 'note_car_1', linkedQuizTopicId: 'car_swaras' },
+  { id: 'por_car_p5', subjectId: 'CarnaticMusic', chapterNo: 'Practical Ch 5', title: 'Tara Sthayi Varisai', description: 'Upper octave clarity and breath control exercises.', hours: 3, status: 'pending', linkedNoteId: 'note_car_1', linkedQuizTopicId: 'car_swaras' },
+  { id: 'por_car_p6', subjectId: 'CarnaticMusic', chapterNo: 'Practical Ch 6', title: 'Alankaras (7 Fundamental Alankaras)', description: 'Rhythmic pattern exercises set to Suladi Sapta Talas.', hours: 5, status: 'pending', linkedNoteId: 'note_car_2', linkedQuizTopicId: 'car_talas' },
+  { id: 'por_car_p7', subjectId: 'CarnaticMusic', chapterNo: 'Practical Ch 7', title: 'Geethams (Pillari Geethams)', description: 'Simple beginner devotional songs with rhythm.', hours: 4, status: 'pending', linkedNoteId: 'note_car_2', linkedQuizTopicId: 'car_talas' },
+  { id: 'por_car_p8', subjectId: 'CarnaticMusic', chapterNo: 'Practical Ch 8', title: 'Swarajatis', description: 'Introduction to simple melodious Swarajatis.', hours: 4, status: 'pending', linkedNoteId: 'note_car_2', linkedQuizTopicId: 'car_talas' },
+  { id: 'por_car_p9', subjectId: 'CarnaticMusic', chapterNo: 'Practical Ch 9', title: 'Jatiswaras', description: 'Rhythmic swara passages without lyrics.', hours: 4, status: 'pending', linkedNoteId: 'note_car_2', linkedQuizTopicId: 'car_talas' },
+  { id: 'por_car_p10', subjectId: 'CarnaticMusic', chapterNo: 'Practical Ch 10', title: 'Simple Varnams', description: 'Tana Varnam foundation for concert readiness.', hours: 5, status: 'pending', linkedNoteId: 'note_car_3', linkedQuizTopicId: 'car_swaras' },
+  { id: 'por_car_p11', subjectId: 'CarnaticMusic', chapterNo: 'Practical Ch 11', title: 'Devotional Songs & Simple Krithis', description: 'Short krithis and bhajans in standard ragas.', hours: 4, status: 'pending', linkedNoteId: 'note_car_2', linkedQuizTopicId: 'car_talas' },
 
-  // Data Entry Operations (NIOS 229)
-  {
-    id: 'por_deo_1',
-    subjectId: 'DataEntry',
-    chapterNo: 'Unit 1',
-    title: 'Computer Fundamentals & Input/Output Devices',
-    description: 'Identifying hardware components, keyboard rows, mouse actions, and file folders.',
-    hours: 6,
-    status: 'pending',
-    linkedNoteId: 'note_deo_1',
-    linkedQuizTopicId: 'deo_basics'
-  },
-  {
-    id: 'por_deo_2',
-    subjectId: 'DataEntry',
-    chapterNo: 'Unit 2',
-    title: 'Word Processing: Formatting & Shortcuts',
-    description: 'Creating clean documents, bold/italic/align formatting, tables, and saving files.',
-    hours: 8,
-    status: 'pending',
-    linkedNoteId: 'note_deo_2',
-    linkedQuizTopicId: 'deo_office'
-  },
-  {
-    id: 'por_deo_3',
-    subjectId: 'DataEntry',
-    chapterNo: 'Unit 3',
-    title: 'Spreadsheets: Cells, Rows & Basic Formulas',
-    description: 'Entering data accurately and using SUM, AVERAGE, MIN, and MAX formulas.',
-    hours: 10,
-    status: 'pending',
-    linkedNoteId: 'note_deo_3',
-    linkedQuizTopicId: 'deo_office'
-  },
-  {
-    id: 'por_deo_4',
-    subjectId: 'DataEntry',
-    chapterNo: 'Unit 4',
-    title: 'Internet Basics, Email & Cyber Safety',
-    description: 'Using search engines safely, writing polite emails, and protecting passwords.',
-    hours: 6,
-    status: 'pending',
-    linkedNoteId: 'note_deo_1',
-    linkedQuizTopicId: 'deo_basics'
-  },
+  // ==========================================================
+  // DATA ENTRY OPERATIONS (NIOS 229) — Complete 9 Lessons (6 Exam + 3 TMA)
+  // ==========================================================
+  { id: 'por_deo_1', subjectId: 'DataEntry', chapterNo: 'Lesson 1 • Exam', title: 'Basics of Computer', description: 'Input/output devices, hardware vs software, languages, compilers & assemblers.', hours: 5, status: 'pending', linkedNoteId: 'note_deo_1', linkedQuizTopicId: 'deo_basics' },
+  { id: 'por_deo_2', subjectId: 'DataEntry', chapterNo: 'Lesson 2 • TMA', title: 'Operating System', description: 'Desktop, files & folders, system settings, and installing programs.', hours: 4, status: 'pending', linkedNoteId: 'note_deo_1', linkedQuizTopicId: 'deo_basics' },
+  { id: 'por_deo_3', subjectId: 'DataEntry', chapterNo: 'Lesson 3 • TMA', title: 'Basics of Word Processing', description: 'Screen layout, creating/saving/protecting documents, and find text.', hours: 4, status: 'pending', linkedNoteId: 'note_deo_2', linkedQuizTopicId: 'deo_office' },
+  { id: 'por_deo_4', subjectId: 'DataEntry', chapterNo: 'Lesson 4 • Exam', title: 'Formatting Documents', description: 'Paragraph alignment, bullets/numbering, spelling & grammar check.', hours: 5, status: 'pending', linkedNoteId: 'note_deo_2', linkedQuizTopicId: 'deo_office' },
+  { id: 'por_deo_5', subjectId: 'DataEntry', chapterNo: 'Lesson 5 • Exam', title: 'Mail Merge', description: 'Main document, data source, mailing labels, and merging records.', hours: 5, status: 'pending', linkedNoteId: 'note_deo_2', linkedQuizTopicId: 'deo_office' },
+  { id: 'por_deo_6', subjectId: 'DataEntry', chapterNo: 'Lesson 6 • TMA', title: 'Basics of Spreadsheets', description: 'Worksheets, resizing rows/columns, and workbook protection.', hours: 4, status: 'pending', linkedNoteId: 'note_deo_3', linkedQuizTopicId: 'deo_office' },
+  { id: 'por_deo_7', subjectId: 'DataEntry', chapterNo: 'Lesson 7 • Exam', title: 'Formatting Spreadsheets (Worksheets)', description: 'Cell formatting, borders, row/column styling, and sheet protection.', hours: 5, status: 'pending', linkedNoteId: 'note_deo_3', linkedQuizTopicId: 'deo_office' },
+  { id: 'por_deo_8', subjectId: 'DataEntry', chapterNo: 'Lesson 8 • Exam', title: 'Formulas, Functions, and Charts', description: 'Entering formulas, SUM/AVERAGE/MIN/MAX functions, charts & SmartArt.', hours: 6, status: 'pending', linkedNoteId: 'note_deo_3', linkedQuizTopicId: 'deo_office' },
+  { id: 'por_deo_9', subjectId: 'DataEntry', chapterNo: 'Lesson 9 • Exam', title: 'Creating Presentation', description: 'Slide layouts, slide sorter view, and navigating presentations.', hours: 5, status: 'pending', linkedNoteId: 'note_deo_2', linkedQuizTopicId: 'deo_office' },
 
-  // Vocational Training (NIOS 632)
-  {
-    id: 'por_voc_1',
-    subjectId: 'Vocational',
-    chapterNo: 'Unit 1',
-    title: 'Basic Tailoring, Stitching & Hand Crafts',
-    description: 'Tools of tailoring, safety with needles/scissors, running stitch, and button fixing.',
-    hours: 10,
-    status: 'pending',
-    linkedNoteId: 'note_voc_1',
-    linkedQuizTopicId: 'voc_skills'
-  },
-  {
-    id: 'por_voc_2',
-    subjectId: 'Vocational',
-    chapterNo: 'Unit 2',
-    title: 'Bakery, Hygiene & Culinary Basics',
-    description: 'Kitchen hygiene, measuring ingredients accurately, and safe food handling practices.',
-    hours: 8,
-    status: 'pending',
-    linkedNoteId: 'note_voc_2',
-    linkedQuizTopicId: 'voc_hygiene'
-  },
-  {
-    id: 'por_voc_3',
-    subjectId: 'Vocational',
-    chapterNo: 'Unit 3',
-    title: 'Kitchen Gardening & Plant Care',
-    description: 'Soil preparation, watering routines, organic composting, and growing easy herbs.',
-    hours: 8,
-    status: 'pending',
-    linkedNoteId: 'note_voc_3',
-    linkedQuizTopicId: 'voc_skills'
-  },
-  {
-    id: 'por_voc_4',
-    subjectId: 'Vocational',
-    chapterNo: 'Unit 4',
-    title: 'Office Assistance & Workplace Etiquette',
-    description: 'Filing documents, answering calls politely, punctuality, and teamwork skills.',
-    hours: 6,
-    status: 'pending',
-    linkedNoteId: 'note_voc_2',
-    linkedQuizTopicId: 'voc_hygiene'
-  },
+  // ==========================================================
+  // VOCATIONAL TRAINING (NIOS 256 / 605 / 628 / 363)
+  // ==========================================================
+  { id: 'por_voc_1', subjectId: 'Vocational', chapterNo: 'Code 605 • Unit 1', title: 'Cutting & Tailoring: Tools & Safety', description: 'Measuring tape, fabric scissors, tailor chalk, and safe handling.', hours: 5, status: 'pending', linkedNoteId: 'note_voc_1', linkedQuizTopicId: 'voc_skills' },
+  { id: 'por_voc_2', subjectId: 'Vocational', chapterNo: 'Code 605 • Unit 2', title: 'Basic Hand Stitches & Seams', description: 'Running stitch, hemming, button fixing, and garment repair.', hours: 6, status: 'pending', linkedNoteId: 'note_voc_1', linkedQuizTopicId: 'voc_skills' },
+  { id: 'por_voc_3', subjectId: 'Vocational', chapterNo: 'Code 628 • Unit 3', title: 'Indian Embroidery Basics', description: 'Simple traditional hand embroidery motifs and neat finishing.', hours: 5, status: 'pending', linkedNoteId: 'note_voc_1', linkedQuizTopicId: 'voc_skills' },
+  { id: 'por_voc_4', subjectId: 'Vocational', chapterNo: 'Code 256 • Unit 4', title: 'Bakery & Confectionery: Kitchen Hygiene', description: 'Handwashing, aprons, food safety, and clean equipment rules.', hours: 5, status: 'pending', linkedNoteId: 'note_voc_2', linkedQuizTopicId: 'voc_hygiene' },
+  { id: 'por_voc_5', subjectId: 'Vocational', chapterNo: 'Code 256 • Unit 5', title: 'Measuring Ingredients & Baking Basics', description: 'Teaspoon/tablespoon ratios, safe oven use, and storage.', hours: 6, status: 'pending', linkedNoteId: 'note_voc_2', linkedQuizTopicId: 'voc_hygiene' },
+  { id: 'por_voc_6', subjectId: 'Vocational', chapterNo: 'Code 363 • Unit 6', title: 'Preservation of Fruits & Vegetables', description: 'Clean washing, safe storage, drying, and simple preservation.', hours: 4, status: 'pending', linkedNoteId: 'note_voc_2', linkedQuizTopicId: 'voc_hygiene' },
+  { id: 'por_voc_7', subjectId: 'Vocational', chapterNo: 'Code 362 • Unit 7', title: 'Soil, Compost & Kitchen Gardening', description: 'Soil preparation, organic vermicompost, watering, and easy herbs.', hours: 6, status: 'pending', linkedNoteId: 'note_voc_3', linkedQuizTopicId: 'voc_skills' },
+  { id: 'por_voc_8', subjectId: 'Vocational', chapterNo: 'Workplace • Unit 8', title: 'Office Assistance & Workplace Etiquette', description: 'Punctuality, neat filing, polite phone calls, and teamwork.', hours: 5, status: 'pending', linkedNoteId: 'note_voc_2', linkedQuizTopicId: 'voc_hygiene' },
 
-  // Mathematics (NIOS 211)
-  {
-    id: 'por_mat_1',
-    subjectId: 'Mathematics',
-    chapterNo: 'Unit 1',
-    title: 'Visual Addition & Everyday Counting',
-    description: 'Counting concrete objects and adding numbers accurately up to 20.',
-    hours: 6,
-    status: 'pending',
-    linkedNoteId: 'note_mat_1',
-    linkedQuizTopicId: 'math_addition'
-  },
-  {
-    id: 'por_mat_2',
-    subjectId: 'Mathematics',
-    chapterNo: 'Unit 2',
-    title: '2D Shapes & Everyday Money',
-    description: 'Recognizing circles, squares, triangles, and counting Indian currency coins/notes.',
-    hours: 6,
-    status: 'pending',
-    linkedNoteId: 'note_mat_2',
-    linkedQuizTopicId: 'math_shapes'
-  },
+  // ==========================================================
+  // MATHEMATICS (NIOS 211) — Complete 26 Chapters (6 Modules)
+  // ==========================================================
+  { id: 'por_mat_1', subjectId: 'Mathematics', chapterNo: 'Ch 1 • Mod I', title: 'Number Systems', description: 'Algebra — Natural, whole, integers, rational & real numbers.', hours: 4, status: 'pending', linkedNoteId: 'note_mat_1', linkedQuizTopicId: 'math_addition' },
+  { id: 'por_mat_2', subjectId: 'Mathematics', chapterNo: 'Ch 2 • Mod I', title: 'Exponents and Radicals', description: 'Algebra — Laws of exponents and square/cube roots.', hours: 4, status: 'pending', linkedNoteId: 'note_mat_1', linkedQuizTopicId: 'math_addition' },
+  { id: 'por_mat_3', subjectId: 'Mathematics', chapterNo: 'Ch 3 • Mod I', title: 'Algebraic Expressions and Polynomials', description: 'Algebra — Terms, degree, and operations on polynomials.', hours: 4, status: 'pending', linkedNoteId: 'note_mat_1', linkedQuizTopicId: 'math_addition' },
+  { id: 'por_mat_4', subjectId: 'Mathematics', chapterNo: 'Ch 4 • Mod I', title: 'Special Products and Factorization', description: 'Algebra — Standard identities and factoring expressions.', hours: 4, status: 'pending', linkedNoteId: 'note_mat_1', linkedQuizTopicId: 'math_addition' },
+  { id: 'por_mat_5', subjectId: 'Mathematics', chapterNo: 'Ch 5 • Mod I', title: 'Linear Equations', description: 'Algebra — Solving simple linear equations in one & two variables.', hours: 4, status: 'pending', linkedNoteId: 'note_mat_1', linkedQuizTopicId: 'math_addition' },
+  { id: 'por_mat_6', subjectId: 'Mathematics', chapterNo: 'Ch 6 • Mod I', title: 'Quadratic Equations', description: 'Algebra — Roots and simple word problems.', hours: 4, status: 'pending', linkedNoteId: 'note_mat_1', linkedQuizTopicId: 'math_addition' },
+  { id: 'por_mat_7', subjectId: 'Mathematics', chapterNo: 'Ch 7 • Mod I', title: 'Arithmetic Progressions', description: 'Algebra — Patterns, common difference, and nth term.', hours: 4, status: 'pending', linkedNoteId: 'note_mat_1', linkedQuizTopicId: 'math_addition' },
+  { id: 'por_mat_8', subjectId: 'Mathematics', chapterNo: 'Ch 8 • Mod II', title: 'Percentage and its Applications', description: 'Commercial Math — Profit, loss, discount & simple interest.', hours: 5, status: 'pending', linkedNoteId: 'note_mat_1', linkedQuizTopicId: 'math_addition' },
+  { id: 'por_mat_9', subjectId: 'Mathematics', chapterNo: 'Ch 9 • Mod II', title: 'Instalment Buying', description: 'Commercial Math — Practical money, EMI & everyday purchases.', hours: 4, status: 'pending', linkedNoteId: 'note_mat_1', linkedQuizTopicId: 'math_addition' },
+  { id: 'por_mat_10', subjectId: 'Mathematics', chapterNo: 'Ch 10 • Mod III', title: 'Lines and Angles', description: 'Geometry — Parallel lines, transversals, and angle pairs.', hours: 4, status: 'pending', linkedNoteId: 'note_mat_2', linkedQuizTopicId: 'math_shapes' },
+  { id: 'por_mat_11', subjectId: 'Mathematics', chapterNo: 'Ch 11 • Mod III', title: 'Congruence of Triangles', description: 'Geometry — SSS, SAS, ASA, and RHS congruence rules.', hours: 4, status: 'pending', linkedNoteId: 'note_mat_2', linkedQuizTopicId: 'math_shapes' },
+  { id: 'por_mat_12', subjectId: 'Mathematics', chapterNo: 'Ch 12 • Mod III', title: 'Concurrent Lines', description: 'Geometry — Medians, altitudes, and angle bisectors.', hours: 3, status: 'pending', linkedNoteId: 'note_mat_2', linkedQuizTopicId: 'math_shapes' },
+  { id: 'por_mat_13', subjectId: 'Mathematics', chapterNo: 'Ch 13 • Mod III', title: 'Quadrilaterals', description: 'Geometry — Squares, rectangles, parallelograms & trapeziums.', hours: 4, status: 'pending', linkedNoteId: 'note_mat_2', linkedQuizTopicId: 'math_shapes' },
+  { id: 'por_mat_14', subjectId: 'Mathematics', chapterNo: 'Ch 14 • Mod III', title: 'Similarity of Triangles', description: 'Geometry — Proportional sides and equal angles.', hours: 4, status: 'pending', linkedNoteId: 'note_mat_2', linkedQuizTopicId: 'math_shapes' },
+  { id: 'por_mat_15', subjectId: 'Mathematics', chapterNo: 'Ch 15 • Mod III', title: 'Circles', description: 'Geometry — Radius, diameter, chord, and circumference.', hours: 4, status: 'pending', linkedNoteId: 'note_mat_2', linkedQuizTopicId: 'math_shapes' },
+  { id: 'por_mat_16', subjectId: 'Mathematics', chapterNo: 'Ch 16 • Mod III', title: 'Angles in a Circle & Cyclic Quadrilaterals', description: 'Geometry — Central angles and opposite angle sums.', hours: 3, status: 'pending', linkedNoteId: 'note_mat_2', linkedQuizTopicId: 'math_shapes' },
+  { id: 'por_mat_17', subjectId: 'Mathematics', chapterNo: 'Ch 17 • Mod III', title: 'Secants, Tangents and their Properties', description: 'Geometry — Tangent length and circle contact points.', hours: 3, status: 'pending', linkedNoteId: 'note_mat_2', linkedQuizTopicId: 'math_shapes' },
+  { id: 'por_mat_18', subjectId: 'Mathematics', chapterNo: 'Ch 18 • Mod III', title: 'Constructions', description: 'Geometry — Using compass & ruler for shapes and bisectors.', hours: 4, status: 'pending', linkedNoteId: 'note_mat_2', linkedQuizTopicId: 'math_shapes' },
+  { id: 'por_mat_19', subjectId: 'Mathematics', chapterNo: 'Ch 19 • Mod III', title: 'Co-ordinate Geometry', description: 'Geometry — Plotting points on X and Y axes.', hours: 4, status: 'pending', linkedNoteId: 'note_mat_2', linkedQuizTopicId: 'math_shapes' },
+  { id: 'por_mat_20', subjectId: 'Mathematics', chapterNo: 'Ch 20 • Mod IV', title: 'Perimeters and Area of Plane Figures', description: 'Mensuration — Squares, rectangles, triangles & circles.', hours: 5, status: 'pending', linkedNoteId: 'note_mat_2', linkedQuizTopicId: 'math_shapes' },
+  { id: 'por_mat_21', subjectId: 'Mathematics', chapterNo: 'Ch 21 • Mod IV', title: 'Surface Area and Volume of Solid Figures', description: 'Mensuration — Cube, cuboid, cylinder, cone & sphere.', hours: 5, status: 'pending', linkedNoteId: 'note_mat_2', linkedQuizTopicId: 'math_shapes' },
+  { id: 'por_mat_22', subjectId: 'Mathematics', chapterNo: 'Ch 22 • Mod V', title: 'Introduction to Trigonometry', description: 'Trigonometry — Sine, cosine, tangent ratios.', hours: 4, status: 'pending', linkedNoteId: 'note_mat_2', linkedQuizTopicId: 'math_shapes' },
+  { id: 'por_mat_23', subjectId: 'Mathematics', chapterNo: 'Ch 23 • Mod V', title: 'Trigonometric Ratios of Special Angles', description: 'Trigonometry — Values for 0°, 30°, 45°, 60°, 90°.', hours: 4, status: 'pending', linkedNoteId: 'note_mat_2', linkedQuizTopicId: 'math_shapes' },
+  { id: 'por_mat_24', subjectId: 'Mathematics', chapterNo: 'Ch 24 • Mod VI', title: 'Data and Their Representation', description: 'Statistics — Tables, bar graphs, histograms & pie charts.', hours: 4, status: 'pending', linkedNoteId: 'note_mat_1', linkedQuizTopicId: 'math_addition' },
+  { id: 'por_mat_25', subjectId: 'Mathematics', chapterNo: 'Ch 25 • Mod VI', title: 'Measures of Central Tendency', description: 'Statistics — Mean, median, and mode.', hours: 4, status: 'pending', linkedNoteId: 'note_mat_1', linkedQuizTopicId: 'math_addition' },
+  { id: 'por_mat_26', subjectId: 'Mathematics', chapterNo: 'Ch 26 • Mod VI', title: 'Introduction to Probability', description: 'Statistics — Coins, dice, and everyday chance.', hours: 4, status: 'pending', linkedNoteId: 'note_mat_1', linkedQuizTopicId: 'math_addition' },
 
-  // Kannada (NIOS 208)
-  {
-    id: 'por_kan_1',
-    subjectId: 'Kannada',
-    chapterNo: 'Unit 1',
-    title: 'ಕನ್ನಡ ಸ್ವರಗಳು (Vowels ಅ–ಈ)',
-    description: 'Recognizing, pronouncing, and matching foundational Kannada vowels with words.',
-    hours: 6,
-    status: 'pending',
-    linkedNoteId: 'note_kan_1',
-    linkedQuizTopicId: 'kan_swaragalu'
-  },
-  {
-    id: 'por_kan_2',
-    subjectId: 'Kannada',
-    chapterNo: 'Unit 2',
-    title: 'ಕನ್ನಡ ಅಂಕಿಗಳು & ಸರಳ ಪದಗಳು (Numbers & Words)',
-    description: 'Counting ೧–೫ with Kannada numerals and reading simple everyday words.',
-    hours: 6,
-    status: 'pending',
-    linkedNoteId: 'note_kan_2',
-    linkedQuizTopicId: 'kan_ankigalu'
-  }
+  // ==========================================================
+  // KANNADA (NIOS 208) — Official Module Structure
+  // ==========================================================
+  { id: 'por_kan_1', subjectId: 'Kannada', chapterNo: 'Module 1', title: 'ಗದ್ಯ ಭಾಗ (Prose — Stories & Biographies)', description: 'Short stories, essays, and cultural narratives with comprehension.', hours: 6, status: 'pending', linkedNoteId: 'note_kan_1', linkedQuizTopicId: 'kan_swaragalu' },
+  { id: 'por_kan_2', subjectId: 'Kannada', chapterNo: 'Module 2', title: 'ಪದ್ಯ ಭಾಗ (Poetry — Vachanas & Keertanas)', description: 'Classical, medieval vachanas, Purandara Dasa keertanas, and modern poems.', hours: 6, status: 'pending', linkedNoteId: 'note_kan_1', linkedQuizTopicId: 'kan_swaragalu' },
+  { id: 'por_kan_3', subjectId: 'Kannada', chapterNo: 'Module 3', title: 'ಪೂರಕ ವಾಚನ (Supplementary Reader)', description: 'Rapid reading selections to build fluency and vocabulary.', hours: 5, status: 'pending', linkedNoteId: 'note_kan_2', linkedQuizTopicId: 'kan_ankigalu' },
+  { id: 'por_kan_4', subjectId: 'Kannada', chapterNo: 'Module 4', title: 'ವ್ಯಾಕರಣ (Grammar — Sandhi, Samasa, Alankara)', description: 'Core Kannada grammar rules: ಸಂಧಿ, ಸಮಾಸ, ಅಲಂಕಾರ, ಛಂದಸ್ಸು.', hours: 6, status: 'pending', linkedNoteId: 'note_kan_2', linkedQuizTopicId: 'kan_ankigalu' },
+  { id: 'por_kan_5', subjectId: 'Kannada', chapterNo: 'Module 5', title: 'ರಚನೆ (Letter, Essay Writing & Translation)', description: 'Formal/informal letters, short essays, and simple translation.', hours: 5, status: 'pending', linkedNoteId: 'note_kan_2', linkedQuizTopicId: 'kan_ankigalu' }
 ];
 
 export const DEFAULT_SCHEDULE = [];

@@ -12,7 +12,7 @@ import {
   DEFAULT_ANNOUNCEMENTS
 } from '../data/niosData.js';
 
-const STORAGE_KEY = 'sjss_nios_store_v1';
+const STORAGE_KEY = 'sjss_nios_store_v2';
 
 function clone(obj) {
   return JSON.parse(JSON.stringify(obj));
