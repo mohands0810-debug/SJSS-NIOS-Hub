@@ -929,7 +929,7 @@ function launchCustomActivity() {
     taskItems: Array(qtyVal).fill(tokenVal),
     options: optionsArr,
     correctAnswer: correctVal,
-    successMessage: `Fantastic! Exactly ${correctVal} ${tokenVal} items counted!`,
+    successMessage: `Fantastic! Exactly ${escapeHtml(correctVal)} ${tokenVal} items counted!`,
     gameChallenge: {
       title: 'Classroom Challenge',
       instruction: promptVal,
@@ -947,7 +947,7 @@ function launchCustomActivity() {
       {
         duration: 4,
         caption: `Count with your teacher: Total equals ${correctVal}!`,
-        visualHtml: `<div class="surface-card px-8 py-5 rounded-2xl text-3xl font-black">${correctVal} ${tokenVal}</div>`
+        visualHtml: `<div class="surface-card px-8 py-5 rounded-2xl text-3xl font-black">${escapeHtml(correctVal)} ${tokenVal}</div>`
       }
     ]
   };

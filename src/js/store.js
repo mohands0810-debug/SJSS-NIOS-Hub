@@ -73,18 +73,39 @@ class EduStore {
     return JSON.stringify(this.data, null, 2);
   }
 
+  sanitizeList(arr, fallback) {
+    if (!Array.isArray(arr)) return fallback;
+    return arr
+      .filter(item => item && typeof item === 'object' && !Array.isArray(item))
+      .slice(0, 500)
+      .map(item => {
+        const clean = {};
+        for (const [k, v] of Object.entries(item)) {
+          if (k === '__proto__' || k === 'constructor' || k === 'prototype') continue;
+          clean[k] = v;
+        }
+        return clean;
+      });
+  }
+
   importJSON(jsonText) {
+    if (typeof jsonText !== 'string' || jsonText.length > 2_000_000) {
+      throw new Error('Backup file is invalid or too large.');
+    }
     const parsed = JSON.parse(jsonText);
+    if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
+      throw new Error('Invalid backup structure.');
+    }
     const defs = getDefaults();
     this.data = {
-      portions: Array.isArray(parsed.portions) ? parsed.portions : defs.portions,
-      schedule: Array.isArray(parsed.schedule) ? parsed.schedule : defs.schedule,
-      notes: Array.isArray(parsed.notes) ? parsed.notes : defs.notes,
-      videos: Array.isArray(parsed.videos) ? parsed.videos : defs.videos,
-      students: Array.isArray(parsed.students) ? parsed.students : defs.students,
-      exams: Array.isArray(parsed.exams) ? parsed.exams : defs.exams,
-      announcements: Array.isArray(parsed.announcements) ? parsed.announcements : defs.announcements,
-      examHistory: Array.isArray(parsed.examHistory) ? parsed.examHistory : []
+      portions: this.sanitizeList(parsed.portions, defs.portions),
+      schedule: this.sanitizeList(parsed.schedule, defs.schedule),
+      notes: this.sanitizeList(parsed.notes, defs.notes),
+      videos: this.sanitizeList(parsed.videos, defs.videos),
+      students: this.sanitizeList(parsed.students, defs.students),
+      exams: this.sanitizeList(parsed.exams, defs.exams),
+      announcements: this.sanitizeList(parsed.announcements, defs.announcements),
+      examHistory: this.sanitizeList(parsed.examHistory, [])
     };
     this.save();
   }

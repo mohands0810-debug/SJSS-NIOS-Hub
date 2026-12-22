@@ -9,7 +9,10 @@ export default async function handler(req, res) {
   }
 
   const allowedLangs = ['kn', 'hi', 'en'];
-  const lang = allowedLangs.includes(String(tl)) ? String(tl) : 'kn';
+  if (!allowedLangs.includes(String(tl))) {
+    return res.status(400).send('Unsupported language');
+  }
+  const lang = String(tl);
   const cleanText = String(q).slice(0, 200).trim();
   if (!cleanText) {
     return res.status(400).send('Empty query text');
