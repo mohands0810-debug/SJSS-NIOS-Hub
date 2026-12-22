@@ -5,7 +5,7 @@ import { initTranslator, translatePage, getUiLanguage } from './translator.js';
 
 // Application State
 const state = {
-  theme: localStorage.getItem('vidya_marga_theme') || 'light', // 'light' or 'dark'
+  theme: localStorage.getItem('sjss_theme') || 'light', // 'light' or 'dark'
   activeModule: 'home',
   curriculum: 'NIOS',
   disability: 'General',
@@ -186,7 +186,7 @@ function dismissLandingSplash() {
 // ----------------------------------------------------
 function applyTheme(theme) {
   state.theme = theme;
-  localStorage.setItem('vidya_marga_theme', theme);
+  localStorage.setItem('sjss_theme', theme);
 
   if (theme === 'dark') {
     document.body.classList.remove('light-theme');
@@ -423,7 +423,7 @@ function initializeSpeechVoices() {
         `<option value="${opt.id}">${opt.label}</option>`
       ).join('');
 
-      const savedChoice = localStorage.getItem('vidya_marga_selected_voice_id') || 'en_us';
+      const savedChoice = localStorage.getItem('sjss_selected_voice_id') || 'en_us';
       const matched = voiceOptions.find(o => o.id === savedChoice) || voiceOptions[0];
       state.currentVoiceOption = matched;
       elements.selVoice.value = matched.id;
@@ -431,7 +431,7 @@ function initializeSpeechVoices() {
       elements.selVoice.onchange = (e) => {
         const opt = state.voiceOptions.find(o => o.id === e.target.value) || state.voiceOptions[0];
         state.currentVoiceOption = opt;
-        localStorage.setItem('vidya_marga_selected_voice_id', opt.id);
+        localStorage.setItem('sjss_selected_voice_id', opt.id);
 
         if (opt.id === 'kannada') {
           translatePage('kn');
@@ -539,7 +539,7 @@ function speakViaUtterance(text, voice, lang, rate, onComplete) {
   }, 35);
 }
 
-const TTS_CACHE_KEY = 'vidya_marga_tts_cache_v1';
+const TTS_CACHE_KEY = 'sjss_tts_cache_v1';
 const translationCache = new Map();
 try {
   const saved = JSON.parse(localStorage.getItem(TTS_CACHE_KEY) || '{}');
@@ -795,7 +795,7 @@ function setupEventListeners() {
     const mode = state.currentVoiceOption ? state.currentVoiceOption.id : 'en_us';
     if (state.activeModule !== 'quizzes') {
       const summariesEn = {
-        home: 'Welcome to Vidya Marga, the pathway to knowledge. NIOS Digital Learning Hub for Sri Jnanakshi Shubhodaya School.',
+        home: 'Welcome to Sri Jnanakshi Shubhodaya School, NIOS Digital Learning Hub.',
         portions: 'Academic Portions and Syllabus. Track chapters across English, Carnatic Music, Data Entry, Vocational Training, Mathematics, and Kannada.',
         schedule: 'Weekly Class Schedules and Timetable for Sri Jnanakshi Shubhodaya School.',
         notes: 'Topic-wise Study Notes. Click Read Aloud on any note card to hear the full lesson.',

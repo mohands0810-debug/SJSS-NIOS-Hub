@@ -1,4 +1,4 @@
-# Vidya Marga (ವಿದ್ಯಾ ಮಾರ್ಗ) — System Specification & Architectural Design
+# Sri Jnanakshi Shubhodaya School — System Specification & Architectural Design
 
 ## 1. Domain Overview
 In inclusive classrooms worldwide, students with diverse cognitive and developmental profiles (such as ADHD, Autism Spectrum Disorder, Dyslexia, and Mild Intellectual Disabilities) learn alongside neurotypical peers. 
@@ -8,7 +8,7 @@ Standard electronic learning software frequently relies on 1:1 hardware deployme
 * **Cognitive fragmentation:** Individual screens often isolate special-needs learners and increase off-task distraction.
 * **Loss of peer dynamics:** Learning in early childhood is inherently social; shared activities produce superior communicative and behavioral outcomes.
 
-**Vidya Marga solves this through a Teacher-Led, NIOS-Aligned Inclusive Digital Learning Hub for Sri Jnanakshi Shubhodaya School.**
+**Sri Jnanakshi Shubhodaya School's NIOS Hub solves this through a simple, student-friendly, Teacher-Led Inclusive Digital Learning Platform.**
 
 ---
 
@@ -45,7 +45,7 @@ Standard electronic learning software frequently relies on 1:1 hardware deployme
                             │
                             ▼
 ┌────────────────────────────────────────────────────────┐
-│             Vidya Marga Core State Engine              │
+│       SJSS NIOS Learning Hub Core State Engine         │
 │        (Curriculum Data Model & Adaptation Logic)       │
 └───────┬───────────────────┼────────────────────┬───────┘
         │                   │                    │

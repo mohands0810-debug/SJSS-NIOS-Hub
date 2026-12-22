@@ -1,5 +1,5 @@
 /**
- * Vidya Marga — NIOS Curriculum & Adaptation Knowledge Base
+ * Sri Jnanakshi Shubhodaya School — NIOS Curriculum & Adaptation Knowledge Base
  */
 
 export const CURRICULA = [
@@ -8,34 +8,58 @@ export const CURRICULA = [
 
 export const DISABILITY_PROFILES = [
   {
-    id: 'ADHD',
-    name: 'Attention Deficit (ADHD)',
-    icon: 'fa-bolt',
-    strategy: 'Divide concepts into 2–3 minute micro-tasks. Use high visual contrast, immediate interactive confirmation, and eliminate background clutter to sustain student focus.'
+    id: 'General',
+    name: 'Inclusive Classroom (All Learners)',
+    icon: 'fa-users',
+    strategy: 'Combine clear visual projection, teacher-led verbal questioning, Read Aloud support, and whole-class participation exercises.'
   },
   {
     id: 'ASD',
-    name: 'Autism Spectrum (ASD)',
+    name: 'Autism Spectrum Disorder (ASD)',
     icon: 'fa-puzzle-piece',
-    strategy: 'Maintain structured, predictable steps. Use clear visual references without sudden acoustic transitions or distracting animations.'
+    strategy: 'Use visual notes, picture cards, predictable routines, simple instructions, and calm step-by-step interactive activities.'
+  },
+  {
+    id: 'DownSyndrome',
+    name: 'Down Syndrome',
+    icon: 'fa-heart',
+    strategy: 'Use large pictures, gentle repetition, hands-on activities, simple sentences, and patient step-by-step teaching.'
+  },
+  {
+    id: 'ADHD',
+    name: 'ADHD (Attention-Deficit / Hyperactivity)',
+    icon: 'fa-bolt',
+    strategy: 'Break lessons into short notes and bite-sized micro-tasks with clear visual highlights, movement breaks, and interactive quizzes.'
   },
   {
     id: 'Dyslexia',
-    name: 'Dyslexia & Reading Difficulties',
+    name: 'Dyslexia',
     icon: 'fa-book-open-reader',
-    strategy: 'Provide increased character and line spacing, synchronous audio narration, and distinct visual token separation.'
+    strategy: 'Use audio-supported reading notes, phonics, larger readable fonts with wider spacing, pictures, and multisensory learning.'
   },
   {
     id: 'ID',
-    name: 'Intellectual Disability (Mild / Moderate)',
+    name: 'Intellectual Disability (ID)',
     icon: 'fa-shapes',
-    strategy: 'Teach using concrete real-world objects (fruits, coins, blocks). Use single-step instructions and repeated positive reinforcement.'
+    strategy: 'Use very simple language, repetition, practical real-life examples, picture-based notes, and single-step guidance.'
   },
   {
-    id: 'General',
-    name: 'Inclusive Classroom (Whole Cohort)',
-    icon: 'fa-users',
-    strategy: 'Combine visual projection, teacher-led verbal questioning, and whole-class participation exercises.'
+    id: 'CP',
+    name: 'Cerebral Palsy (CP)',
+    icon: 'fa-universal-access',
+    strategy: 'Provide accessible digital notes, audio lessons, keyboard-friendly navigation, assistive communication cues, and adapted activities.'
+  },
+  {
+    id: 'Speech',
+    name: 'Speech & Language Disorders',
+    icon: 'fa-comments',
+    strategy: 'Use picture communication, visual vocabulary, audio narration support, gestures, and short clear sentences.'
+  },
+  {
+    id: 'Dyscalculia',
+    name: 'Dyscalculia',
+    icon: 'fa-calculator',
+    strategy: 'Use visual mathematics notes, number illustrations, concrete counting objects, clear grouping, and practical exercises.'
   }
 ];
 

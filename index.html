@@ -4,15 +4,15 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
-  <title>Vidya Marga — The Pathway to Knowledge • NIOS Learning Hub</title>
+  <title>Sri Jnanakshi Shubhodaya School — NIOS Learning Hub</title>
 
-  <!-- Favicon using Official Logo -->
-  <link rel="icon" type="image/jpeg" href="src/assets/logo.jpg">
+  <!-- Favicon using School Emblem -->
+  <link rel="icon" type="image/svg+xml" href="src/assets/school-icon.svg">
 
   <!-- PWA & Mobile Web App Meta -->
   <link rel="manifest" href="manifest.json">
   <meta name="theme-color" content="#18181b">
-  <link rel="apple-touch-icon" href="src/assets/logo.jpg">
+  <link rel="apple-touch-icon" href="src/assets/school-icon.svg">
 
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -29,11 +29,12 @@
     class="landing-splash-overlay fixed inset-0 z-[100] flex flex-col items-center justify-center transition-all duration-700 ease-out select-none">
     <div
       class="landing-splash-content flex flex-col items-center gap-4 text-center px-4 transform transition-all duration-700 ease-out">
-      <img src="src/assets/logo.jpg" alt="Vidya Marga Logo"
-        class="h-24 w-24 sm:h-28 sm:w-28 rounded-2xl shadow-xl border border-zinc-200 dark:border-zinc-700 object-contain bg-[#faf9f5] p-1 animate-landing-pulse">
+      <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-900 shadow-xl flex items-center justify-center text-3xl sm:text-4xl animate-landing-pulse">
+        <i class="fa-solid fa-graduation-cap"></i>
+      </div>
       <div class="space-y-1">
-        <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight">Vidya Marga <span class="text-lg sm:text-xl font-bold opacity-80">• ವಿದ್ಯಾ ಮಾರ್ಗ</span></h1>
-        <p class="text-xs sm:text-sm text-secondary font-medium tracking-wide">The Pathway to Knowledge • Sri Jnanakshi Shubhodaya School</p>
+        <h1 class="text-xl sm:text-3xl font-extrabold tracking-tight">Sri Jnanakshi Shubhodaya School</h1>
+        <p class="text-xs sm:text-sm text-secondary font-medium tracking-wide">NIOS Inclusive Digital Learning Hub</p>
       </div>
       <div class="w-36 h-1 rounded-full bg-zinc-200 dark:bg-zinc-800 overflow-hidden mt-2">
         <div class="landing-progress-bar h-full bg-zinc-900 dark:bg-zinc-100 rounded-full"></div>
@@ -45,13 +46,14 @@
   <header id="topNavbar" class="surface-card sticky top-0 z-50 transition-colors landing-reveal-1">
     <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-2">
 
-      <!-- Brand & Project Meta -->
-      <button onclick="switchModule('home')" class="flex items-center space-x-2 sm:space-x-3 min-w-0 text-left cursor-pointer">
-        <img src="src/assets/logo.jpg" alt="Vidya Marga Logo"
-          class="h-8 sm:h-10 w-auto rounded-lg object-contain bg-[#faf9f5] border border-zinc-200 dark:border-zinc-700 p-0.5 flex-shrink-0">
+      <!-- School Brand -->
+      <button onclick="switchModule('home')" class="flex items-center space-x-2.5 min-w-0 text-left cursor-pointer">
+        <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-900 flex items-center justify-center text-sm sm:text-base flex-shrink-0 shadow-sm">
+          <i class="fa-solid fa-graduation-cap"></i>
+        </div>
         <div class="min-w-0">
-          <h1 class="text-base sm:text-lg font-bold tracking-tight truncate">Vidya Marga</h1>
-          <p class="text-[10px] sm:text-[11px] text-secondary truncate hidden sm:block">The Pathway to Knowledge • NIOS Hub</p>
+          <h1 class="text-xs sm:text-base font-bold tracking-tight truncate">Sri Jnanakshi Shubhodaya School</h1>
+          <p class="text-[10px] sm:text-[11px] text-secondary truncate hidden sm:block">NIOS Student Learning Hub</p>
         </div>
       </button>
 
@@ -243,7 +245,7 @@
         class="surface-card rounded-2xl p-4 sm:p-6 md:p-8 flex-1 flex flex-col shadow-sm transition-colors">
 
         <div class="print-worksheet-header mb-6 pb-4 border-b-2 border-black">
-          <h2 class="text-xl font-black">Vidya Marga — Sri Jnanakshi Shubhodaya School Worksheet</h2>
+          <h2 class="text-xl font-black">Sri Jnanakshi Shubhodaya School — Learning Worksheet</h2>
           <div class="flex justify-between text-xs mt-3 font-semibold">
             <span>Student Name: _________________________________</span>
             <span>Date: ________________</span>
@@ -463,7 +465,7 @@
   <!-- Clean Minimalist Footer -->
   <footer
     class="surface-card border-t border-zinc-200 dark:border-zinc-800 py-3.5 px-4 sm:px-6 text-center text-xs text-secondary flex justify-center items-center max-w-7xl mx-auto w-full transition-colors">
-    <span>Vidya Marga (ವಿದ್ಯಾ ಮಾರ್ಗ) — The Pathway to Knowledge</span>
+    <span>Sri Jnanakshi Shubhodaya School — NIOS Inclusive Learning Hub</span>
   </footer>
 
   <!-- Dedicated In-Page Print Sheet (Popup-Free Printing for Notes & Exam Papers) -->

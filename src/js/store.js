@@ -1,5 +1,5 @@
 /**
- * Vidya Marga Persistent Data Store (localStorage-backed)
+ * Sri Jnanakshi Shubhodaya School Persistent Data Store (localStorage-backed)
  * Supports all 8 school platform modules with export/import/reset.
  */
 import {
@@ -12,7 +12,7 @@ import {
   DEFAULT_ANNOUNCEMENTS
 } from '../data/niosData.js';
 
-const STORAGE_KEY = 'vidya_marga_nios_v1';
+const STORAGE_KEY = 'sjss_nios_store_v1';
 
 function clone(obj) {
   return JSON.parse(JSON.stringify(obj));

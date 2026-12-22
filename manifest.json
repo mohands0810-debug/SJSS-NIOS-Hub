@@ -1,7 +1,7 @@
 {
-  "name": "Vidya Marga — The Pathway to Knowledge",
-  "short_name": "Vidya Marga",
-  "description": "NIOS Inclusive Digital Learning Hub for Sri Jnanakshi Shubhodaya School",
+  "name": "Sri Jnanakshi Shubhodaya School — NIOS Learning Hub",
+  "short_name": "SJSS Learning",
+  "description": "Student-friendly NIOS Inclusive Digital Learning Hub for Sri Jnanakshi Shubhodaya School",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
@@ -10,15 +10,9 @@
   "theme_color": "#18181b",
   "icons": [
     {
-      "src": "src/assets/logo.jpg",
-      "sizes": "192x192",
-      "type": "image/jpeg",
-      "purpose": "any maskable"
-    },
-    {
-      "src": "src/assets/logo.jpg",
-      "sizes": "512x512",
-      "type": "image/jpeg",
+      "src": "src/assets/school-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
       "purpose": "any maskable"
     }
   ]

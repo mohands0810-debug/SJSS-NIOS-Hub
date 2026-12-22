@@ -1,4 +1,4 @@
-const CACHE_NAME = 'vidya-marga-v8';
+const CACHE_NAME = 'sjss-nios-v1';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
@@ -11,7 +11,7 @@ const ASSETS_TO_CACHE = [
   './src/js/soundEngine.js',
   './src/data/curriculumData.js',
   './src/data/niosData.js',
-  './src/assets/logo.jpg'
+  './src/assets/school-icon.svg'
 ];
 
 self.addEventListener('install', (e) => {

@@ -1,5 +1,5 @@
 /**
- * Vidya Marga — Whole-Page Multilingual Translator
+ * Sri Jnanakshi Shubhodaya School — Whole-Page Multilingual Translator
  * Instant built-in UI dictionary (Kannada & Hindi) + live cached translation
  * for Kannada (kn), Hindi (hi), Tamil (ta), Telugu (te), and Malayalam (ml).
  * Preserves original English text via WeakMap for lossless switching back.
@@ -14,8 +14,8 @@ export const UI_LANGUAGES = [
   { code: 'ml', label: 'മലയാളം', fullName: 'മലയാളം (Malayalam)' }
 ];
 
-const CACHE_KEY = 'vidya_marga_ui_tr_v1';
-const LANG_KEY = 'vidya_marga_ui_lang';
+const CACHE_KEY = 'sjss_ui_tr_v1';
+const LANG_KEY = 'sjss_ui_lang';
 
 const UI_DICT = {
   kn: {
@@ -55,8 +55,8 @@ const UI_DICT = {
     'Game': 'ಆಟ',
     'Concept': 'ಪರಿಕಲ್ಪನೆ',
     'Clip': 'ಕ್ಲಿಪ್',
-    'The Pathway to Knowledge • NIOS Hub': 'ಜ್ಞಾನದ ಹಾದಿ • ಎನ್‌ಐಒಎಸ್ ಕೇಂದ್ರ',
-    'Vidya Marga': 'ವಿದ್ಯಾ ಮಾರ್ಗ',
+    'The Pathway to Knowledge • NIOS Hub': 'ಎನ್‌ಐಒಎಸ್ ವಿದ್ಯಾರ್ಥಿ ಕಲಿಕಾ ಕೇಂದ್ರ',
+    'Sri Jnanakshi Shubhodaya School': 'ಶ್ರೀ ಜ್ಞಾನಾಕ್ಷಿ ಶುಭೋದಯ ಶಾಲೆ',
     'NIOS (Open Schooling)': 'ಎನ್‌ಐಒಎಸ್ (ಮುಕ್ತ ಶಿಕ್ಷಣ)',
     'English (NIOS 202)': 'ಇಂಗ್ಲಿಷ್ (NIOS 202)',
     'Mathematics (NIOS 211)': 'ಗಣಿತ (NIOS 211)',
@@ -141,8 +141,8 @@ const UI_DICT = {
     'Game': 'खेल',
     'Concept': 'अवधारणा',
     'Clip': 'क्लिप',
-    'The Pathway to Knowledge • NIOS Hub': 'ज्ञान का मार्ग • एनआईओएस हब',
-    'Vidya Marga': 'विद्या मार्ग',
+    'The Pathway to Knowledge • NIOS Hub': 'एनआईओएस छात्र लर्निंग हब',
+    'Sri Jnanakshi Shubhodaya School': 'श्री ज्ञानाक्षी शुभोदय स्कूल',
     'NIOS (Open Schooling)': 'एनआईओएस (मुक्त विद्यालय)',
     'English (NIOS 202)': 'अंग्रेज़ी (NIOS 202)',
     'Mathematics (NIOS 211)': 'गणित (NIOS 211)',

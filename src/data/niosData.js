@@ -1,14 +1,89 @@
 /**
- * Vidya Marga (ವಿದ್ಯಾ ಮಾರ್ಗ) — NIOS Digital Learning Hub Data
+ * Sri Jnanakshi Shubhodaya School — NIOS Digital Learning Hub Data
  * Aligned with NIOS (National Institute of Open Schooling) Framework
- * Prepared for Sri Jnanakshi Shubhodaya School
  */
 
 export const SCHOOL_INFO = {
   name: 'Sri Jnanakshi Shubhodaya School',
+  shortName: 'SJSS',
   framework: 'NIOS Open Schooling & Inclusive Learning Framework',
   academicYear: '2026–27'
 };
+
+export const LEARNING_PROFILES = [
+  {
+    id: 'General',
+    name: 'All Learners (Standard)',
+    icon: 'fa-users',
+    noteStyle: 'Balanced clear study notes',
+    approach: 'Clear readable notes paired with audio narration and practice questions.',
+    challenges: 'Diverse classroom learning pace and styles.'
+  },
+  {
+    id: 'ASD',
+    name: 'Autism Spectrum (ASD)',
+    icon: 'fa-puzzle-piece',
+    noteStyle: 'Visual notes & picture-based lessons',
+    approach: 'Visual notes, picture cards, predictable routines, simple instructions, and calm interactive steps.',
+    challenges: 'Social communication, routine changes, and sensory sensitivity.'
+  },
+  {
+    id: 'DownSyndrome',
+    name: 'Down Syndrome',
+    icon: 'fa-heart',
+    noteStyle: 'Simple notes with illustrations',
+    approach: 'Large clear pictures, repetition, hands-on activities, simple sentences, and step-by-step teaching.',
+    challenges: 'Developmental pacing and speech/language processing.'
+  },
+  {
+    id: 'ADHD',
+    name: 'ADHD',
+    icon: 'fa-bolt',
+    noteStyle: 'Short notes with activities & quizzes',
+    approach: 'Short bite-sized bullets, clear visual highlights, quick movement breaks, and interactive quizzes.',
+    challenges: 'Sustaining attention, impulsivity, and organizing tasks.'
+  },
+  {
+    id: 'Dyslexia',
+    name: 'Dyslexia',
+    icon: 'fa-book-open-reader',
+    noteStyle: 'Audio-supported reading notes',
+    approach: 'Audio narration first, phonics cues, larger readable spacing, and multisensory visual aids.',
+    challenges: 'Reading, spelling, and decoding words (unrelated to intelligence).'
+  },
+  {
+    id: 'ID',
+    name: 'Intellectual Disability (ID)',
+    icon: 'fa-shapes',
+    noteStyle: 'Easy-language notes with repetition',
+    approach: 'Very simple language, repetition, practical examples, picture-based notes, and real-life activities.',
+    challenges: 'Reasoning, memory recall, and everyday adaptive skills.'
+  },
+  {
+    id: 'CP',
+    name: 'Cerebral Palsy (CP)',
+    icon: 'fa-universal-access',
+    noteStyle: 'Accessible digital & audio notes',
+    approach: 'Accessible digital notes, audio lessons, large touch targets, and assistive communication support.',
+    challenges: 'Movement, posture, coordination, or speech access.'
+  },
+  {
+    id: 'Speech',
+    name: 'Speech & Language Disorders',
+    icon: 'fa-comments',
+    noteStyle: 'Picture-based communication material',
+    approach: 'Picture communication, visual vocabulary, audio support, gestures, and short sentences.',
+    challenges: 'Understanding language or expressing thoughts clearly.'
+  },
+  {
+    id: 'Dyscalculia',
+    name: 'Dyscalculia',
+    icon: 'fa-calculator',
+    noteStyle: 'Visual mathematics notes',
+    approach: 'Number illustrations, concrete counting objects, clear grouping, and practical exercises.',
+    challenges: 'Understanding numbers, calculations, and number relationships.'
+  }
+];
 
 export const NIOS_SUBJECTS = [
   {

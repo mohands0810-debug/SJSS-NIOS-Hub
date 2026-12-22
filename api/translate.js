@@ -22,7 +22,7 @@ export default async function handler(req, res) {
   try {
     const mmUrl = `https://api.mymemory.translated.net/get?q=${encodeURIComponent(cleanText)}&langpair=en|${targetLang}`;
     const mmRes = await fetch(mmUrl, {
-      headers: { 'User-Agent': 'VidyaMarga-Education-Platform/1.0' }
+      headers: { 'User-Agent': 'SJSS-NIOS-Learning-Hub/1.0' }
     });
     if (mmRes.ok) {
       const mmData = await mmRes.json();

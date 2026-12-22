@@ -1,8 +1,7 @@
 /**
- * Vidya Marga (ವಿದ್ಯಾ ಮಾರ್ಗ) — 8-Module NIOS Digital Learning Platform Renderer
- * Sri Jnanakshi Shubhodaya School
+ * Sri Jnanakshi Shubhodaya School — NIOS Digital Learning Hub Renderer
  */
-import { SCHOOL_INFO, NIOS_SUBJECTS, DAYS_OF_WEEK } from '../data/niosData.js';
+import { SCHOOL_INFO, NIOS_SUBJECTS, DAYS_OF_WEEK, LEARNING_PROFILES } from '../data/niosData.js';
 import { store } from './store.js';
 
 // Module-local UI state
@@ -14,6 +13,7 @@ const uiState = {
   noteSubject: 'ALL',
   noteSearch: '',
   noteBookmarksOnly: false,
+  learningProfile: localStorage.getItem('sjss_learning_profile') || 'General',
   videoSubject: 'ALL',
   studentSearch: '',
   studentView: 'cards', // 'cards' or 'table'
@@ -172,85 +172,45 @@ function renderHome() {
   const pct = portions.length ? Math.round((completedPortions / portions.length) * 100) : 0;
   const today = getTodayName();
   const todaysClasses = schedule.filter(c => c.day === today);
+  const activeProfile = LEARNING_PROFILES.find(p => p.id === uiState.learningProfile) || LEARNING_PROFILES[0];
 
-  const featureCards = [
-    { key: 'portions', num: '01', title: 'Academic Portions', icon: 'fa-list-check', desc: `${completedPortions}/${portions.length} chapters completed (${pct}%)` },
-    { key: 'schedule', num: '02', title: 'Class Schedules', icon: 'fa-calendar-days', desc: `${todaysClasses.length} classes scheduled for ${today}` },
-    { key: 'notes', num: '03', title: 'Topic-wise Notes', icon: 'fa-book-open', desc: `${notes.length} structured study guides with Read Aloud` },
-    { key: 'videos', num: '04', title: 'Educational Videos', icon: 'fa-circle-play', desc: `${videos.length} visual lessons & narrated clips` },
-    { key: 'quizzes', num: '05', title: 'Interactive Quizzes', icon: 'fa-shapes', desc: 'Multi-question tasks, team game & audio clips' },
-    { key: 'students', num: '06', title: 'Student Details', icon: 'fa-user-graduate', desc: `${students.length} learner profiles & academic records` },
-    { key: 'exams', num: '07', title: 'Examination Prep', icon: 'fa-file-pen', desc: `${exams.length} NIOS practice papers & mock tests` },
-    { key: 'teacher', num: '08', title: 'Teacher Dashboard', icon: 'fa-chalkboard-user', desc: 'Manage portions, notes, timetables & records' }
+  const studentCards = [
+    { key: 'portions', title: 'Syllabus', icon: 'fa-list-check', desc: `${portions.length} chapters to learn` },
+    { key: 'schedule', title: 'Timetable', icon: 'fa-calendar-days', desc: todaysClasses.length ? `${todaysClasses.length} classes today` : 'Weekly class timings' },
+    { key: 'notes', title: 'Study Notes', icon: 'fa-book-open', desc: `${notes.length} easy notes with audio` },
+    { key: 'videos', title: 'Videos', icon: 'fa-circle-play', desc: `${videos.length} visual lessons` },
+    { key: 'quizzes', title: 'Quizzes', icon: 'fa-shapes', desc: 'Fun practice & team games' },
+    { key: 'exams', title: 'Mock Tests', icon: 'fa-file-pen', desc: `${exams.length} practice papers` }
   ];
 
   el.innerHTML = `
-    <!-- Welcome Hero Banner -->
-    <div class="surface-card rounded-2xl p-5 sm:p-7 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-5">
-      <div class="space-y-2 max-w-2xl">
-        <div class="inline-flex items-center gap-2 surface-secondary px-3 py-1 rounded-full text-[11px] font-semibold text-secondary">
-          <i class="fa-solid fa-graduation-cap text-[10px]"></i>
-          <span>${esc(SCHOOL_INFO.name)} • Academic Year ${esc(SCHOOL_INFO.academicYear)}</span>
+    <!-- Clean, Friendly School Welcome -->
+    <div class="surface-card rounded-2xl p-5 sm:p-7 shadow-sm flex flex-col gap-4">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div class="space-y-1.5 max-w-2xl">
+          <p class="text-[11px] font-bold uppercase tracking-wider text-secondary">${esc(SCHOOL_INFO.framework)}</p>
+          <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight">${esc(SCHOOL_INFO.name)}</h2>
+          <p class="text-xs sm:text-sm text-secondary leading-relaxed">
+            Tap any big card below to read notes, watch lessons, practice quizzes, or prepare for exams. Use <strong>Read Aloud</strong> anytime to listen.
+          </p>
         </div>
-        <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight">NIOS Inclusive Digital Learning Hub</h2>
-        <p class="text-xs sm:text-sm text-secondary leading-relaxed">
-          Organised study portions, weekly schedules, topic-wise notes, narrated videos, interactive quizzes, student records, exam preparation, and teacher management — designed for accessible learning in English, Kannada & Hindi.
-        </p>
-        <div class="flex flex-wrap gap-2 pt-1">
-          <button onclick="switchModule('portions')" class="btn-primary px-4 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5 transition cursor-pointer">
-            <i class="fa-solid fa-list-check text-[11px]"></i><span>Explore Syllabus</span>
+        <div class="flex flex-wrap gap-2">
+          <button onclick="switchModule('notes')" class="btn-primary px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-2 cursor-pointer">
+            <i class="fa-solid fa-book-open"></i><span>Open Notes</span>
           </button>
-          <button onclick="switchModule('quizzes')" class="btn-secondary px-4 py-2 rounded-xl text-xs font-semibold flex items-center gap-1.5 transition cursor-pointer">
-            <i class="fa-solid fa-play text-[10px]"></i><span>Start Interactive Quiz</span>
-          </button>
-          <button onclick="switchModule('teacher')" class="btn-secondary px-4 py-2 rounded-xl text-xs font-semibold flex items-center gap-1.5 transition cursor-pointer">
-            <i class="fa-solid fa-chalkboard-user text-[11px]"></i><span>Teacher Dashboard</span>
+          <button onclick="switchModule('quizzes')" class="btn-secondary px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold flex items-center gap-2 cursor-pointer">
+            <i class="fa-solid fa-play text-[10px]"></i><span>Play Quiz</span>
           </button>
         </div>
       </div>
 
-      <!-- Progress Ring / KPI Box -->
-      <div class="surface-secondary rounded-2xl p-4 sm:p-5 grid grid-cols-2 gap-3 min-w-[240px]">
-        <div>
-          <div class="text-[10px] font-bold uppercase tracking-wider text-secondary">Syllabus Done</div>
-          <div class="text-2xl font-extrabold mt-0.5">${pct}%</div>
-          <div class="w-full h-1.5 bg-zinc-300 dark:bg-zinc-700 rounded-full mt-1.5 overflow-hidden">
-            <div class="h-full bg-zinc-900 dark:bg-zinc-100 rounded-full" style="width:${pct}%"></div>
-          </div>
-        </div>
-        <div>
-          <div class="text-[10px] font-bold uppercase tracking-wider text-secondary">Students</div>
-          <div class="text-2xl font-extrabold mt-0.5">${students.length}</div>
-          <div class="text-[10px] text-secondary mt-1">Active profiles</div>
-        </div>
-        <div>
-          <div class="text-[10px] font-bold uppercase tracking-wider text-secondary">Study Notes</div>
-          <div class="text-2xl font-extrabold mt-0.5">${notes.length}</div>
-          <div class="text-[10px] text-secondary mt-1">6 NIOS subjects</div>
-        </div>
-        <div>
-          <div class="text-[10px] font-bold uppercase tracking-wider text-secondary">Mock Tests</div>
-          <div class="text-2xl font-extrabold mt-0.5">${exams.length}</div>
-          <div class="text-[10px] text-secondary mt-1">Ready to practice</div>
-        </div>
-      </div>
-    </div>
-
-    <!-- 8 Core Modules Grid -->
-    <div>
-      <div class="flex items-center justify-between mb-3">
-        <h3 class="text-sm font-bold uppercase tracking-wider text-secondary">Platform Modules</h3>
-        <span class="text-[11px] text-secondary">All 8 modules active & offline-ready</span>
-      </div>
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-        ${featureCards.map(c => `
+      <!-- Simple 6 Big Student Cards -->
+      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 pt-2">
+        ${studentCards.map(c => `
           <button onclick="switchModule('${c.key}')"
-            class="surface-card rounded-xl p-4 text-left hover:border-zinc-400 dark:hover:border-zinc-600 transition transform hover:-translate-y-0.5 cursor-pointer flex flex-col gap-2 shadow-sm">
-            <div class="flex items-center justify-between">
-              <div class="w-9 h-9 surface-secondary rounded-lg flex items-center justify-center text-sm">
-                <i class="fa-solid ${c.icon}"></i>
-              </div>
-              <span class="text-[10px] font-mono font-bold text-secondary">${c.num}</span>
+            class="surface-secondary rounded-2xl p-4 text-center hover:border-zinc-400 dark:hover:border-zinc-500 transition transform hover:-translate-y-0.5 cursor-pointer flex flex-col items-center justify-center gap-2 min-h-[116px]">
+            <div class="w-11 h-11 surface-card rounded-xl flex items-center justify-center text-lg shadow-sm">
+              <i class="fa-solid ${c.icon}"></i>
             </div>
             <div>
               <div class="font-bold text-sm tracking-tight">${c.title}</div>
@@ -261,7 +221,47 @@ function renderHome() {
       </div>
     </div>
 
-    <!-- Bottom Row: NIOS Subjects + Today's Classes + Announcements -->
+    <!-- Learning Support Mode (All 8 Conditions from Inclusive Guidance) -->
+    <div class="surface-card rounded-2xl p-4 sm:p-6 shadow-sm flex flex-col gap-3">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <div>
+          <h3 class="font-bold text-sm sm:text-base"><i class="fa-solid fa-universal-access mr-1.5 opacity-75"></i>Choose Learning Support Style</h3>
+          <p class="text-[11px] text-secondary">Adapts how Study Notes are displayed. Every child is unique — pick what feels easiest to read.</p>
+        </div>
+        <select onchange="setLearningProfile(this.value)" class="app-input rounded-lg px-3 py-2 text-xs font-semibold sm:min-w-[230px]">
+          ${LEARNING_PROFILES.map(p => `<option value="${p.id}" ${p.id === activeProfile.id ? 'selected' : ''}>${esc(p.name)}</option>`).join('')}
+        </select>
+      </div>
+      <div class="surface-secondary rounded-xl p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
+        <div class="space-y-0.5">
+          <div class="font-bold"><i class="fa-solid ${activeProfile.icon} mr-1.5 opacity-75"></i>${esc(activeProfile.name)} — ${esc(activeProfile.noteStyle)}</div>
+          <p class="text-secondary">${esc(activeProfile.approach)}</p>
+        </div>
+        <button onclick="switchModule('notes')" class="btn-secondary px-3.5 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap cursor-pointer">
+          View Adapted Notes →
+        </button>
+      </div>
+    </div>
+
+    <!-- For Teachers & School Records (Cleanly Separated) -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+      <button onclick="switchModule('students')" class="surface-card rounded-xl p-4 text-left flex items-center gap-3 hover:border-zinc-400 transition cursor-pointer">
+        <div class="w-10 h-10 surface-secondary rounded-lg flex items-center justify-center text-sm flex-shrink-0"><i class="fa-solid fa-user-graduate"></i></div>
+        <div class="min-w-0">
+          <div class="font-bold text-sm">Student Details</div>
+          <div class="text-[11px] text-secondary">${students.length ? `${students.length} records saved` : 'No records yet — teachers can add profiles'}</div>
+        </div>
+      </button>
+      <button onclick="switchModule('teacher')" class="surface-card rounded-xl p-4 text-left flex items-center gap-3 hover:border-zinc-400 transition cursor-pointer">
+        <div class="w-10 h-10 surface-secondary rounded-lg flex items-center justify-center text-sm flex-shrink-0"><i class="fa-solid fa-chalkboard-user"></i></div>
+        <div class="min-w-0">
+          <div class="font-bold text-sm">Teacher Dashboard</div>
+          <div class="text-[11px] text-secondary">Add syllabus, timetables, notes, videos & notices</div>
+        </div>
+      </button>
+    </div>
+
+    <!-- NIOS Subjects + Notices -->
     <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
       <!-- NIOS Subjects -->
       <div class="surface-card rounded-2xl p-4 sm:p-5 lg:col-span-2">
@@ -521,23 +521,42 @@ function renderNotes() {
     return matchSub && matchBm && matchQ;
   });
 
+  const activeProfile = LEARNING_PROFILES.find(p => p.id === uiState.learningProfile) || LEARNING_PROFILES[0];
+  const isLargeText = ['Dyslexia', 'DownSyndrome', 'ID', 'CP'].includes(activeProfile.id);
+  const isStepByStep = ['ASD', 'DownSyndrome', 'ID'].includes(activeProfile.id);
+  const isAudioFirst = ['Dyslexia', 'CP', 'Speech'].includes(activeProfile.id);
+  const textSizeCls = isLargeText ? 'text-sm leading-loose tracking-wide' : 'text-xs leading-relaxed';
+
   el.innerHTML = `
     <div class="surface-card rounded-2xl p-4 sm:p-6 flex flex-col gap-4 shadow-sm">
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-zinc-200 dark:border-zinc-800 pb-4">
         <div>
           <h2 class="text-xl sm:text-2xl font-extrabold tracking-tight">Topic-wise Study Notes</h2>
-          <p class="text-xs text-secondary mt-0.5">Clean, Dyslexia-friendly notes with Read Aloud and bookmarking.</p>
+          <p class="text-xs text-secondary mt-0.5">Simple notes adapted for each learner's comfort, with Read Aloud and printing.</p>
         </div>
         <div class="flex flex-wrap gap-2 no-print">
-          <input type="text" value="${esc(uiState.noteSearch)}" oninput="setNoteFilter('search', this.value)" placeholder="Search notes..." class="app-input rounded-lg px-3 py-1.5 text-xs w-40 sm:w-48">
+          <input type="text" value="${esc(uiState.noteSearch)}" oninput="setNoteFilter('search', this.value)" placeholder="Search notes..." class="app-input rounded-lg px-3 py-1.5 text-xs w-40 sm:w-44">
           <select onchange="setNoteFilter('subject', this.value)" class="app-input rounded-lg px-3 py-1.5 text-xs font-semibold">
             ${subjectOptionsHtml(true, uiState.noteSubject)}
+          </select>
+          <select onchange="setLearningProfile(this.value)" class="app-input rounded-lg px-3 py-1.5 text-xs font-semibold" title="Adapt notes for learning style">
+            ${LEARNING_PROFILES.map(p => `<option value="${p.id}" ${p.id === activeProfile.id ? 'selected' : ''}>${esc(p.name)}</option>`).join('')}
           </select>
           <button onclick="setNoteFilter('bookmark')" class="${uiState.noteBookmarksOnly ? 'btn-primary' : 'btn-secondary'} px-3 py-1.5 rounded-lg text-xs font-semibold cursor-pointer">
             <i class="fa-solid fa-bookmark mr-1"></i>Saved
           </button>
         </div>
       </div>
+
+      ${activeProfile.id !== 'General' ? `
+        <div class="surface-secondary rounded-xl p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
+          <div>
+            <span class="font-bold"><i class="fa-solid ${activeProfile.icon} mr-1.5"></i>${esc(activeProfile.name)} Mode:</span>
+            <span class="text-secondary"> ${esc(activeProfile.noteStyle)} — ${esc(activeProfile.approach)}</span>
+          </div>
+          <span class="text-[10px] text-secondary italic">Every child is unique</span>
+        </div>
+      ` : ''}
 
       <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
         ${list.length ? list.map(n => {
@@ -549,28 +568,36 @@ function renderNotes() {
                   <div class="text-[10px] font-bold uppercase tracking-wider text-secondary mb-1">
                     <i class="fa-solid ${s.icon} mr-1"></i>${esc(s.name)} • ${esc(n.unit || 'Unit')} • ${esc(n.readTime || '4 min')}
                   </div>
-                  <h3 class="font-bold text-base tracking-tight">${esc(n.title)}</h3>
+                  <h3 class="font-bold ${isLargeText ? 'text-lg' : 'text-base'} tracking-tight">${esc(n.title)}</h3>
                 </div>
                 <button onclick="toggleBookmark('${n.id}')" class="btn-secondary w-8 h-8 rounded-lg flex items-center justify-center text-xs cursor-pointer flex-shrink-0" title="Bookmark Note">
                   <i class="${n.bookmarked ? 'fa-solid' : 'fa-regular'} fa-bookmark"></i>
                 </button>
               </div>
-              <p class="text-xs text-secondary">${esc(n.summary)}</p>
-              <ul class="space-y-1.5 text-xs leading-relaxed pl-1">
-                ${(n.points || []).map(pt => `<li class="flex items-start gap-2"><span class="opacity-60 font-bold">•</span><span>${esc(pt)}</span></li>`).join('')}
+              <p class="${textSizeCls} text-secondary">${esc(n.summary)}</p>
+              <ul class="space-y-2 ${textSizeCls} pl-1">
+                ${(n.points || []).map((pt, i) => `
+                  <li class="flex items-start gap-2.5">
+                    <span class="${isStepByStep ? 'surface-card w-5 h-5 rounded-full text-[10px] flex items-center justify-center font-bold flex-shrink-0 mt-0.5' : 'opacity-60 font-bold'}">${isStepByStep ? (i + 1) : '•'}</span>
+                    <span>${esc(pt)}</span>
+                  </li>
+                `).join('')}
               </ul>
               ${n.example ? `
-                <div class="surface-card rounded-lg p-3 text-xs border-l-4 border-l-zinc-900 dark:border-l-zinc-100">
-                  <span class="font-bold uppercase text-[10px] tracking-wider text-secondary block mb-0.5">Example</span>
+                <div class="surface-card rounded-lg p-3 ${textSizeCls} border-l-4 border-l-zinc-900 dark:border-l-zinc-100">
+                  <span class="font-bold uppercase text-[10px] tracking-wider text-secondary block mb-0.5">${activeProfile.id === 'Dyscalculia' ? 'Visual Example' : 'Example'}</span>
                   <span>${esc(n.example)}</span>
                 </div>
               ` : ''}
-              <div class="flex items-center justify-end gap-2 pt-2 border-t border-zinc-200 dark:border-zinc-800 no-print">
-                <button onclick="readNoteAloud('${n.id}')" class="btn-secondary px-3 py-1.5 rounded-lg text-xs font-semibold cursor-pointer">
+              <div class="flex flex-wrap items-center justify-end gap-2 pt-2 border-t border-zinc-200 dark:border-zinc-800 no-print">
+                <button onclick="readNoteAloud('${n.id}')" class="${isAudioFirst ? 'btn-primary' : 'btn-secondary'} px-3 py-1.5 rounded-lg text-xs font-semibold cursor-pointer">
                   <i class="fa-solid fa-volume-high mr-1"></i>Read Aloud
                 </button>
                 <button onclick="printSingleNote('${n.id}')" class="btn-secondary px-3 py-1.5 rounded-lg text-xs font-semibold cursor-pointer">
                   <i class="fa-solid fa-print mr-1"></i>Print
+                </button>
+                <button onclick="copyAiPromptForNote('${n.id}')" class="btn-secondary px-2.5 py-1.5 rounded-lg text-xs font-semibold cursor-pointer" title="Copy ready-to-use AI prompt for creating adapted notes">
+                  <i class="fa-solid fa-wand-magic-sparkles text-[10px]"></i>
                 </button>
               </div>
             </article>
@@ -1252,7 +1279,7 @@ function exposeGlobalHandlers() {
     if (!n) return;
     printHtmlInPage(`
       <h1>${esc(n.title)}</h1>
-      <div class="print-meta">${esc(getSubject(n.subjectId).name)} • ${esc(n.unit || '')} • ${esc(SCHOOL_INFO.name)} • Vidya Marga</div>
+      <div class="print-meta">${esc(getSubject(n.subjectId).name)} • ${esc(n.unit || '')} • ${esc(SCHOOL_INFO.name)}</div>
       <p style="font-size:13px;margin:0 0 10px;">${esc(n.summary)}</p>
       <ul>${(n.points || []).map(p => `<li>${esc(p)}</li>`).join('')}</ul>
       ${n.example ? `<div class="print-example"><strong>Example:</strong> ${esc(n.example)}</div>` : ''}
@@ -1561,12 +1588,31 @@ function exposeGlobalHandlers() {
     showToast('Removed successfully.');
     renderAllModules();
   };
+  window.setLearningProfile = (id) => {
+    uiState.learningProfile = id || 'General';
+    localStorage.setItem('sjss_learning_profile', uiState.learningProfile);
+    renderHome();
+    renderNotes();
+    const prof = LEARNING_PROFILES.find(p => p.id === uiState.learningProfile);
+    if (prof) showToast(`Learning style: ${prof.name}`);
+  };
+  window.copyAiPromptForNote = (id) => {
+    const n = store.data.notes.find(x => x.id === id);
+    const prof = LEARNING_PROFILES.find(p => p.id === uiState.learningProfile) || LEARNING_PROFILES[0];
+    if (!n) return;
+    const prompt = `Create educational learning notes for a student with ${prof.name}.\nSubject: ${getSubject(n.subjectId).name} (${n.unit || ''})\nTopic: ${n.title}\nPreferred format: ${prof.noteStyle}.\nApproach: ${prof.approach}\nUse simple, encouraging language with clear examples.`;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(prompt).then(() => showToast('AI Notes Prompt copied!')).catch(() => showToast('Select & copy prompt from modal.'));
+    } else {
+      showToast('Copy unavailable on this browser.');
+    }
+  };
   window.exportSchoolData = () => {
     const blob = new Blob([store.exportJSON()], { type: 'application/json' });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `vidya-marga-backup-${new Date().toISOString().slice(0, 10)}.json`;
+    a.download = `sjss-nios-backup-${new Date().toISOString().slice(0, 10)}.json`;
     a.click();
     URL.revokeObjectURL(url);
     showToast('Backup downloaded!');
