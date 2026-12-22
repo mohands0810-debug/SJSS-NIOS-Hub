@@ -1,6 +1,7 @@
 /**
  * Sri Jnanakshi Shubhodaya School — NIOS Curriculum & Adaptation Knowledge Base
  */
+import { UNIT_QUIZ_BANKS } from './quizBanks.js';
 
 export const CURRICULA = [
   { id: 'NIOS', name: 'NIOS (Open Schooling)', subtitle: 'National Institute of Open Schooling Framework' }
@@ -1343,3 +1344,19 @@ export const SUBJECTS = [
     ]
   }
 ];
+
+// Merge full 20-question unit banks into every matching topic while keeping existing clipSteps
+for (const subj of SUBJECTS) {
+  for (const topic of subj.topics) {
+    const bank = UNIT_QUIZ_BANKS[topic.id];
+    if (bank && bank.length > 0) {
+      const existing = topic.questions || [];
+      topic.questions = bank.map((item, idx) => ({
+        ...item,
+        promptHi: existing[idx]?.promptHi || '',
+        promptKn: existing[idx]?.promptKn || '',
+        clipSteps: existing[idx]?.clipSteps || null
+      }));
+    }
+  }
+}

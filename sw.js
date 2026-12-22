@@ -1,4 +1,4 @@
-const CACHE_NAME = 'sjss-nios-v4';
+const CACHE_NAME = 'sjss-nios-v5';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
@@ -10,6 +10,7 @@ const ASSETS_TO_CACHE = [
   './src/js/translator.js',
   './src/js/soundEngine.js',
   './src/data/curriculumData.js',
+  './src/data/quizBanks.js',
   './src/data/niosData.js',
   './src/assets/school-icon.svg'
 ];
