@@ -53,7 +53,7 @@ Study notes and interactive lessons adapt cleanly to each learner's preferred st
 | **NIOS 202** | **English** | Reading comprehension, grammar & tenses, formal writing, spoken communication |
 | **NIOS 243** | **Carnatic Music** | Sapta swaras, Adi & Rupaka talas, Sarali varisai, Mayamalavagowla, geethams |
 | **NIOS 229** | **Data Entry Operations** | Computer basics, MS Word shortcuts, Excel formulas (`=SUM()`), cyber safety |
-| **NIOS 632** | **Vocational Training** | Tailoring safety, bakery hygiene, organic kitchen gardening, office etiquette |
+| **NIOS 256/605** | **Vocational Training** | Bakery hygiene (`256`), tailoring (`605`), embroidery (`628`), preservation (`363`), gardening (`362`) |
 | **NIOS 211** | **Mathematics** | Visual addition, everyday coin counting, 2D shapes, patterns |
 | **NIOS 208** | **Kannada (ಕನ್ನಡ)** | ಸ್ವರಗಳು (ಅ–ಈ), ಅಂಕಿಗಳು (೧–೫), ಸರಳ ಪದಗಳು |
 
@@ -61,12 +61,12 @@ Study notes and interactive lessons adapt cleanly to each learner's preferred st
 
 ## Key Features
 
-- **Simple Student-Friendly Home**: 6 big clear cards (`Syllabus`, `Timetable`, `Study Notes`, `Videos`, `Quizzes`, `Mock Tests`) plus a separate row for teachers.
-- **Condition-Adaptive Study Notes**: Switch between all 8 learning profiles + copy a ready-to-use AI Notes Prompt for any topic.
+- **Official Class 10 NIOS Syllabus (93 Chapters)**: Complete Secondary curriculum across all 6 subjects with `Exam`, `TMA`, `Theory`, and `Practical` tags.
+- **93 Study Notes & 93 Video Lessons**: 1-to-1 synced with every syllabus chapter, plus **252 validated interactive quiz questions** (20 per core unit).
+- **8 Disorder-Adaptive Note Modes**: Notes dynamically transform content, spacing, audio buttons, and visual cues for **ASD, Down Syndrome, ADHD, Dyslexia, Intellectual Disability, Cerebral Palsy, Speech & Language Disorders, and Dyscalculia**.
 - **Whole-Page Translation & Multilingual Audio**: English, Kannada (`ಕನ್ನಡ`), Hindi (`हिन्दी`), Tamil, Telugu, and Malayalam UI translation + Kannada/Hindi/English Read Aloud.
 - **Popup-Free Printing**: In-page print sheets for Study Notes, Worksheets, Timetables, and Exam Papers.
-- **Teacher Dashboard**: Manage portions, schedules, notes, videos, students, and notices locally with JSON backup export/import.
-- **Offline PWA & Security**: Installable offline (`sjss-nios-v4`), network-first service worker for same-origin assets, hardened with HTTP security headers (`vercel.json`), XSS escaping, and URL validation.
+- **Offline PWA & Security**: Installable offline (`sjss-nios-v7`), network-first service worker for same-origin assets, hardened with HTTP security headers (`vercel.json`), XSS escaping, and URL validation.
 
 ---
 
@@ -85,7 +85,9 @@ Study notes and interactive lessons adapt cleanly to each learner's preferred st
 │   │   └── style.css         # Theme system, animations, accessibility & print styles
 │   ├── data/
 │   │   ├── curriculumData.js # NIOS interactive quizzes, team games & concept clips
-│   │   └── niosData.js       # 8 learning profiles, NIOS subjects, syllabus, notes, videos & exams
+│   │   ├── niosData.js       # 8 learning profiles, NIOS subjects, 93 chapters & mock tests
+│   │   ├── quizBanks.js      # 20 validated questions per core unit (252 total questions)
+│   │   └── syllabusContent.js # 1-to-1 chapter-aligned 93 Study Notes & 93 Video Lessons
 │   └── js/
 │       ├── app.js            # Core controller, module router, speech engine & clip player
 │       ├── modules.js        # Renderers & CRUD handlers for all modules
@@ -94,7 +96,7 @@ Study notes and interactive lessons adapt cleanly to each learner's preferred st
 │       └── translator.js     # Whole-page multilingual translator (EN/KN/HI/TA/TE/ML)
 ├── index.html                # Student-friendly responsive app shell
 ├── manifest.json             # PWA web app manifest
-├── sw.js                     # Network-first offline service worker (sjss-nios-v4)
+├── sw.js                     # Network-first offline service worker (sjss-nios-v7)
 └── vercel.json               # Deployment & HTTP security headers
 ```
 
