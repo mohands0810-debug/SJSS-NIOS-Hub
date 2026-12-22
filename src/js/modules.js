@@ -243,24 +243,6 @@ function renderHome() {
       </div>
     </div>
 
-    <!-- For Teachers & School Records (Cleanly Separated) -->
-    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-      <button onclick="switchModule('students')" class="surface-card rounded-xl p-4 text-left flex items-center gap-3 hover:border-zinc-400 transition cursor-pointer">
-        <div class="w-10 h-10 surface-secondary rounded-lg flex items-center justify-center text-sm flex-shrink-0"><i class="fa-solid fa-user-graduate"></i></div>
-        <div class="min-w-0">
-          <div class="font-bold text-sm">Student Details</div>
-          <div class="text-[11px] text-secondary">${students.length ? `${students.length} records saved` : 'No records yet — teachers can add profiles'}</div>
-        </div>
-      </button>
-      <button onclick="switchModule('teacher')" class="surface-card rounded-xl p-4 text-left flex items-center gap-3 hover:border-zinc-400 transition cursor-pointer">
-        <div class="w-10 h-10 surface-secondary rounded-lg flex items-center justify-center text-sm flex-shrink-0"><i class="fa-solid fa-chalkboard-user"></i></div>
-        <div class="min-w-0">
-          <div class="font-bold text-sm">Teacher Dashboard</div>
-          <div class="text-[11px] text-secondary">Add syllabus, timetables, notes, videos & notices</div>
-        </div>
-      </button>
-    </div>
-
     <!-- NIOS Subjects + Notices -->
     <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
       <!-- NIOS Subjects -->
@@ -315,7 +297,7 @@ function renderHome() {
                   <span class="text-[10px] font-mono text-secondary whitespace-nowrap flex-shrink-0">${esc(c.time)}</span>
                 </div>
               `;
-            }).join('') : '<p class="text-xs text-secondary">No classes added yet. <button onclick="setTeacherTab(\'schedule\'); switchModule(\'teacher\')" class="underline font-semibold cursor-pointer">Add timetable in Teacher Dashboard</button>.</p>'}
+            }).join('') : '<p class="text-xs text-secondary">No classes scheduled today.</p>'}
           </div>
         </div>
 
@@ -332,7 +314,7 @@ function renderHome() {
                 </div>
                 <p class="text-[11px] text-secondary leading-snug">${esc(a.message)}</p>
               </div>
-            `).join('') : '<p class="text-xs text-secondary">No notices posted yet. <button onclick="setTeacherTab(\'announcements\'); switchModule(\'teacher\')" class="underline font-semibold cursor-pointer">Post a notice</button>.</p>'}
+            `).join('') : '<p class="text-xs text-secondary">No school notices right now.</p>'}
           </div>
         </div>
       </div>
@@ -509,6 +491,183 @@ function renderSchedule() {
 // ============================================================
 // 3. TOPIC-WISE NOTES
 // ============================================================
+// Helper: transform a bullet sentence for different learning disorders
+function shortenSentence(str, maxWords = 10) {
+  const clean = String(str || '').split(/[.!?;]/)[0].trim();
+  const words = clean.split(/\s+/);
+  return words.length > maxWords ? words.slice(0, maxWords).join(' ') + '...' : clean;
+}
+
+function highlightMathTokens(escapedHtml) {
+  return escapedHtml.replace(/(\b\d+\b|₹\d+|=\w+\([^)]*\))/g, '<span class="inline-block px-1.5 py-0.5 mx-0.5 rounded surface-card border border-zinc-400 dark:border-zinc-500 font-mono font-bold text-[11px]">$1</span>');
+}
+
+function extractSpeechKeywords(points) {
+  const stop = new Set(['the','and','for','with','your','that','this','from','into','when','are','use','can','all','each','not','has','have','will','you','our','one','two']);
+  const words = [];
+  for (const pt of (points || [])) {
+    for (const raw of pt.replace(/[^\p{L}\p{N}\s]/gu, ' ').split(/\s+/)) {
+      const w = raw.trim();
+      if (w.length >= 3 && !stop.has(w.toLowerCase()) && !words.some(x => x.toLowerCase() === w.toLowerCase())) {
+        words.push(w);
+        if (words.length >= 5) return words;
+      }
+    }
+  }
+  return words;
+}
+
+function renderAdaptedNoteBody(n, profileId) {
+  const pts = n.points || [];
+
+  // 1. AUTISM SPECTRUM (ASD): Calm predictable visual routine cards
+  if (profileId === 'ASD') {
+    const labels = ['First', 'Next', 'Then', 'Finally'];
+    return `
+      <div class="flex flex-col gap-2">
+        ${pts.map((pt, i) => `
+          <div class="surface-card rounded-lg p-3 text-xs flex items-start gap-2.5">
+            <span class="px-2 py-0.5 rounded surface-secondary text-[10px] font-bold uppercase flex-shrink-0">${labels[i] || `Step ${i + 1}`}</span>
+            <span class="leading-relaxed">${esc(pt)}</span>
+          </div>
+        `).join('')}
+        <div class="text-[11px] text-secondary surface-card rounded-lg px-3 py-2 border border-dashed border-zinc-300 dark:border-zinc-700">
+          <i class="fa-solid fa-leaf mr-1"></i><strong>Calm Routine:</strong> Read one card at a time. No rush.
+        </div>
+      </div>
+    `;
+  }
+
+  // 2. DOWN SYNDROME: Simple short sentences + big numbered step cards + repeat together
+  if (profileId === 'DownSyndrome') {
+    return `
+      <div class="flex flex-col gap-2.5">
+        ${pts.map((pt, i) => `
+          <div class="surface-card rounded-xl p-3.5 text-sm font-medium flex items-center gap-3">
+            <span class="w-8 h-8 rounded-full bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-900 flex items-center justify-center font-extrabold text-sm flex-shrink-0">${i + 1}</span>
+            <span class="leading-snug">${esc(shortenSentence(pt, 12))}</span>
+          </div>
+        `).join('')}
+        <div class="surface-card rounded-xl p-3 text-xs font-semibold text-center border-2 border-zinc-300 dark:border-zinc-700">
+          <i class="fa-solid fa-repeat mr-1"></i>Say Step 1 and Step 2 out loud together!
+        </div>
+      </div>
+    `;
+  }
+
+  // 3. ADHD: Short bite-sized focus cards + 2-min quick check & stretch break
+  if (profileId === 'ADHD') {
+    return `
+      <div class="flex flex-col gap-2">
+        <div class="grid grid-cols-1 gap-2">
+          ${pts.slice(0, 3).map((pt, i) => `
+            <div class="surface-card rounded-lg p-3 text-xs border-l-4 border-l-zinc-900 dark:border-l-zinc-100">
+              <span class="font-extrabold mr-1">⚡ Key ${i + 1}:</span>
+              <span class="font-medium">${esc(shortenSentence(pt, 11))}</span>
+            </div>
+          `).join('')}
+        </div>
+        <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] surface-card rounded-lg px-3 py-2 text-secondary">
+          <span><i class="fa-regular fa-clock mr-1"></i><strong>2-Min Focus Check:</strong> Name 1 thing you learned!</span>
+          <span><i class="fa-solid fa-person-walking mr-1"></i>Take a quick stretch break</span>
+        </div>
+      </div>
+    `;
+  }
+
+  // 4. DYSLEXIA: Extra-large readable spacing + per-line Listen buttons
+  if (profileId === 'Dyslexia') {
+    return `
+      <div class="flex flex-col gap-2.5">
+        ${pts.map((pt, i) => `
+          <div class="surface-card rounded-xl p-3.5 flex items-start justify-between gap-3">
+            <span class="text-sm leading-loose tracking-wider font-medium">${esc(pt)}</span>
+            <button onclick="speakNoteLine('${n.id}', ${i})" class="btn-secondary px-2.5 py-1.5 rounded-lg text-[11px] font-bold flex-shrink-0 cursor-pointer" title="Listen to this line">
+              <i class="fa-solid fa-volume-high"></i>
+            </button>
+          </div>
+        `).join('')}
+      </div>
+    `;
+  }
+
+  // 5. INTELLECTUAL DISABILITY (ID): Very simple language + Remember This repetition box
+  if (profileId === 'ID') {
+    const coreIdea = shortenSentence(pts[0] || n.summary, 9);
+    return `
+      <div class="flex flex-col gap-2.5">
+        <div class="surface-card rounded-xl p-3.5 text-center border-2 border-zinc-900 dark:border-zinc-100">
+          <div class="text-[10px] font-bold uppercase tracking-wider text-secondary mb-1">Remember This (Repeat 2×)</div>
+          <div class="text-sm font-extrabold leading-snug">${esc(coreIdea)}</div>
+        </div>
+        <ul class="space-y-2 text-sm leading-relaxed">
+          ${pts.map(pt => `<li class="surface-card rounded-lg px-3 py-2 font-medium">✓ ${esc(shortenSentence(pt, 10))}</li>`).join('')}
+        </ul>
+      </div>
+    `;
+  }
+
+  // 6. CEREBRAL PALSY (CP): Audio-first large accessible layout
+  if (profileId === 'CP') {
+    return `
+      <div class="flex flex-col gap-3">
+        <button onclick="readNoteAloud('${n.id}')" class="btn-primary w-full py-3 rounded-xl text-sm font-bold flex items-center justify-center gap-2 cursor-pointer">
+          <i class="fa-solid fa-volume-high text-base"></i><span>Listen to Full Note (Hands-Free)</span>
+        </button>
+        <ul class="space-y-2.5 text-sm leading-loose">
+          ${pts.map(pt => `<li class="surface-card rounded-xl p-3.5 font-medium">${esc(pt)}</li>`).join('')}
+        </ul>
+      </div>
+    `;
+  }
+
+  // 7. SPEECH & LANGUAGE DISORDERS: Short phrases + tappable "Point & Say" chips
+  if (profileId === 'Speech') {
+    const keywords = extractSpeechKeywords(pts);
+    return `
+      <div class="flex flex-col gap-3">
+        <div class="surface-card rounded-xl p-3">
+          <div class="text-[10px] font-bold uppercase tracking-wider text-secondary mb-2">Point & Say (Tap a word to hear it)</div>
+          <div class="flex flex-wrap gap-2">
+            ${keywords.map(w => `
+              <button onclick="speakShortPhrase('${esc(w)}')" class="btn-primary px-3 py-1.5 rounded-lg text-xs font-bold cursor-pointer">
+                <i class="fa-solid fa-volume-high mr-1 text-[10px]"></i>${esc(w)}
+              </button>
+            `).join('')}
+          </div>
+        </div>
+        <ul class="space-y-2 text-sm font-medium">
+          ${pts.map(pt => `<li class="surface-card rounded-lg px-3 py-2">💬 ${esc(shortenSentence(pt, 8))}</li>`).join('')}
+        </ul>
+      </div>
+    `;
+  }
+
+  // 8. DYSCALCULIA: Visual boxed numbers, formulas & counting grouping cues
+  if (profileId === 'Dyscalculia') {
+    return `
+      <div class="flex flex-col gap-2.5">
+        ${pts.map((pt, i) => `
+          <div class="surface-card rounded-lg p-3 text-xs leading-relaxed flex items-start gap-2.5">
+            <span class="px-2 py-0.5 rounded bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-900 font-mono font-bold text-[10px] flex-shrink-0">#${i + 1}</span>
+            <span>${highlightMathTokens(esc(pt))}</span>
+          </div>
+        `).join('')}
+        <div class="surface-card rounded-lg px-3 py-2 text-[11px] text-secondary border border-dashed border-zinc-400">
+          <i class="fa-solid fa-cubes mr-1"></i><strong>Visual Tip:</strong> Count items slowly with your finger or group into sets of 5.
+        </div>
+      </div>
+    `;
+  }
+
+  // Default (Standard)
+  return `
+    <ul class="space-y-1.5 text-xs leading-relaxed pl-1">
+      ${pts.map(pt => `<li class="flex items-start gap-2"><span class="opacity-60 font-bold">•</span><span>${esc(pt)}</span></li>`).join('')}
+    </ul>
+  `;
+}
+
 function renderNotes() {
   const el = document.getElementById('viewNotes');
   if (!el) return;
@@ -523,8 +682,6 @@ function renderNotes() {
 
   const activeProfile = LEARNING_PROFILES.find(p => p.id === uiState.learningProfile) || LEARNING_PROFILES[0];
   const isLargeText = ['Dyslexia', 'DownSyndrome', 'ID', 'CP'].includes(activeProfile.id);
-  const isStepByStep = ['ASD', 'DownSyndrome', 'ID'].includes(activeProfile.id);
-  const isAudioFirst = ['Dyslexia', 'CP', 'Speech'].includes(activeProfile.id);
   const textSizeCls = isLargeText ? 'text-sm leading-loose tracking-wide' : 'text-xs leading-relaxed';
 
   el.innerHTML = `
@@ -532,7 +689,7 @@ function renderNotes() {
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-zinc-200 dark:border-zinc-800 pb-4">
         <div>
           <h2 class="text-xl sm:text-2xl font-extrabold tracking-tight">Topic-wise Study Notes</h2>
-          <p class="text-xs text-secondary mt-0.5">Simple notes adapted for each learner's comfort, with Read Aloud and printing.</p>
+          <p class="text-xs text-secondary mt-0.5">Select a learning style to adapt every note for classroom display and easy understanding.</p>
         </div>
         <div class="flex flex-wrap gap-2 no-print">
           <input type="text" value="${esc(uiState.noteSearch)}" oninput="setNoteFilter('search', this.value)" placeholder="Search notes..." class="app-input rounded-lg px-3 py-1.5 text-xs w-40 sm:w-44">
@@ -575,29 +732,19 @@ function renderNotes() {
                 </button>
               </div>
               <p class="${textSizeCls} text-secondary">${esc(n.summary)}</p>
-              <ul class="space-y-2 ${textSizeCls} pl-1">
-                ${(n.points || []).map((pt, i) => `
-                  <li class="flex items-start gap-2.5">
-                    <span class="${isStepByStep ? 'surface-card w-5 h-5 rounded-full text-[10px] flex items-center justify-center font-bold flex-shrink-0 mt-0.5' : 'opacity-60 font-bold'}">${isStepByStep ? (i + 1) : '•'}</span>
-                    <span>${esc(pt)}</span>
-                  </li>
-                `).join('')}
-              </ul>
+              ${renderAdaptedNoteBody(n, activeProfile.id)}
               ${n.example ? `
                 <div class="surface-card rounded-lg p-3 ${textSizeCls} border-l-4 border-l-zinc-900 dark:border-l-zinc-100">
                   <span class="font-bold uppercase text-[10px] tracking-wider text-secondary block mb-0.5">${activeProfile.id === 'Dyscalculia' ? 'Visual Example' : 'Example'}</span>
-                  <span>${esc(n.example)}</span>
+                  <span>${activeProfile.id === 'Dyscalculia' ? highlightMathTokens(esc(n.example)) : esc(n.example)}</span>
                 </div>
               ` : ''}
               <div class="flex flex-wrap items-center justify-end gap-2 pt-2 border-t border-zinc-200 dark:border-zinc-800 no-print">
-                <button onclick="readNoteAloud('${n.id}')" class="${isAudioFirst ? 'btn-primary' : 'btn-secondary'} px-3 py-1.5 rounded-lg text-xs font-semibold cursor-pointer">
+                <button onclick="readNoteAloud('${n.id}')" class="btn-secondary px-3 py-1.5 rounded-lg text-xs font-semibold cursor-pointer">
                   <i class="fa-solid fa-volume-high mr-1"></i>Read Aloud
                 </button>
                 <button onclick="printSingleNote('${n.id}')" class="btn-secondary px-3 py-1.5 rounded-lg text-xs font-semibold cursor-pointer">
                   <i class="fa-solid fa-print mr-1"></i>Print
-                </button>
-                <button onclick="copyAiPromptForNote('${n.id}')" class="btn-secondary px-2.5 py-1.5 rounded-lg text-xs font-semibold cursor-pointer" title="Copy ready-to-use AI prompt for creating adapted notes">
-                  <i class="fa-solid fa-wand-magic-sparkles text-[10px]"></i>
                 </button>
               </div>
             </article>
@@ -1273,6 +1420,15 @@ function exposeGlobalHandlers() {
     const n = store.data.notes.find(x => x.id === id);
     if (!n) return;
     bridge.speak(`${n.title}. ${n.summary}. ${(n.points || []).join('. ')}`);
+  };
+  window.speakNoteLine = (id, idx) => {
+    const n = store.data.notes.find(x => x.id === id);
+    if (!n || !n.points || !n.points[idx]) return;
+    bridge.speak(n.points[idx]);
+  };
+  window.speakShortPhrase = (phrase) => {
+    if (!phrase) return;
+    bridge.speak(phrase);
   };
   window.printSingleNote = (id) => {
     const n = store.data.notes.find(x => x.id === id);
