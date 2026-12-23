@@ -45,12 +45,6 @@ export const DISABILITY_PROFILES = [
     strategy: 'Use very simple language, repetition, practical real-life examples, picture-based notes, and single-step guidance.'
   },
   {
-    id: 'CP',
-    name: 'Cerebral Palsy (CP)',
-    icon: 'fa-universal-access',
-    strategy: 'Provide accessible digital notes, audio lessons, keyboard-friendly navigation, assistive communication cues, and adapted activities.'
-  },
-  {
     id: 'Speech',
     name: 'Speech & Language Disorders',
     icon: 'fa-comments',

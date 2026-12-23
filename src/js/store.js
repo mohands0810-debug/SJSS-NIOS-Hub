@@ -41,13 +41,21 @@ class EduStore {
       if (!raw) return getDefaults();
       const parsed = JSON.parse(raw);
       const defs = getDefaults();
+      const loadedExams = Array.isArray(parsed.exams) ? parsed.exams : defs.exams;
+      // Ensure every default subject mock test exists even for returning users
+      const mergedExams = [...loadedExams];
+      defs.exams.forEach(defEx => {
+        if (!mergedExams.some(e => e.id === defEx.id)) {
+          mergedExams.push(defEx);
+        }
+      });
       return {
         portions: Array.isArray(parsed.portions) ? parsed.portions : defs.portions,
         schedule: Array.isArray(parsed.schedule) ? parsed.schedule : defs.schedule,
         notes: Array.isArray(parsed.notes) ? parsed.notes : defs.notes,
         videos: Array.isArray(parsed.videos) ? parsed.videos : defs.videos,
         students: Array.isArray(parsed.students) ? parsed.students : defs.students,
-        exams: Array.isArray(parsed.exams) ? parsed.exams : defs.exams,
+        exams: mergedExams,
         announcements: Array.isArray(parsed.announcements) ? parsed.announcements : defs.announcements,
         examHistory: Array.isArray(parsed.examHistory) ? parsed.examHistory : []
       };
@@ -143,6 +151,14 @@ class EduStore {
     this.data.schedule.push(item);
     this.save();
     return item;
+  }
+
+  updateSchedule(id, payload) {
+    const idx = this.data.schedule.findIndex(s => s.id === id);
+    if (idx === -1) return null;
+    this.data.schedule[idx] = { ...this.data.schedule[idx], ...payload };
+    this.save();
+    return this.data.schedule[idx];
   }
 
   deleteSchedule(id) {

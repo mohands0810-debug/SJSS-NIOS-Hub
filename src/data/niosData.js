@@ -61,14 +61,6 @@ export const LEARNING_PROFILES = [
     challenges: 'Reasoning, memory recall, and everyday adaptive skills.'
   },
   {
-    id: 'CP',
-    name: 'Cerebral Palsy (CP)',
-    icon: 'fa-universal-access',
-    noteStyle: 'Accessible digital & audio notes',
-    approach: 'Accessible digital notes, audio lessons, large touch targets, and assistive communication support.',
-    challenges: 'Movement, posture, coordination, or speech access.'
-  },
-  {
     id: 'Speech',
     name: 'Speech & Language Disorders',
     icon: 'fa-comments',
@@ -592,10 +584,10 @@ export const DEFAULT_EXAMS = [
   {
     id: 'exam_eng_1',
     subjectId: 'English',
-    title: 'NIOS 202 — English Practice Paper 1',
-    durationMinutes: 10,
+    title: 'NIOS 202 — English Mock Test',
+    durationMinutes: 20,
     totalMarks: 20,
-    instructions: 'Read each question carefully. Select the best option and submit to view your score and answer key.',
+    instructions: '20 shuffled questions across Reading Comprehension, Vocabulary, Grammar & Formal Writing.',
     questions: [
       {
         q: 'Which of the following is a NOUN (naming word)?',
@@ -626,10 +618,10 @@ export const DEFAULT_EXAMS = [
   {
     id: 'exam_car_1',
     subjectId: 'CarnaticMusic',
-    title: 'NIOS 243 — Carnatic Music Mock Test 1',
-    durationMinutes: 10,
+    title: 'NIOS 243 — Carnatic Music Mock Test',
+    durationMinutes: 20,
     totalMarks: 20,
-    instructions: 'Answer these foundational theory questions on Swaras, Talas, and Ragas.',
+    instructions: '20 shuffled questions across Sapta Swaras, Ragas, Composers, Talas & Rhythm.',
     questions: [
       {
         q: 'How many fundamental Sapta Swaras are there in Carnatic music?',
@@ -661,9 +653,9 @@ export const DEFAULT_EXAMS = [
     id: 'exam_deo_1',
     subjectId: 'DataEntry',
     title: 'NIOS 229 — Data Entry Operations Mock Test',
-    durationMinutes: 10,
+    durationMinutes: 20,
     totalMarks: 20,
-    instructions: 'Covers Computer Basics, MS Word shortcuts, Spreadsheet formulas, and Cyber Safety.',
+    instructions: '20 shuffled questions across Computer Basics, Word Processing, Spreadsheet Formulas & Cyber Safety.',
     questions: [
       {
         q: 'Which keyboard shortcut is used to SAVE a document?',
@@ -694,10 +686,10 @@ export const DEFAULT_EXAMS = [
   {
     id: 'exam_voc_1',
     subjectId: 'Vocational',
-    title: 'NIOS 632 — Vocational Training Practice Test',
-    durationMinutes: 10,
+    title: 'NIOS 256/605 — Vocational Training Mock Test',
+    durationMinutes: 20,
     totalMarks: 20,
-    instructions: 'Practical safety, hygiene, tailoring, and gardening readiness check.',
+    instructions: '20 shuffled questions across Tailoring, Embroidery, Bakery Hygiene, Preservation, Gardening & Workplace Etiquette.',
     questions: [
       {
         q: 'What should you do FIRST before touching bakery ingredients?',
@@ -722,6 +714,50 @@ export const DEFAULT_EXAMS = [
         options: ['Arriving late daily', 'Interrupting callers', 'Punctuality & neat filing', 'Leaving desk cluttered'],
         answer: 'Punctuality & neat filing',
         explanation: 'Being on time and organizing files neatly builds trust and efficiency.'
+      }
+    ]
+  },
+  {
+    id: 'exam_mat_1',
+    subjectId: 'Mathematics',
+    title: 'NIOS 211 — Mathematics Mock Test',
+    durationMinutes: 20,
+    totalMarks: 20,
+    instructions: '20 shuffled questions covering Number Systems, Money Counting, Shapes, Perimeter, Area & Mensuration.',
+    questions: [
+      {
+        q: 'An item costs ₹15 and you pay ₹20. How much change should you get back?',
+        options: ['₹3', '₹5', '₹10', '₹15'],
+        answer: '₹5',
+        explanation: 'Money Paid − Item Cost = 20 − 15 = ₹5.'
+      },
+      {
+        q: 'How many straight sides and corners does a square have?',
+        options: ['3', '4', '5', '6'],
+        answer: '4',
+        explanation: 'A square has 4 equal straight sides and 4 square corners.'
+      }
+    ]
+  },
+  {
+    id: 'exam_kan_1',
+    subjectId: 'Kannada',
+    title: 'NIOS 208 — Kannada (ಕನ್ನಡ) Mock Test',
+    durationMinutes: 20,
+    totalMarks: 20,
+    instructions: '20 shuffled questions covering ಕನ್ನಡ ಸ್ವರಗಳು (Vowels), ಅಂಕಿಗಳು (Numerals), Vocabulary & Grammar.',
+    questions: [
+      {
+        q: 'What is the Kannada numeral ೩ in English?',
+        options: ['1', '2', '3', '4'],
+        answer: '3',
+        explanation: '೧ = 1, ೨ = 2, ೩ = 3, ೪ = 4, ೫ = 5.'
+      },
+      {
+        q: 'Which word starts with the vowel ಅ?',
+        options: ['ಆನೆ', 'ಅಮ್ಮ', 'ಇಲಿ', 'ಈಜು'],
+        answer: 'ಅಮ್ಮ',
+        explanation: 'ಅಮ್ಮ (Mother) starts with the short vowel ಅ.'
       }
     ]
   }

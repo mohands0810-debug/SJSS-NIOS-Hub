@@ -1,4 +1,4 @@
-const CACHE_NAME = 'sjss-nios-v8';
+const CACHE_NAME = 'sjss-nios-v9';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',

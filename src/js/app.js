@@ -124,12 +124,12 @@ function switchModule(moduleName) {
     portions: 'viewPortions',
     schedule: 'viewSchedule',
     notes: 'viewNotes',
-    videos: 'viewVideos',
     quizzes: 'viewQuizzes',
     students: 'viewStudents',
     exams: 'viewExams',
     teacher: 'viewTeacher'
   };
+  if (!map[moduleName]) moduleName = 'home';
 
   Object.entries(map).forEach(([key, elId]) => {
     const el = document.getElementById(elId);
@@ -799,7 +799,6 @@ function setupEventListeners() {
         portions: 'Academic Portions and Syllabus. Track chapters across English, Carnatic Music, Data Entry, Vocational Training, Mathematics, and Kannada.',
         schedule: 'Weekly Class Schedules and Timetable for Sri Jnanakshi Shubhodaya School.',
         notes: 'Topic-wise Study Notes. Click Read Aloud on any note card to hear the full lesson.',
-        videos: 'Educational Videos and Visual Concept Clips with captions and narration.',
         students: 'Student Details and Academic Records directory.',
         exams: 'Examination Preparation with practice question papers and timed mock tests.',
         teacher: 'Teacher Dashboard for managing portions, timetables, notes, videos, students, and notices.'
@@ -809,7 +808,6 @@ function setupEventListeners() {
         portions: 'ಶೈಕ್ಷಣಿಕ ಪಠ್ಯಕ್ರಮ ಮತ್ತು ಅಧ್ಯಾಯಗಳು. ಇಂಗ್ಲಿಷ್, ಕರ್ನಾಟಕ ಸಂಗೀತ, ಡೇಟಾ ಎಂಟ್ರಿ, ವೃತ್ತಿಪರ ತರಬೇತಿ, ಗಣಿತ ಮತ್ತು ಕನ್ನಡ ಅಧ್ಯಾಯಗಳನ್ನು ಗಮನಿಸಿ.',
         schedule: 'ವಾರದ ತರಗತಿ ವೇಳಾಪಟ್ಟಿ ಮತ್ತು ಸಮಯ.',
         notes: 'ವಿಷಯವಾರು ಅಧ್ಯಯನ ಟಿಪ್ಪಣಿಗಳು. ಯಾವುದೇ ಟಿಪ್ಪಣಿಯನ್ನು ಕನ್ನಡದಲ್ಲಿ ಕೇಳಲು ಓದು ಬಟನ್ ಒತ್ತಿ.',
-        videos: 'ಶೈಕ್ಷಣಿಕ ವೀಡಿಯೊಗಳು ಮತ್ತು ದೃಶ್ಯ ಕಲಿಕಾ ಕ್ಲಿಪ್‌ಗಳು.',
         students: 'ವಿದ್ಯಾರ್ಥಿ ವಿವರಗಳು ಮತ್ತು ಶೈಕ್ಷಣಿಕ ದಾಖಲೆಗಳು.',
         exams: 'ಪರೀಕ್ಷಾ ಸಿದ್ಧತೆ, ಮಾದರಿ ಪ್ರಶ್ನೆಪತ್ರಿಕೆಗಳು ಮತ್ತು ಅಣಕು ಪರೀಕ್ಷೆಗಳು.',
         teacher: 'ಶಿಕ್ಷಕರ ಡ್ಯಾಶ್‌ಬೋರ್ಡ್: ಪಠ್ಯಕ್ರಮ, ವೇಳಾಪಟ್ಟಿ, ಟಿಪ್ಪಣಿಗಳು, ವೀಡಿಯೊಗಳು ಮತ್ತು ವಿದ್ಯಾರ್ಥಿ ಮಾಹಿತಿಯನ್ನು ನಿರ್ವಹಿಸಿ.'
@@ -819,7 +817,6 @@ function setupEventListeners() {
         portions: 'शैक्षणिक पाठ्यक्रम और अध्याय। सभी छह विषयों की प्रगति यहाँ देखें।',
         schedule: 'साप्ताहिक कक्षा समय-सारणी।',
         notes: 'विषयवार अध्ययन नोट्स। पूरा पाठ सुनने के लिए किसी भी नोट पर पढ़ें बटन दबाएँ।',
-        videos: 'शैक्षणिक वीडियो और दृश्य पाठ।',
         students: 'छात्र विवरण और शैक्षणिक रिकॉर्ड।',
         exams: 'परीक्षा तैयारी, अभ्यास प्रश्नपत्र और मॉक टेस्ट।',
         teacher: 'शिक्षक डैशबोर्ड: पाठ्यक्रम, समय-सारणी, नोट्स, वीडियो और छात्र रिकॉर्ड प्रबंधित करें।'

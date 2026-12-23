@@ -34,7 +34,10 @@ export const UNIT_QUIZ_BANKS = {
     mk('What does the word "HAPPY" mean most closely?', ['Joyful', 'Angry', 'Tired'], ['Joyful', 'Angry', 'Tired'], 'Joyful', 'Correct! Joyful is a synonym for happy.'),
     mk('What is the opposite (antonym) of "EARLY"?', ['Late', 'Fast', 'Clean'], ['Late', 'Fast', 'Clean'], 'Late', 'Correct! Early and Late are opposites.'),
     mk('What is the opposite of "POLITE"?', ['Rude', 'Kind', 'Quiet'], ['Rude', 'Kind', 'Quiet'], 'Rude', 'Spot on! Rude is the opposite of polite.'),
-    mk('Why should we read a passage twice before answering?', ['To understand clearly', 'To waste time', 'To forget words'], ['To understand clearly', 'To waste time', 'To forget words'], 'To understand clearly', 'Reading twice helps catch every important detail!')
+    mk('Why should we read a passage twice before answering?', ['To understand clearly', 'To waste time', 'To forget words'], ['To understand clearly', 'To waste time', 'To forget words'], 'To understand clearly', 'Reading twice helps catch every important detail!'),
+    mk('In a reading passage, unfamiliar words and names should be:', ['Underlined', 'Erased', 'Ignored'], ['Underlined', 'Erased', 'Ignored'], 'Underlined', 'Correct! Underlining helps locate answers quickly.'),
+    mk('What does the question word "WHO" always ask about?', ['A person', 'A place', 'A time'], ['A person', 'A place', 'A time'], 'A person', 'Well done! WHO identifies a person or character.'),
+    mk('Which ending is polite in a school leave application?', ['Thanking you', 'Write later', 'No thanks'], ['Thanking you', 'Write later', 'No thanks'], 'Thanking you', 'Correct! Always close formal applications politely.')
   ],
 
   // 2. ENGLISH (NIOS 202) — Unit 2: Grammar & Tenses (20)
@@ -58,7 +61,10 @@ export const UNIT_QUIZ_BANKS = {
     mk('Choose the future tense: "Tomorrow, we ____ plant trees."', ['will', 'was', 'did'], ['will', 'was', 'did'], 'will', 'Correct! "Will" marks future action.'),
     mk('Which word is a PREPOSITION showing position?', ['under', 'apple', 'happy'], ['under', 'apple', 'happy'], 'under', 'Correct! "Under" tells where something is.'),
     mk('Choose the correct spelling:', ['Beautiful', 'Beutiful', 'Beautifull'], ['Beautiful', 'Beutiful', 'Beautifull'], 'Beautiful', 'Great spelling! B-E-A-U-T-I-F-U-L.'),
-    mk('Which sentence has correct capitalization?', ['Today is Monday.', 'today is monday.', 'Today is monday.'], ['Today is Monday.', 'today is monday.', 'Today is monday.'], 'Today is Monday.', 'Correct! Start sentences and days with capital letters.')
+    mk('Which sentence has correct capitalization?', ['Today is Monday.', 'today is monday.', 'Today is monday.'], ['Today is Monday.', 'today is monday.', 'Today is monday.'], 'Today is Monday.', 'Correct! Start sentences and days with capital letters.'),
+    mk('Convert to past tense: "Meera plays music." → "Meera ____ music."', ['played', 'plays', 'will play'], ['played', 'plays', 'will play'], 'played', 'Correct! Simple past adds -ed to regular verbs.'),
+    mk('Which tense describes an action happening now or every day?', ['Present Tense', 'Past Tense', 'Future Tense'], ['Present Tense', 'Past Tense', 'Future Tense'], 'Present Tense', 'Well done! Daily habits use simple present tense.'),
+    mk('In "The happy teacher reads clearly", which word is the VERB?', ['reads', 'teacher', 'happy'], ['reads', 'teacher', 'happy'], 'reads', 'Correct! "reads" is the action word.')
   ],
 
   // 3. CARNATIC MUSIC (NIOS 243) — Unit 1: Sapta Swaras & Ragas (20)
@@ -82,7 +88,10 @@ export const UNIT_QUIZ_BANKS = {
     mk('How many main Melakarta (parent) ragas exist?', ['72', '36', '12'], ['72', '36', '12'], '72', 'Well done! There are 72 Melakarta ragas.'),
     mk('Which swara comes right AFTER "Ga" in Arohanam?', ['Ma', 'Pa', 'Ri'], ['Ma', 'Pa', 'Ri'], 'Ma', 'Correct! Sa - Ri - Ga - Ma.'),
     mk('Which swara comes right BEFORE "Ni" in Arohanam?', ['Da', 'Pa', 'Ma'], ['Da', 'Pa', 'Ma'], 'Da', 'Correct! Pa - Da - Ni.'),
-    mk('Why is listening to Shruti important while singing?', ['Keeps pitch accurate', 'Makes voice loud', 'Skips beats'], ['Keeps pitch accurate', 'Makes voice loud', 'Skips beats'], 'Keeps pitch accurate', 'Yes! Shruti keeps every note in tune.')
+    mk('Why is listening to Shruti important while singing?', ['Keeps pitch accurate', 'Makes voice loud', 'Skips beats'], ['Keeps pitch accurate', 'Makes voice loud', 'Skips beats'], 'Keeps pitch accurate', 'Yes! Shruti keeps every note in tune.'),
+    mk('Which swara gives the stable base foundation to every song?', ['Sa (Shadjam)', 'Ma (Madhyamam)', 'Ni (Nishadam)'], ['Sa (Shadjam)', 'Ma (Madhyamam)', 'Ni (Nishadam)'], 'Sa (Shadjam)', 'Correct! Sa is the tonic note.'),
+    mk('Which two swaras never have flat or sharp variations?', ['Sa and Pa', 'Ri and Da', 'Ga and Ni'], ['Sa and Pa', 'Ri and Da', 'Ga and Ni'], 'Sa and Pa', 'Well done! Sa and Pa are Achalaswaras.'),
+    mk('In Sarali Varisai 1, the ascending half ends on which note?', ['Upper Ṡa', 'Ga', 'Pa'], ['Upper Ṡa', 'Ga', 'Pa'], 'Upper Ṡa', 'Correct! S R G M | P D || N Ṡ |.')
   ],
 
   // 4. CARNATIC MUSIC (NIOS 243) — Unit 2: Talas & Rhythm (20)
@@ -106,7 +115,10 @@ export const UNIT_QUIZ_BANKS = {
     mk('What is a beginner devotional song set to simple Tala called?', ['Geetham', 'Ragamalika', 'Tanam'], ['Geetham', 'Ragamalika', 'Tanam'], 'Geetham', 'Well done! Geethams follow alankaras.'),
     mk('Who composed the famous beginner geetham "Sri Gananatha"?', ['Purandara Dasa', 'Tyagaraja', 'Shyama Sastri'], ['Purandara Dasa', 'Tyagaraja', 'Shyama Sastri'], 'Purandara Dasa', 'Correct! It is set in Malahari raga, Rupaka tala.'),
     mk('Which tala is "Sri Gananatha" (Lambodara) set to?', ['Rupaka Tala', 'Adi Tala', 'Jhampa Tala'], ['Rupaka Tala', 'Adi Tala', 'Jhampa Tala'], 'Rupaka Tala', 'Correct! 3 beats per cycle.'),
-    mk('Should you learn a Tala slowly first or fast first?', ['Slowly & steadily', 'As fast as possible', 'Without counting'], ['Slowly & steadily', 'As fast as possible', 'Without counting'], 'Slowly & steadily', 'Yes! Steady slow practice builds strong rhythm.')
+    mk('Should you learn a Tala slowly first or fast first?', ['Slowly & steadily', 'As fast as possible', 'Without counting'], ['Slowly & steadily', 'As fast as possible', 'Without counting'], 'Slowly & steadily', 'Yes! Steady slow practice builds strong rhythm.'),
+    mk('Which tala has 1 clap + 1 clap + 1 wave (3 beats)?', ['Rupaka Tala', 'Adi Tala', 'Triputa Tala'], ['Rupaka Tala', 'Adi Tala', 'Triputa Tala'], 'Rupaka Tala', 'Correct! Rupaka Tala is commonly used in beginner geethams.'),
+    mk('How many finger counts follow the first clap in Adi Tala Laghu?', ['3 finger counts', '1 finger count', '5 finger counts'], ['3 finger counts', '1 finger count', '5 finger counts'], '3 finger counts', 'Well done! Pinky, ring, and middle finger.'),
+    mk('What are the 3 main sections of a Carnatic composition?', ['Pallavi, Anupallavi, Charanam', 'Sa, Ri, Ga', 'Laghu, Drutam, Kala'], ['Pallavi, Anupallavi, Charanam', 'Sa, Ri, Ga', 'Laghu, Drutam, Kala'], 'Pallavi, Anupallavi, Charanam', 'Correct! These form the structure of a krithi.')
   ],
 
   // 5. DATA ENTRY OPERATIONS (NIOS 229) — Unit 1: Computer Basics & Cyber Safety (20)
@@ -130,7 +142,10 @@ export const UNIT_QUIZ_BANKS = {
     mk('Which key refreshes a web page or cancels a dialog?', ['Esc (to cancel)', 'Spacebar', 'Shift'], ['Esc (to cancel)', 'Spacebar', 'Shift'], 'Esc (to cancel)', 'Correct! Escape closes popups/menus quickly.'),
     mk('What is the portable small device used to carry files?', ['USB Pen Drive', 'Monitor', 'Mousepad'], ['USB Pen Drive', 'Monitor', 'Mousepad'], 'USB Pen Drive', 'Correct! Pen drives store and transfer files.'),
     mk('What should you do BEFORE shutting down a computer?', ['Save & close files', 'Pull the power plug', 'Hold Enter'], ['Save & close files', 'Pull the power plug', 'Hold Enter'], 'Save & close files', 'Safe shutdown prevents data loss!'),
-    mk('What does the symbol "@" mean in an email address?', ['at', 'and', 'all'], ['at', 'and', 'all'], 'at', 'Correct! Example: student@school.org.')
+    mk('What does the symbol "@" mean in an email address?', ['at', 'and', 'all'], ['at', 'and', 'all'], 'at', 'Correct! Example: student@school.org.'),
+    mk('Which group contains ONLY INPUT devices?', ['Keyboard, Mouse, Scanner', 'Monitor, Printer, Speaker', 'SSD, Pen Drive, Cloud'], ['Keyboard, Mouse, Scanner', 'Monitor, Printer, Speaker', 'SSD, Pen Drive, Cloud'], 'Keyboard, Mouse, Scanner', 'Correct! Input devices send data into the computer.'),
+    mk('Which group contains ONLY OUTPUT devices?', ['Monitor, Printer, Speaker', 'Keyboard, Mouse, Mic', 'CPU, RAM, SSD'], ['Monitor, Printer, Speaker', 'Keyboard, Mouse, Mic', 'CPU, RAM, SSD'], 'Monitor, Printer, Speaker', 'Well done! Output devices show results.'),
+    mk('Where is your typed name FIRST processed inside a computer?', ['CPU', 'Printer', 'Scanner'], ['CPU', 'Printer', 'Scanner'], 'CPU', 'Correct! Input → CPU Processing → Output.')
   ],
 
   // 6. DATA ENTRY OPERATIONS (NIOS 229) — Unit 2: MS Word & Excel (20)
@@ -154,7 +169,10 @@ export const UNIT_QUIZ_BANKS = {
     mk('Which formula finds the HIGHEST number in a range?', ['=MAX(A1:A5)', '=MIN(A1:A5)', '=SUM(A1:A5)'], ['=MAX(A1:A5)', '=MIN(A1:A5)', '=SUM(A1:A5)'], '=MAX(A1:A5)', 'Correct! MAX returns the largest value.'),
     mk('Which formula finds the LOWEST number in a range?', ['=MIN(A1:A5)', '=MAX(A1:A5)', '=AVG(A1:A5)'], ['=MIN(A1:A5)', '=MAX(A1:A5)', '=AVG(A1:A5)'], '=MIN(A1:A5)', 'Correct! MIN returns the smallest value.'),
     mk('In MS Word, which alignment centers a heading nicely?', ['Center Align', 'Left Align', 'Justify'], ['Center Align', 'Left Align', 'Justify'], 'Center Align', 'Great! Center Align is ideal for titles.'),
-    mk('What tool in MS Word checks for spelling mistakes?', ['Spell Check', 'Zoom', 'Margin'], ['Spell Check', 'Zoom', 'Margin'], 'Spell Check', 'Correct! Always run Spell Check before printing.')
+    mk('What tool in MS Word checks for spelling mistakes?', ['Spell Check', 'Zoom', 'Margin'], ['Spell Check', 'Zoom', 'Margin'], 'Spell Check', 'Correct! Always run Spell Check before printing.'),
+    mk('What is the cell name where Column C meets Row 4?', ['C4', '4C', 'CR4'], ['C4', '4C', 'CR4'], 'C4', 'Correct! Column letter always comes first.'),
+    mk('Which shortcut is BEST for neat left-aligned paragraphs vs centered titles?', ['Left Align for paragraphs', 'Center for all text', 'Underline everything'], ['Left Align for paragraphs', 'Center for all text', 'Underline everything'], 'Left Align for paragraphs', 'Well done! Left Align keeps body text easy to read.'),
+    mk('If marks are in C2, C3, and C4, which formula calculates their total?', ['=SUM(C2:C4)', '=AVG(C2:C4)', '=MIN(C2:C4)'], ['=SUM(C2:C4)', '=AVG(C2:C4)', '=MIN(C2:C4)'], '=SUM(C2:C4)', 'Correct! SUM adds all cells in the range.')
   ],
 
   // 7. VOCATIONAL TRAINING (NIOS 632) — Unit 1: Tailoring & Kitchen Gardening (20)
@@ -178,7 +196,10 @@ export const UNIT_QUIZ_BANKS = {
     mk('Keep fabric scissors ONLY for cutting:', ['Cloth / fabric', 'Wire', 'Cardboard'], ['Cloth / fabric', 'Wire', 'Cardboard'], 'Cloth / fabric', 'Correct! Cutting paper dulls fabric blades.'),
     mk('Which plant repels insects and is sacred in many homes?', ['Tulsi', 'Cactus plastic', 'Paper flower'], ['Tulsi', 'Cactus plastic', 'Paper flower'], 'Tulsi', 'Correct! Tulsi is hardy and medicinal.'),
     mk('What happens if you overwater a plant every hour?', ['Roots rot', 'Grows taller fast', 'Turns gold'], ['Roots rot', 'Grows taller fast', 'Turns gold'], 'Roots rot', 'Right! Plants need air in soil too.'),
-    mk('Why should leftover fabric scraps be saved neatly?', ['Reuse for crafts', 'Throw everywhere', 'Burn indoors'], ['Reuse for crafts', 'Throw everywhere', 'Burn indoors'], 'Reuse for crafts', 'Eco-friendly and creative!')
+    mk('Why should leftover fabric scraps be saved neatly?', ['Reuse for crafts', 'Throw everywhere', 'Burn indoors'], ['Reuse for crafts', 'Throw everywhere', 'Burn indoors'], 'Reuse for crafts', 'Eco-friendly and creative!'),
+    mk('Which stitching method is ideal for simple hems and temporary basting?', ['Running stitch', 'Stapling', 'Knotting loosely'], ['Running stitch', 'Stapling', 'Knotting loosely'], 'Running stitch', 'Correct! Running stitch is clean and easy to remove.'),
+    mk('Before cutting any cloth, what rule should you follow?', ['Measure twice with tape', 'Cut fast without chalk', 'Fold randomly'], ['Measure twice with tape', 'Cut fast without chalk', 'Fold randomly'], 'Measure twice with tape', 'Well done! Careful measuring avoids wasting fabric.'),
+    mk('Which starter plant grows easily in home kitchen gardens?', ['Tulsi or Coriander', 'Banyan tree', 'Pine tree'], ['Tulsi or Coriander', 'Banyan tree', 'Pine tree'], 'Tulsi or Coriander', 'Correct! Both are easy to grow in pots.')
   ],
 
   // 8. VOCATIONAL TRAINING (NIOS 632) — Unit 2: Bakery Hygiene & Office Etiquette (20)
@@ -202,7 +223,10 @@ export const UNIT_QUIZ_BANKS = {
     mk('What is a polite phrase after receiving help?', ['Thank you', 'Nothing', 'Whatever'], ['Thank you', 'Nothing', 'Whatever'], 'Thank you', 'Kindness matters in every workplace.'),
     mk('Store dry flour and sugar in:', ['Airtight containers', 'Open bowls', 'Wet bags'], ['Airtight containers', 'Open bowls', 'Wet bags'], 'Airtight containers', 'Prevents moisture and insects.'),
     mk('Who should greet visitors entering an office politely?', ['Reception / Front desk', 'Nobody', 'Security gate only'], ['Reception / Front desk', 'Nobody', 'Security gate only'], 'Reception / Front desk', 'A warm smile makes a great impression.'),
-    mk('Keeping your desk clean at the end of the day is called:', ['Good housekeeping', 'Time wasting', 'Skipping work'], ['Good housekeeping', 'Time wasting', 'Skipping work'], 'Good housekeeping', 'Yes! A tidy desk starts the next day right.')
+    mk('Keeping your desk clean at the end of the day is called:', ['Good housekeeping', 'Time wasting', 'Skipping work'], ['Good housekeeping', 'Time wasting', 'Skipping work'], 'Good housekeeping', 'Yes! A tidy desk starts the next day right.'),
+    mk('How many teaspoons (tsp) approximately equal 1 tablespoon (tbsp)?', ['3 tsp', '1 tsp', '10 tsp'], ['3 tsp', '1 tsp', '10 tsp'], '3 tsp', 'Correct! 1 tbsp ≈ 3 tsp.'),
+    mk('Before using any packaged food in bakery class, always check:', ['Expiry date', 'Box size', 'Brand color'], ['Expiry date', 'Box size', 'Brand color'], 'Expiry date', 'Correct! Checking expiry dates ensures food safety.'),
+    mk('How long should you wash hands with soap before cooking?', ['20 seconds', '2 seconds', 'No need'], ['20 seconds', '2 seconds', 'No need'], '20 seconds', 'Well done! 20 seconds of soap removes germs.')
   ],
 
   // 9. MATHEMATICS (NIOS 211) — Unit 1: Addition & Everyday Counting (20)
@@ -226,7 +250,10 @@ export const UNIT_QUIZ_BANKS = {
     mk('How many ₹5 coins make ₹20?', ['₹5', '×', '? = ₹20'], ['3', '4', '5'], '4', 'Spot on! Four ₹5 coins = ₹20.'),
     mk('How many ₹10 notes make ₹50?', ['₹10', '×', '? = ₹50'], ['4', '5', '6'], '5', 'Correct! Five ₹10 notes = ₹50.'),
     mk('Which number is BIGGER: 47 or 74?', ['47', 'vs', '74'], ['47', '74', 'Equal'], '74', 'Correct! 74 is larger than 47.'),
-    mk('What is 0 + 9?', ['0', '+', '9'], ['0', '9', '90'], '9', 'Great! Adding zero keeps the number the same.')
+    mk('What is 0 + 9?', ['0', '+', '9'], ['0', '9', '90'], '9', 'Great! Adding zero keeps the number the same.'),
+    mk('When checking change at a shop, which formula do you use?', ['Paid − Cost', 'Paid + Cost', 'Cost × Paid'], ['Paid − Cost', 'Paid + Cost', 'Cost × Paid'], 'Paid − Cost', 'Correct! Subtract cost from money paid.'),
+    mk('You buy notebooks for ₹30 and pay ₹50. What is the change?', ['₹50', '−', '₹30'], ['₹15', '₹20', '₹25'], '₹20', 'Well done! 50 − 30 = ₹20.'),
+    mk('Grouping coins into piles of what amount makes counting faster?', ['₹10', '₹3', '₹7'], ['₹10', '₹3', '₹7'], '₹10', 'Smart! Counting by tens is quick and easy.')
   ],
 
   // 10. MATHEMATICS (NIOS 211) — Unit 2: 2D Shapes & Measurements (20)
@@ -250,7 +277,10 @@ export const UNIT_QUIZ_BANKS = {
     mk('Which unit measures the weight of rice?', ['Kilogram (kg)', 'Meter (m)', 'Liter (L)'], ['Kilogram (kg)', 'Meter (m)', 'Liter (L)'], 'Kilogram (kg)', 'Correct! Solids are weighed in kg/g.'),
     mk('Which unit measures milk or water?', ['Liter (L)', 'Kilogram (kg)', 'Meter (m)'], ['Liter (L)', 'Kilogram (kg)', 'Meter (m)'], 'Liter (L)', 'Correct! Liquids are measured in L/ml.'),
     mk('Which unit measures the length of cloth?', ['Meter (m)', 'Gram (g)', 'Liter (L)'], ['Meter (m)', 'Gram (g)', 'Liter (L)'], 'Meter (m)', 'Correct! Length uses meters/cm.'),
-    mk('Perimeter of a square with side 5 cm is:', ['5+5+5+5'], ['15 cm', '20 cm', '25 cm'], '20 cm', 'Great! 4 × 5 cm = 20 cm.')
+    mk('Perimeter of a square with side 5 cm is:', ['5+5+5+5'], ['15 cm', '20 cm', '25 cm'], '20 cm', 'Great! 4 × 5 cm = 20 cm.'),
+    mk('Which everyday object is shaped like a CIRCLE?', ['Coin / Wall clock', 'Notebook', 'Handkerchief'], ['Coin / Wall clock', 'Notebook', 'Handkerchief'], 'Coin / Wall clock', 'Correct! Round with zero corners.'),
+    mk('Which everyday object is shaped like a TRIANGLE?', ['Warning sign / Samosa', 'Wheel', 'Floor tile'], ['Warning sign / Samosa', 'Wheel', 'Floor tile'], 'Warning sign / Samosa', 'Correct! 3 straight sides and 3 corners.'),
+    mk('How many corners does a curved CIRCLE have?', ['0', '1', '4'], ['0', '1', '4'], '0', 'Well done! A circle has a smooth curved edge.')
   ],
 
   // 11. KANNADA (NIOS 208) — Unit 1: ಕನ್ನಡ ಸ್ವರಗಳು (20)
@@ -274,7 +304,10 @@ export const UNIT_QUIZ_BANKS = {
     mk("'ಒ' ನಂತರ ಬರುವ ಸ್ವರ ಯಾವುದು?", ['ಓ', 'ಔ', 'ಅ'], ['ಓ', 'ಔ', 'ಅ'], 'ಓ', 'ಸರಿ! ಒ → ಓ.'),
     mk("'ಅಮ್ಮ' ಪದದ ಮೊದಲ ಅಕ್ಷರ ಯಾವುದು?", ['ಅ', 'ಮ', 'ಆ'], ['ಅ', 'ಮ', 'ಆ'], 'ಅ', 'ಸರಿ! ಅ-ಮ್ಮ.'),
     mk("'ಆನೆ' ಪದದ ಮೊದಲ ಅಕ್ಷರ ಯಾವುದು?", ['ಆ', 'ನ', 'ಅ'], ['ಆ', 'ನ', 'ಅ'], 'ಆ', 'ಉತ್ತಮ! ಆ-ನೆ 🐘.'),
-    mk("ಕನ್ನಡದಲ್ಲಿ 'ಅ' ನಿಂದ 'ಔ' ವರೆಗೆ ಇರುವ ಅಕ್ಷರಗಳನ್ನು ಏನೆಂದು ಕರೆಯುತ್ತಾರೆ?", ['ಸ್ವರಗಳು', 'ವ್ಯಂಜನಗಳು', 'ಅಂಕಿಗಳು'], ['ಸ್ವರಗಳು', 'ವ್ಯಂಜನಗಳು', 'ಅಂಕಿಗಳು'], 'ಸ್ವರಗಳು', 'ಭೇಷ್! ಅವು ಕನ್ನಡ ಸ್ವರಗಳು.')
+    mk("ಕನ್ನಡದಲ್ಲಿ 'ಅ' ನಿಂದ 'ಔ' ವರೆಗೆ ಇರುವ ಅಕ್ಷರಗಳನ್ನು ಏನೆಂದು ಕರೆಯುತ್ತಾರೆ?", ['ಸ್ವರಗಳು', 'ವ್ಯಂಜನಗಳು', 'ಅಂಕಿಗಳು'], ['ಸ್ವರಗಳು', 'ವ್ಯಂಜನಗಳು', 'ಅಂಕಿಗಳು'], 'ಸ್ವರಗಳು', 'ಭೇಷ್! ಅವು ಕನ್ನಡ ಸ್ವರಗಳು.'),
+    mk("'ಈರುಳ್ಳಿ' ಪದವು ಯಾವ ಸ್ವರದಿಂದ ಆರಂಭವಾಗುತ್ತದೆ?", ['ಈ', 'ಇ', 'ಅ'], ['ಈ', 'ಇ', 'ಅ'], 'ಈ', 'ಸರಿಯಾಗಿದೆ! ಈ — ಈರುಳ್ಳಿ.'),
+    mk("'ಇರುವೆ' ಪದವು ಯಾವ ಸ್ವರದಿಂದ ಆರಂಭವಾಗುತ್ತದೆ?", ['ಇ', 'ಈ', 'ಉ'], ['ಇ', 'ಈ', 'ಉ'], 'ಇ', 'ಉತ್ತಮ! ಇ — ಇರುವೆ.'),
+    mk("'ಆಟ' ಪದವು ಯಾವ ಸ್ವರದಿಂದ ಆರಂಭವಾಗುತ್ತದೆ?", ['ಆ', 'ಅ', 'ಎ'], ['ಆ', 'ಅ', 'ಎ'], 'ಆ', 'ಭೇಷ್! ಆ — ಆಟ.')
   ],
 
   // 12. KANNADA (NIOS 208) — Unit 2: ಕನ್ನಡ ಅಂಕಿಗಳು (20)
@@ -298,6 +331,9 @@ export const UNIT_QUIZ_BANKS = {
     mk('೨ + ೩ ಎಷ್ಟು?', ['೨', '+', '೩'], ['೪', '೫', '೬'], '೫', 'ಸರಿ! ೨ + ೩ = ೫.'),
     mk('೪ + ೧ ಎಷ್ಟು?', ['೪', '+', '೧'], ['೪', '೫', '೬'], '೫', 'ಸರಿ! ೪ + ೧ = ೫.'),
     mk('೩ + ೩ ಎಷ್ಟು?', ['೩', '+', '೩'], ['೫', '೬', '೭'], '೬', 'ಉತ್ತಮ! ೩ + ೩ = ೬.'),
-    mk('೫ − ೨ ಎಷ್ಟು?', ['೫', '−', '೨'], ['೨', '೩', '೪'], '೩', 'ಭೇಷ್! ೫ − ೨ = ೩.')
+    mk('೫ − ೨ ಎಷ್ಟು?', ['೫', '−', '೨'], ['೨', '೩', '೪'], '೩', 'ಭೇಷ್! ೫ − ೨ = ೩.'),
+    mk("'ಮನೆ' ಪದದ ಅರ್ಥವೇನು?", ['Home', 'Tree', 'Flower'], ['Home', 'Tree', 'Flower'], 'Home', 'ಸರಿಯಾಗಿದೆ! ಮನೆ ಎಂದರೆ ನಾವು ವಾಸಿಸುವ ಸ್ಥಳ.'),
+    mk("'ಮರ' ಪದದ ಅರ್ಥವೇನು?", ['Tree', 'Book', 'School'], ['Tree', 'Book', 'School'], 'Tree', 'ಉತ್ತಮ! ಮರ ನಮಗೆ ನೆರಳು ನೀಡುತ್ತದೆ.'),
+    mk("'ಹೂವು' ಪದದ ಅರ್ಥವೇನು?", ['Flower', 'River', 'Stone'], ['Flower', 'River', 'Stone'], 'Flower', 'ಭೇಷ್! ಹೂವು ತೋಟದಲ್ಲಿ ಅರಳುತ್ತದೆ.')
   ]
 };
