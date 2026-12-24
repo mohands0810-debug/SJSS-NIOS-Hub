@@ -26,7 +26,9 @@ function getDefaults() {
     students: clone(DEFAULT_STUDENTS),
     exams: clone(DEFAULT_EXAMS),
     announcements: clone(DEFAULT_ANNOUNCEMENTS),
-    examHistory: [] // { id, examId, examTitle, subjectId, studentName, score, total, date }
+    examHistory: [], // { id, examId, examTitle, subjectId, studentName, score, total, date }
+    pdfNotes: [], // { id, pdfId, fileName, fileSize, subjectId, topic, disorder, description, uploadedAt }
+    homework: [] // { id, title, subjectId, description, dueDate, disorder, status, pdfId, pdfName, pdfSize, createdAt, completedAt }
   };
 }
 
@@ -57,7 +59,9 @@ class EduStore {
         students: Array.isArray(parsed.students) ? parsed.students : defs.students,
         exams: mergedExams,
         announcements: Array.isArray(parsed.announcements) ? parsed.announcements : defs.announcements,
-        examHistory: Array.isArray(parsed.examHistory) ? parsed.examHistory : []
+        examHistory: Array.isArray(parsed.examHistory) ? parsed.examHistory : [],
+        pdfNotes: Array.isArray(parsed.pdfNotes) ? parsed.pdfNotes : [],
+        homework: Array.isArray(parsed.homework) ? parsed.homework : []
       };
     } catch (e) {
       return getDefaults();
@@ -113,7 +117,9 @@ class EduStore {
       students: this.sanitizeList(parsed.students, defs.students),
       exams: this.sanitizeList(parsed.exams, defs.exams),
       announcements: this.sanitizeList(parsed.announcements, defs.announcements),
-      examHistory: this.sanitizeList(parsed.examHistory, [])
+      examHistory: this.sanitizeList(parsed.examHistory, []),
+      pdfNotes: this.sanitizeList(parsed.pdfNotes, []),
+      homework: this.sanitizeList(parsed.homework, [])
     };
     this.save();
   }
@@ -173,6 +179,65 @@ class EduStore {
     note.bookmarked = !note.bookmarked;
     this.save();
     return note;
+  }
+
+  // Disorder-Organized PDF Notes
+  addPdfNote(payload) {
+    const item = {
+      id: this.genId('pdfn'),
+      uploadedAt: new Date().toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' }),
+      ...payload
+    };
+    this.data.pdfNotes.unshift(item);
+    this.save();
+    return item;
+  }
+
+  deletePdfNote(id) {
+    const found = this.data.pdfNotes.find(p => p.id === id);
+    this.data.pdfNotes = this.data.pdfNotes.filter(p => p.id !== id);
+    this.save();
+    return found || null;
+  }
+
+  // Homework (Teacher Assign & Parent Track)
+  addHomework(payload) {
+    const item = {
+      id: this.genId('hw'),
+      status: 'pending',
+      createdAt: new Date().toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' }),
+      completedAt: null,
+      ...payload
+    };
+    this.data.homework.unshift(item);
+    this.save();
+    return item;
+  }
+
+  updateHomework(id, payload) {
+    const idx = this.data.homework.findIndex(h => h.id === id);
+    if (idx === -1) return null;
+    this.data.homework[idx] = { ...this.data.homework[idx], ...payload };
+    this.save();
+    return this.data.homework[idx];
+  }
+
+  toggleHomeworkStatus(id) {
+    const item = this.data.homework.find(h => h.id === id);
+    if (!item) return null;
+    item.status = item.status === 'completed' ? 'pending' : 'completed';
+    item.completedAt = item.status === 'completed'
+      ? new Date().toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' })
+      : null;
+    this.save();
+    return item;
+  }
+
+  deleteHomework(id) {
+    const found = this.data.homework.find(h => h.id === id);
+    this.data.homework = this.data.homework.filter(h => h.id !== id);
+    this.save();
+    return found || null;
   }
 
   addNote(payload) {

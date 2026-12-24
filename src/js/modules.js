@@ -4,6 +4,7 @@
 import { SCHOOL_INFO, NIOS_SUBJECTS, DAYS_OF_WEEK, LEARNING_PROFILES } from '../data/niosData.js';
 import { UNIT_QUIZ_BANKS } from '../data/quizBanks.js';
 import { store } from './store.js';
+import { savePdfBlob, getPdfBlobUrl, deletePdfBlob, formatFileSize } from './pdfStore.js';
 
 const savedProfileRaw = localStorage.getItem('sjss_learning_profile') || 'General';
 const safeInitialProfile = LEARNING_PROFILES.some(p => p.id === savedProfileRaw) ? savedProfileRaw : 'General';
@@ -40,6 +41,9 @@ const uiState = {
   noteSearch: '',
   noteBookmarksOnly: false,
   noteProjectorId: null,
+  hwSubject: 'ALL',
+  hwStatus: 'ALL',
+  hwViewMode: 'teacher', // 'teacher' | 'parent'
   learningProfile: safeInitialProfile,
   studentSearch: '',
   studentView: 'cards', // 'cards' or 'table'
@@ -71,6 +75,7 @@ export function renderModule(moduleName) {
     case 'portions': renderPortions(); break;
     case 'schedule': renderSchedule(); break;
     case 'notes': renderNotes(); break;
+    case 'homework': renderHomework(); break;
     case 'students': renderStudents(); break;
     case 'exams': renderExams(); break;
     case 'teacher': renderTeacher(); break;
@@ -83,6 +88,7 @@ export function renderAllModules() {
   renderPortions();
   renderSchedule();
   renderNotes();
+  renderHomework();
   renderStudents();
   renderExams();
   renderTeacher();
@@ -213,6 +219,9 @@ function renderHome() {
         <div class="flex flex-wrap gap-2">
           <button onclick="switchModule('notes')" class="btn-primary px-4 py-2.5 rounded-xl text-xs font-bold flex items-center gap-2 cursor-pointer">
             <i class="fa-solid fa-book-open"></i><span>Notes</span>
+          </button>
+          <button onclick="switchModule('homework')" class="btn-secondary px-4 py-2.5 rounded-xl text-xs font-semibold flex items-center gap-2 cursor-pointer">
+            <i class="fa-solid fa-house-laptop"></i><span>Homework</span>
           </button>
           <button onclick="switchModule('schedule')" class="btn-secondary px-4 py-2.5 rounded-xl text-xs font-semibold flex items-center gap-2 cursor-pointer">
             <i class="fa-solid fa-calendar-days"></i><span>Schedule</span>
@@ -962,6 +971,9 @@ function renderNotes() {
               <i class="fa-solid fa-expand mr-1"></i>Projector View
             </button>
           ` : ''}
+          <button onclick="openUploadPdfNoteModal()" class="btn-secondary px-3 py-1.5 rounded-lg text-xs font-bold cursor-pointer" title="Upload PDF note for a specific disorder">
+            <i class="fa-solid fa-file-arrow-up mr-1"></i>Upload PDF
+          </button>
           <button onclick="setNoteFilter('bookmark')" class="${uiState.noteBookmarksOnly ? 'btn-primary' : 'btn-secondary'} px-3 py-1.5 rounded-lg text-xs font-semibold cursor-pointer">
             <i class="fa-solid fa-bookmark mr-1"></i>Saved
           </button>
@@ -975,6 +987,72 @@ function renderNotes() {
         </div>
         <span class="text-[10px] font-semibold text-secondary whitespace-nowrap"><i class="fa-solid fa-clock mr-1"></i>Ready to project & teach</span>
       </div>
+
+      <!-- Uploaded Disorder-Specific PDF Notes Library -->
+      ${(() => {
+        const pdfList = (store.data.pdfNotes || []).filter(p => {
+          const matchSub = uiState.noteSubject === 'ALL' || p.subjectId === uiState.noteSubject;
+          const matchDisorder = activeProfile.id === 'General' || p.disorder === activeProfile.id || p.disorder === 'General';
+          const matchQ = !q || (p.topic || '').toLowerCase().includes(q) || (p.fileName || '').toLowerCase().includes(q) || (p.description || '').toLowerCase().includes(q);
+          return matchSub && matchDisorder && matchQ;
+        });
+        return `
+          <div class="surface-secondary rounded-2xl p-4 flex flex-col gap-3 border border-zinc-200 dark:border-zinc-800">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h3 class="font-bold text-sm flex items-center gap-1.5">
+                  <i class="fa-solid fa-file-pdf text-sm opacity-80"></i>
+                  <span>Attached NIOS PDF Notes ${activeProfile.id !== 'General' ? `— ${esc(activeProfile.name)}` : '(All Disorders)'}</span>
+                </h3>
+                <p class="text-[11px] text-secondary mt-0.5">Upload syllabus PDFs organized topic-wise by disorder and project them directly on screen.</p>
+              </div>
+              <button onclick="openUploadPdfNoteModal()" class="btn-primary px-3 py-1.5 rounded-lg text-[11px] font-bold cursor-pointer no-print">
+                <i class="fa-solid fa-plus mr-1"></i>Attach PDF Note
+              </button>
+            </div>
+            ${pdfList.length ? `
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
+                ${pdfList.map(p => {
+                  const s = getSubject(p.subjectId);
+                  const dProf = LEARNING_PROFILES.find(lp => lp.id === p.disorder) || LEARNING_PROFILES[0];
+                  return `
+                    <div class="surface-card rounded-xl p-3.5 flex flex-col gap-2">
+                      <div class="flex items-start justify-between gap-2">
+                        <div class="min-w-0">
+                          <div class="text-[10px] font-bold uppercase tracking-wider text-secondary truncate">
+                            <i class="fa-solid ${s.icon} mr-1"></i>${esc(s.name)} • ${esc(dProf.name)}
+                          </div>
+                          <h4 class="font-bold text-sm truncate mt-0.5">${esc(p.topic || p.fileName)}</h4>
+                        </div>
+                        <span class="surface-secondary px-1.5 py-0.5 rounded text-[9px] font-mono font-bold flex-shrink-0">PDF</span>
+                      </div>
+                      ${p.description ? `<p class="text-[11px] text-secondary line-clamp-2">${esc(p.description)}</p>` : ''}
+                      <div class="text-[10px] font-mono text-secondary truncate">
+                        ${esc(p.fileName)} • ${formatFileSize(p.fileSize)} • ${esc(p.uploadedAt || '')}
+                      </div>
+                      <div class="flex flex-wrap gap-1.5 pt-1 border-t border-zinc-200 dark:border-zinc-800 no-print">
+                        <button onclick="viewStoredPdf('${p.pdfId}', '${esc(p.topic || p.fileName)}', '${esc(p.fileName)}')" class="btn-primary flex-1 px-2.5 py-1.5 rounded-lg text-[11px] font-bold cursor-pointer">
+                          <i class="fa-solid fa-expand mr-1 text-[10px]"></i>Project PDF
+                        </button>
+                        <button onclick="downloadStoredPdf('${p.pdfId}', '${esc(p.fileName)}')" class="btn-secondary px-2.5 py-1.5 rounded-lg text-[11px] font-semibold cursor-pointer" title="Download PDF">
+                          <i class="fa-solid fa-download text-[10px]"></i>
+                        </button>
+                        <button onclick="deleteUploadedPdfNote('${p.id}')" class="btn-secondary px-2.5 py-1.5 rounded-lg text-[11px] font-semibold cursor-pointer" title="Remove PDF">
+                          <i class="fa-solid fa-trash text-[10px]"></i>
+                        </button>
+                      </div>
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+            ` : `
+              <div class="surface-card rounded-xl p-4 text-xs text-secondary flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                <span>No PDF notes attached yet${activeProfile.id !== 'General' ? ` for <strong>${esc(activeProfile.name)}</strong>` : ''}. Click <strong>Attach PDF Note</strong> to upload a PDF, or use <strong>Print / PDF</strong> on any syllabus note below.</span>
+              </div>
+            `}
+          </div>
+        `;
+      })()}
 
       <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
         ${list.length ? list.map(n => {
@@ -1031,63 +1109,193 @@ function renderNotes() {
 }
 
 // ============================================================
-// 4. EDUCATIONAL VIDEOS LIBRARY
+// 4. HOMEWORK (TEACHER ASSIGN & PARENT TRACKING)
 // ============================================================
-function renderVideos() {
-  const el = document.getElementById('viewVideos');
+function formatDueDateDisplay(dateStr) {
+  if (!dateStr) return 'No due date';
+  const d = new Date(`${dateStr}T00:00:00`);
+  if (Number.isNaN(d.getTime())) return dateStr;
+  return d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+}
+
+function isHomeworkOverdue(hw) {
+  if (!hw || hw.status === 'completed' || !hw.dueDate) return false;
+  const todayStr = new Date().toISOString().slice(0, 10);
+  return hw.dueDate < todayStr;
+}
+
+function renderHomework() {
+  const el = document.getElementById('viewHomework');
   if (!el) return;
 
-  const list = store.data.videos.filter(v =>
-    uiState.videoSubject === 'ALL' || v.subjectId === uiState.videoSubject
-  );
+  const allHw = store.data.homework || [];
+  const totalCount = allHw.length;
+  const completedCount = allHw.filter(h => h.status === 'completed').length;
+  const pendingCount = totalCount - completedCount;
+  const overdueCount = allHw.filter(isHomeworkOverdue).length;
+
+  const list = allHw.filter(h => {
+    const matchSub = uiState.hwSubject === 'ALL' || h.subjectId === uiState.hwSubject;
+    const matchStatus = uiState.hwStatus === 'ALL' || h.status === uiState.hwStatus;
+    return matchSub && matchStatus;
+  });
+
+  const isParentView = uiState.hwViewMode === 'parent';
 
   el.innerHTML = `
     <div class="surface-card rounded-2xl p-4 sm:p-6 flex flex-col gap-4 shadow-sm">
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-zinc-200 dark:border-zinc-800 pb-4">
         <div>
-          <h2 class="text-xl sm:text-2xl font-extrabold tracking-tight">Educational Videos & Visual Clips</h2>
-          <p class="text-xs text-secondary mt-0.5">Showing <strong>${list.length}</strong> of <strong>${store.data.videos.length}</strong> syllabus video lessons with Concept Clips and online links.</p>
+          <h2 class="text-xl sm:text-2xl font-extrabold tracking-tight">Homework Tracker</h2>
+          <p class="text-xs text-secondary mt-0.5">
+            ${isParentView
+              ? 'Parent View — Track pending and completed homework, and open attached PDF worksheets.'
+              : 'Assign manual or PDF homework for students. Parents can track completion status here.'}
+          </p>
         </div>
-        <select onchange="setVideoSubject(this.value)" class="app-input rounded-lg px-3 py-1.5 text-xs font-semibold">
-          ${subjectOptionsHtml(true, uiState.videoSubject)}
+        <div class="flex flex-wrap gap-2 no-print">
+          <div class="surface-secondary p-1 rounded-lg flex items-center gap-1">
+            <button onclick="setHomeworkViewMode('teacher')" class="${!isParentView ? 'tab-active' : 'tab-inactive'} px-2.5 py-1 rounded-md text-[11px] font-semibold cursor-pointer">Teacher View</button>
+            <button onclick="setHomeworkViewMode('parent')" class="${isParentView ? 'tab-active' : 'tab-inactive'} px-2.5 py-1 rounded-md text-[11px] font-semibold cursor-pointer">Parent View</button>
+          </div>
+          ${!isParentView ? `
+            <button onclick="openHomeworkForm()" class="btn-primary px-3.5 py-1.5 rounded-lg text-xs font-bold cursor-pointer">
+              <i class="fa-solid fa-plus mr-1"></i>Assign Homework
+            </button>
+          ` : ''}
+        </div>
+      </div>
+
+      <!-- Status Summary Strip -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+        <div class="surface-secondary rounded-xl p-3 text-center">
+          <div class="text-[10px] font-bold uppercase tracking-wider text-secondary">Total Assigned</div>
+          <div class="text-xl font-extrabold mt-0.5">${totalCount}</div>
+        </div>
+        <div class="surface-secondary rounded-xl p-3 text-center">
+          <div class="text-[10px] font-bold uppercase tracking-wider text-secondary">Pending</div>
+          <div class="text-xl font-extrabold mt-0.5">${pendingCount}</div>
+        </div>
+        <div class="surface-secondary rounded-xl p-3 text-center">
+          <div class="text-[10px] font-bold uppercase tracking-wider text-secondary">Completed</div>
+          <div class="text-xl font-extrabold mt-0.5">${completedCount}</div>
+        </div>
+        <div class="surface-secondary rounded-xl p-3 text-center">
+          <div class="text-[10px] font-bold uppercase tracking-wider text-secondary">Overdue</div>
+          <div class="text-xl font-extrabold mt-0.5">${overdueCount}</div>
+        </div>
+      </div>
+
+      <!-- Filters -->
+      <div class="flex flex-wrap items-center justify-between gap-2 no-print">
+        <div class="flex flex-wrap gap-1.5">
+          ${['ALL', 'pending', 'completed'].map(st => `
+            <button onclick="setHomeworkFilter('status', '${st}')"
+              class="${uiState.hwStatus === st ? 'btn-primary' : 'btn-secondary'} px-3 py-1.5 rounded-lg text-xs font-semibold cursor-pointer">
+              ${st === 'ALL' ? 'All' : (st === 'pending' ? 'Pending' : 'Completed')}
+            </button>
+          `).join('')}
+        </div>
+        <select onchange="setHomeworkFilter('subject', this.value)" class="app-input rounded-lg px-3 py-1.5 text-xs font-semibold">
+          ${subjectOptionsHtml(true, uiState.hwSubject)}
         </select>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-        ${list.map(v => {
-          const s = getSubject(v.subjectId);
-          return `
-            <div class="surface-secondary rounded-2xl overflow-hidden flex flex-col shadow-sm">
-              <div class="h-36 bg-zinc-900 text-white dark:bg-zinc-950 flex flex-col items-center justify-center p-4 relative text-center">
-                <i class="fa-solid ${s.icon} text-3xl opacity-25 mb-2"></i>
-                <span class="text-[11px] font-bold uppercase tracking-wider opacity-80">${esc(v.level || s.code)}</span>
-                <span class="absolute bottom-2 right-2 bg-black/70 px-2 py-0.5 rounded text-[10px] font-mono">${esc(v.duration || '04:00')}</span>
-                <span class="absolute top-2 left-2 bg-white/15 px-2 py-0.5 rounded text-[10px] font-bold uppercase">CC • Audio</span>
-              </div>
-              <div class="p-4 flex-1 flex flex-col gap-2">
-                <div class="text-[10px] font-bold uppercase tracking-wider text-secondary">${esc(s.name)}</div>
-                <h3 class="font-bold text-sm tracking-tight">${esc(v.title)}</h3>
-                <p class="text-xs text-secondary flex-1 leading-snug">${esc(v.description)}</p>
-                <div class="flex flex-wrap gap-2 pt-2 border-t border-zinc-200 dark:border-zinc-800">
-                  ${v.linkedTopicId ? `
-                    <button onclick="openLinkedClip('${v.subjectId}', '${v.linkedTopicId}')" class="btn-primary flex-1 px-3 py-1.5 rounded-lg text-xs font-bold cursor-pointer">
-                      <i class="fa-solid fa-play mr-1 text-[10px]"></i>Play Clip
-                    </button>
-                  ` : ''}
-                  ${safeUrl(v.externalUrl) ? `
-                    <a href="${esc(safeUrl(v.externalUrl))}" target="_blank" rel="noopener noreferrer" class="btn-secondary flex-1 px-3 py-1.5 rounded-lg text-xs font-semibold text-center">
-                      <i class="fa-solid fa-arrow-up-right-from-square mr-1 text-[10px]"></i>Watch Online
-                    </a>
-                  ` : ''}
-                  <button onclick="readVideoAloud('${v.id}')" class="btn-secondary px-2.5 py-1.5 rounded-lg text-xs font-semibold cursor-pointer" title="Read video lesson summary aloud">
-                    <i class="fa-solid fa-volume-high text-[10px]"></i>
+      <!-- Homework List -->
+      ${list.length ? `
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+          ${list.map(hw => {
+            const s = getSubject(hw.subjectId);
+            const done = hw.status === 'completed';
+            const overdue = isHomeworkOverdue(hw);
+            const dProf = hw.disorder ? LEARNING_PROFILES.find(p => p.id === hw.disorder) : null;
+            return `
+              <article class="surface-secondary rounded-2xl p-4 flex flex-col gap-3 ${done ? 'opacity-85' : ''}">
+                <div class="flex items-start justify-between gap-2">
+                  <div class="min-w-0">
+                    <div class="flex flex-wrap items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider text-secondary mb-1">
+                      <i class="fa-solid ${s.icon}"></i>
+                      <span>${esc(s.name)}</span>
+                      ${dProf && dProf.id !== 'General' ? `<span>• ${esc(dProf.name)}</span>` : ''}
+                    </div>
+                    <h3 class="font-bold text-base tracking-tight ${done ? 'line-through opacity-75' : ''}">${esc(hw.title)}</h3>
+                  </div>
+                  <button onclick="toggleHomeworkDone('${hw.id}')"
+                    class="${done ? 'bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-900' : (overdue ? 'border border-red-500 text-red-600 dark:text-red-400 surface-card' : 'surface-card border border-zinc-300 dark:border-zinc-700')} px-2.5 py-1 rounded-full text-[10px] font-bold whitespace-nowrap cursor-pointer flex-shrink-0"
+                    title="Click to toggle Pending / Completed">
+                    <i class="fa-solid ${done ? 'fa-check' : (overdue ? 'fa-triangle-exclamation' : 'fa-clock')} mr-1"></i>
+                    ${done ? 'Completed' : (overdue ? 'Overdue' : 'Pending')}
                   </button>
                 </div>
-              </div>
-            </div>
-          `;
-        }).join('')}
-      </div>
+
+                ${hw.description ? `<p class="text-xs leading-relaxed whitespace-pre-line">${esc(hw.description)}</p>` : ''}
+
+                <div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-[11px] text-secondary font-medium">
+                  <span><i class="fa-regular fa-calendar mr-1"></i>Due: <strong>${esc(formatDueDateDisplay(hw.dueDate))}</strong></span>
+                  ${hw.createdAt ? `<span>Assigned: ${esc(hw.createdAt)}</span>` : ''}
+                  ${done && hw.completedAt ? `<span>Done: ${esc(hw.completedAt)}</span>` : ''}
+                </div>
+
+                ${hw.pdfId ? `
+                  <div class="surface-card rounded-xl p-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">
+                    <div class="flex items-center gap-2 min-w-0">
+                      <i class="fa-solid fa-file-pdf text-sm opacity-80 flex-shrink-0"></i>
+                      <div class="min-w-0">
+                        <div class="font-semibold truncate text-[11px]">${esc(hw.pdfName || 'Homework.pdf')}</div>
+                        <div class="text-[10px] text-secondary font-mono">${formatFileSize(hw.pdfSize || 0)}</div>
+                      </div>
+                    </div>
+                    <div class="flex items-center gap-1.5 flex-shrink-0">
+                      <button onclick="viewStoredPdf('${hw.pdfId}', '${esc(hw.title)}', '${esc(hw.pdfName || 'homework.pdf')}')" class="btn-secondary px-2.5 py-1 rounded-lg text-[11px] font-semibold cursor-pointer">
+                        <i class="fa-solid fa-eye mr-1 text-[10px]"></i>View PDF
+                      </button>
+                      <button onclick="downloadStoredPdf('${hw.pdfId}', '${esc(hw.pdfName || 'homework.pdf')}')" class="btn-secondary px-2.5 py-1 rounded-lg text-[11px] font-semibold cursor-pointer" title="Download PDF">
+                        <i class="fa-solid fa-download text-[10px]"></i>
+                      </button>
+                    </div>
+                  </div>
+                ` : ''}
+
+                <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-zinc-200 dark:border-zinc-800 no-print">
+                  <button onclick="toggleHomeworkDone('${hw.id}')" class="${done ? 'btn-secondary' : 'btn-primary'} px-3 py-1.5 rounded-lg text-[11px] font-bold cursor-pointer">
+                    <i class="fa-solid ${done ? 'fa-rotate-left' : 'fa-check'} mr-1"></i>
+                    ${done ? 'Mark Pending' : 'Mark Completed'}
+                  </button>
+                  ${!isParentView ? `
+                    <div class="flex items-center gap-1.5">
+                      <button onclick="openHomeworkForm('${hw.id}')" class="btn-secondary px-2.5 py-1.5 rounded-lg text-[11px] font-semibold cursor-pointer" title="Edit Homework">
+                        <i class="fa-solid fa-pen text-[10px]"></i>
+                      </button>
+                      <button onclick="deleteHomeworkItem('${hw.id}')" class="btn-secondary px-2.5 py-1.5 rounded-lg text-[11px] font-semibold cursor-pointer" title="Delete Homework">
+                        <i class="fa-solid fa-trash text-[10px]"></i>
+                      </button>
+                    </div>
+                  ` : ''}
+                </div>
+              </article>
+            `;
+          }).join('')}
+        </div>
+      ` : `
+        <div class="surface-secondary rounded-2xl p-8 text-center flex flex-col items-center gap-3">
+          <div class="w-12 h-12 surface-card rounded-xl flex items-center justify-center text-secondary">
+            <i class="fa-solid fa-house-laptop text-lg"></i>
+          </div>
+          <div>
+            <h3 class="font-bold text-sm">No Homework Assigned Yet</h3>
+            <p class="text-xs text-secondary mt-1 max-w-md">
+              ${isParentView
+                ? 'There is no homework matching this filter right now. Check back once teachers assign new work.'
+                : 'Click Assign Homework to type instructions manually (e.g., English Reading — pages 10–15) and optionally attach a PDF.'}
+            </p>
+          </div>
+          ${!isParentView ? `
+            <button onclick="openHomeworkForm()" class="btn-primary px-4 py-2 rounded-xl text-xs font-bold cursor-pointer">
+              <i class="fa-solid fa-plus mr-1"></i>Assign First Homework
+            </button>
+          ` : ''}
+        </div>
+      `}
     </div>
   `;
 }
@@ -1832,6 +2040,255 @@ function exposeGlobalHandlers() {
   window.exitNoteProjector = () => {
     uiState.noteProjectorId = null;
     renderNotes();
+  };
+
+  // Stored PDF Viewer / Downloader (used by both PDF Notes & Homework)
+  let activePdfObjectUrl = null;
+  window.closePdfViewer = () => {
+    if (activePdfObjectUrl) {
+      URL.revokeObjectURL(activePdfObjectUrl);
+      activePdfObjectUrl = null;
+    }
+    closeModal();
+  };
+  window.viewStoredPdf = async (pdfId, title, fileName) => {
+    try {
+      const rec = await getPdfBlobUrl(pdfId);
+      if (!rec) {
+        showToast('PDF file not found on this device.');
+        return;
+      }
+      if (activePdfObjectUrl) URL.revokeObjectURL(activePdfObjectUrl);
+      activePdfObjectUrl = rec.url;
+      const modalCard = document.getElementById('appModalCard');
+      if (modalCard) modalCard.classList.add('max-w-5xl');
+      openModal(`
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-zinc-200 dark:border-zinc-800 pb-3">
+          <div class="min-w-0">
+            <h3 class="text-base font-bold truncate"><i class="fa-solid fa-file-pdf mr-1.5 opacity-80"></i>${esc(title || rec.name)}</h3>
+            <p class="text-[11px] font-mono text-secondary truncate">${esc(fileName || rec.name)} • ${formatFileSize(rec.size)}</p>
+          </div>
+          <div class="flex items-center gap-2 flex-shrink-0">
+            <a href="${rec.url}" download="${esc(fileName || rec.name)}" class="btn-secondary px-3 py-1.5 rounded-lg text-xs font-semibold">
+              <i class="fa-solid fa-download mr-1"></i>Download
+            </a>
+            <button onclick="closePdfViewer(); document.getElementById('appModalCard')?.classList.remove('max-w-5xl');" class="btn-primary px-3 py-1.5 rounded-lg text-xs font-bold cursor-pointer">
+              Close
+            </button>
+          </div>
+        </div>
+        <div class="w-full h-[68vh] rounded-xl overflow-hidden border border-zinc-200 dark:border-zinc-700 bg-zinc-100 dark:bg-zinc-900">
+          <iframe src="${rec.url}" title="${esc(title || 'PDF Preview')}" class="w-full h-full border-0"></iframe>
+        </div>
+      `);
+    } catch (err) {
+      showToast(err.message || 'Could not open PDF.');
+    }
+  };
+  window.downloadStoredPdf = async (pdfId, fileName) => {
+    try {
+      const rec = await getPdfBlobUrl(pdfId);
+      if (!rec) {
+        showToast('PDF file not found on this device.');
+        return;
+      }
+      const a = document.createElement('a');
+      a.href = rec.url;
+      a.download = fileName || rec.name || 'document.pdf';
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(rec.url), 1500);
+    } catch (err) {
+      showToast('Could not download PDF.');
+    }
+  };
+
+  // Disorder-Organized PDF Notes Upload
+  window.openUploadPdfNoteModal = () => {
+    const defaultSubject = uiState.noteSubject !== 'ALL' ? uiState.noteSubject : 'English';
+    const defaultDisorder = uiState.learningProfile || 'General';
+    openModal(`
+      <div class="flex items-center justify-between border-b border-zinc-200 dark:border-zinc-800 pb-3">
+        <h3 class="text-base font-bold"><i class="fa-solid fa-file-arrow-up mr-1.5"></i>Upload NIOS PDF Note</h3>
+        <button onclick="closeAppModal()" class="btn-secondary w-7 h-7 rounded-lg text-xs cursor-pointer"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <form onsubmit="handleUploadPdfNote(event)" class="flex flex-col gap-3 text-xs">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-[10px] font-bold text-secondary uppercase mb-1">Subject</label>
+            <select name="subjectId" required class="app-input w-full rounded-lg p-2 font-semibold">${subjectOptionsHtml(false, defaultSubject)}</select>
+          </div>
+          <div>
+            <label class="block text-[10px] font-bold text-secondary uppercase mb-1">Disorder / Learning Support</label>
+            <select name="disorder" required class="app-input w-full rounded-lg p-2 font-semibold">
+              ${LEARNING_PROFILES.map(p => `<option value="${p.id}" ${p.id === defaultDisorder ? 'selected' : ''}>${esc(p.name)}</option>`).join('')}
+            </select>
+          </div>
+        </div>
+        <div>
+          <label class="block text-[10px] font-bold text-secondary uppercase mb-1">Topic / Chapter Title</label>
+          <input name="topic" required placeholder="e.g., Unit 1 — Snake Bite (Autism Visual Notes)" class="app-input w-full rounded-lg p-2">
+        </div>
+        <div>
+          <label class="block text-[10px] font-bold text-secondary uppercase mb-1">Short Description (Optional)</label>
+          <input name="description" placeholder="e.g., Simplified visual cards for smart projector teaching" class="app-input w-full rounded-lg p-2">
+        </div>
+        <div>
+          <label class="block text-[10px] font-bold text-secondary uppercase mb-1">Attach PDF File (.pdf, max 15 MB)</label>
+          <input name="pdfFile" type="file" accept="application/pdf,.pdf" required class="app-input w-full rounded-lg p-2 text-xs">
+        </div>
+        <div class="flex justify-end gap-2 pt-2 border-t border-zinc-200 dark:border-zinc-800">
+          <button type="button" onclick="closeAppModal()" class="btn-secondary px-4 py-2 rounded-lg font-semibold cursor-pointer">Cancel</button>
+          <button type="submit" class="btn-primary px-4 py-2 rounded-lg font-bold cursor-pointer"><i class="fa-solid fa-upload mr-1"></i>Save PDF Note</button>
+        </div>
+      </form>
+    `);
+  };
+  window.handleUploadPdfNote = async (e) => {
+    e.preventDefault();
+    const fd = new FormData(e.target);
+    const file = fd.get('pdfFile');
+    if (!file || !file.size) {
+      showToast('Please select a PDF file.');
+      return;
+    }
+    try {
+      const pdfId = `pdf_note_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`;
+      const saved = await savePdfBlob(pdfId, file);
+      store.addPdfNote({
+        pdfId: saved.id,
+        fileName: saved.name,
+        fileSize: saved.size,
+        subjectId: String(fd.get('subjectId') || 'English'),
+        disorder: String(fd.get('disorder') || 'General'),
+        topic: String(fd.get('topic') || saved.name).trim(),
+        description: String(fd.get('description') || '').trim()
+      });
+      closeModal();
+      showToast('PDF note uploaded and organized!');
+      renderNotes();
+    } catch (err) {
+      showToast(err.message || 'Failed to upload PDF.');
+    }
+  };
+  window.deleteUploadedPdfNote = async (id) => {
+    if (!confirm('Remove this uploaded PDF note?')) return;
+    const removed = store.deletePdfNote(id);
+    if (removed && removed.pdfId) {
+      await deletePdfBlob(removed.pdfId);
+    }
+    showToast('PDF note removed.');
+    renderNotes();
+  };
+
+  // Homework Tab Handlers (Teacher Assign & Parent Track)
+  window.setHomeworkViewMode = (mode) => {
+    uiState.hwViewMode = mode;
+    renderHomework();
+  };
+  window.setHomeworkFilter = (type, val) => {
+    if (type === 'subject') uiState.hwSubject = val;
+    if (type === 'status') uiState.hwStatus = val;
+    renderHomework();
+  };
+  window.openHomeworkForm = (editId = null) => {
+    const existing = editId ? (store.data.homework || []).find(h => h.id === editId) : null;
+    const defaultDue = existing?.dueDate || new Date(Date.now() + 3 * 86400000).toISOString().slice(0, 10);
+    openModal(`
+      <div class="flex items-center justify-between border-b border-zinc-200 dark:border-zinc-800 pb-3">
+        <h3 class="text-base font-bold">${existing ? 'Edit Homework' : 'Assign Homework'}</h3>
+        <button onclick="closeAppModal()" class="btn-secondary w-7 h-7 rounded-lg text-xs cursor-pointer"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <form onsubmit="handleSaveHomework(event, '${existing ? existing.id : ''}')" class="flex flex-col gap-3 text-xs">
+        <div>
+          <label class="block text-[10px] font-bold text-secondary uppercase mb-1">Homework Title</label>
+          <input name="title" required value="${esc(existing?.title || '')}" placeholder="e.g., English Reading" class="app-input w-full rounded-lg p-2 font-semibold">
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-[10px] font-bold text-secondary uppercase mb-1">Subject</label>
+            <select name="subjectId" required class="app-input w-full rounded-lg p-2 font-semibold">${subjectOptionsHtml(false, existing?.subjectId || 'English')}</select>
+          </div>
+          <div>
+            <label class="block text-[10px] font-bold text-secondary uppercase mb-1">Due Date</label>
+            <input name="dueDate" type="date" required value="${esc(defaultDue)}" class="app-input w-full rounded-lg p-2 font-semibold">
+          </div>
+        </div>
+        <div>
+          <label class="block text-[10px] font-bold text-secondary uppercase mb-1">Learning Support / Disorder (Optional)</label>
+          <select name="disorder" class="app-input w-full rounded-lg p-2">
+            ${LEARNING_PROFILES.map(p => `<option value="${p.id}" ${(existing?.disorder || 'General') === p.id ? 'selected' : ''}>${esc(p.name)}</option>`).join('')}
+          </select>
+        </div>
+        <div>
+          <label class="block text-[10px] font-bold text-secondary uppercase mb-1">Instructions / Description (Manual Entry)</label>
+          <textarea name="description" rows="3" placeholder="e.g., Read pages 10–15 and write 3 new words." class="app-input w-full rounded-lg p-2">${esc(existing?.description || '')}</textarea>
+        </div>
+        <div>
+          <label class="block text-[10px] font-bold text-secondary uppercase mb-1">Attach Homework PDF (Optional, max 15 MB)</label>
+          <input name="pdfFile" type="file" accept="application/pdf,.pdf" class="app-input w-full rounded-lg p-2 text-xs">
+          ${existing?.pdfName ? `<div class="text-[10px] text-secondary mt-1">Current PDF: <strong>${esc(existing.pdfName)}</strong> (uploading a new PDF replaces it)</div>` : ''}
+        </div>
+        <div class="flex justify-end gap-2 pt-2 border-t border-zinc-200 dark:border-zinc-800">
+          <button type="button" onclick="closeAppModal()" class="btn-secondary px-4 py-2 rounded-lg font-semibold cursor-pointer">Cancel</button>
+          <button type="submit" class="btn-primary px-4 py-2 rounded-lg font-bold cursor-pointer">${existing ? 'Save Changes' : 'Assign Homework'}</button>
+        </div>
+      </form>
+    `);
+  };
+  window.handleSaveHomework = async (e, editId) => {
+    e.preventDefault();
+    const fd = new FormData(e.target);
+    const title = String(fd.get('title') || '').trim();
+    const subjectId = String(fd.get('subjectId') || 'English');
+    const dueDate = String(fd.get('dueDate') || '');
+    const disorder = String(fd.get('disorder') || 'General');
+    const description = String(fd.get('description') || '').trim();
+    const file = fd.get('pdfFile');
+
+    const payload = { title, subjectId, dueDate, disorder, description };
+
+    try {
+      if (file && file.size > 0) {
+        const pdfId = `pdf_hw_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`;
+        const saved = await savePdfBlob(pdfId, file);
+        if (editId) {
+          const old = (store.data.homework || []).find(h => h.id === editId);
+          if (old && old.pdfId) await deletePdfBlob(old.pdfId);
+        }
+        payload.pdfId = saved.id;
+        payload.pdfName = saved.name;
+        payload.pdfSize = saved.size;
+      }
+
+      if (editId) {
+        store.updateHomework(editId, payload);
+        showToast('Homework updated!');
+      } else {
+        store.addHomework(payload);
+        showToast('Homework assigned!');
+      }
+      closeModal();
+      renderHomework();
+    } catch (err) {
+      showToast(err.message || 'Could not save homework.');
+    }
+  };
+  window.toggleHomeworkDone = (id) => {
+    const item = store.toggleHomeworkStatus(id);
+    if (item) {
+      bridge.playTap(2);
+      showToast(item.status === 'completed' ? 'Marked as Completed!' : 'Marked as Pending.');
+      renderHomework();
+    }
+  };
+  window.deleteHomeworkItem = async (id) => {
+    if (!confirm('Delete this homework assignment?')) return;
+    const removed = store.deleteHomework(id);
+    if (removed && removed.pdfId) {
+      await deletePdfBlob(removed.pdfId);
+    }
+    showToast('Homework deleted.');
+    renderHomework();
   };
 
   // Notes

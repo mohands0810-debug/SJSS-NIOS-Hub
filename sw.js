@@ -1,4 +1,4 @@
-const CACHE_NAME = 'sjss-nios-v9';
+const CACHE_NAME = 'sjss-nios-v10';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
@@ -6,6 +6,7 @@ const ASSETS_TO_CACHE = [
   './src/css/style.css',
   './src/js/app.js',
   './src/js/modules.js',
+  './src/js/pdfStore.js',
   './src/js/store.js',
   './src/js/translator.js',
   './src/js/soundEngine.js',

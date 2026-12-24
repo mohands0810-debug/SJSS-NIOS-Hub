@@ -127,6 +127,9 @@
         <button data-module="notes" class="module-nav-btn px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition">
           <i class="fa-solid fa-book-open text-[11px]"></i><span>Notes</span>
         </button>
+        <button data-module="homework" class="module-nav-btn px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition">
+          <i class="fa-solid fa-house-laptop text-[11px]"></i><span>Homework</span>
+        </button>
         <button data-module="quizzes" class="module-nav-btn px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition">
           <i class="fa-solid fa-shapes text-[11px]"></i><span>Quizzes</span>
         </button>
@@ -159,9 +162,14 @@
     <section id="viewSchedule" class="module-view hidden flex flex-col gap-4"></section>
 
     <!-- =========================================================
-         VIEW 3: TOPIC-WISE NOTES
+         VIEW 3: TOPIC-WISE NOTES & PDF LIBRARY
          ========================================================= -->
     <section id="viewNotes" class="module-view hidden flex flex-col gap-4"></section>
+
+    <!-- =========================================================
+         VIEW 4: HOMEWORK (TEACHER ASSIGN & PARENT TRACKING)
+         ========================================================= -->
+    <section id="viewHomework" class="module-view hidden flex flex-col gap-4"></section>
 
     <!-- =========================================================
          VIEW 5: INTERACTIVE QUIZZES & CLASSROOM PROJECTION STAGE

@@ -61,13 +61,14 @@ Study notes transform into simplified, projector-friendly teaching cards tailore
 ## Key Features
 
 - **Official Class 10 NIOS Syllabus (93 Chapters)**: Complete Secondary curriculum across all 6 subjects with `Exam`, `TMA`, `Theory`, and `Practical` tags.
-- **Simplified Projector-Friendly Teaching Notes (93 Notes)**: One-click **Projector Teaching Mode** with large slide cards, **Teacher Cue** prompts, Prev/Next navigation, Read Aloud, Print, and direct topic quiz launch.
+- **Simplified Projector-Friendly Teaching Notes (93 Notes + PDF Upload)**: One-click **Projector Teaching Mode** with large slide cards, **Teacher Cue** prompts, Prev/Next navigation, Read Aloud, Print/Save as PDF, direct topic quiz launch, **and PDF note uploads organized topic-wise by disorder** (stored locally via IndexedDB for instant projection).
+- **Homework Tracker (Teacher Assign & Parent View)**: Dedicated **Homework** tab where teachers can assign **manual homework** (title, instructions, due date) **and/or attach PDF worksheets**, and parents can switch to **Parent View** to monitor **Pending / Completed / Overdue** status and view or download attached PDFs.
 - **7 Disorder-Adaptive Note Modes**: Notes dynamically adapt layout, spacing, audio buttons, and visual cues for **ASD, Down Syndrome, ADHD, Dyslexia, Intellectual Disability, Speech & Language Disorders, and Dyscalculia** (plus Standard).
 - **Daily Class Scheduler**: Easy **Day View / Full Week** planner with Mon–Sat tabs, quick time-slot presets (`09:00 – 09:45` to `01:45 – 02:30`), Edit/Delete, and direct Notes & Quiz links.
 - **276 Validated Quiz Bank Questions**: 23 notes-aligned exam questions per core unit across all 12 units (plus interactive classroom quizzes and team games).
 - **20-Question Shuffled Multi-Topic Mock Tests**: Accessible directly from the **Home page** and **Exam Prep** for all 6 NIOS subjects; dynamically picks 20 questions across topics and shuffles both question and option order every attempt.
 - **Whole-Page Translation & Multilingual Audio**: 6 UI translation languages (EN/KN/HI/TA/TE/ML) + 3 Read Aloud voice languages (EN/KN/HI).
-- **Popup-Free Printing & Offline PWA**: In-page print sheets, installable offline (`sjss-nios-v9`), and hardened HTTP security headers (`vercel.json`).
+- **Popup-Free Printing & Offline PWA**: In-page print sheets, installable offline (`sjss-nios-v10`), and hardened HTTP security headers (`vercel.json`).
 
 ---
 
@@ -91,13 +92,14 @@ Study notes transform into simplified, projector-friendly teaching cards tailore
 │   │   └── syllabusContent.js # 1-to-1 chapter-aligned 93 Study Notes
 │   └── js/
 │       ├── app.js            # Core controller, module router & speech engine
-│       ├── modules.js        # Renderers & handlers (Home, Portions, Schedule, Notes, Mock Tests, Students)
+│       ├── modules.js        # Renderers & handlers (Home, Portions, Schedule, Notes, Homework, Mock Tests, Students)
+│       ├── pdfStore.js       # IndexedDB binary storage for uploaded PDF notes & homework attachments
 │       ├── soundEngine.js    # Web Audio harmonic feedback synthesizer
 │       ├── store.js          # localStorage persistence, JSON export/import & reset
 │       └── translator.js     # Whole-page multilingual translator (EN/KN/HI/TA/TE/ML)
 ├── index.html                # Student-friendly responsive app shell
 ├── manifest.json             # PWA web app manifest
-├── sw.js                     # Network-first offline service worker (sjss-nios-v9)
+├── sw.js                     # Network-first offline service worker (sjss-nios-v10)
 └── vercel.json               # Deployment & HTTP security headers
 ```
 
